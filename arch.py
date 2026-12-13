@@ -1,9 +1,26 @@
 """Sweep a broad nib along a stroke that goes straight up, turns over to the right in a
 half circle, and comes straight down: the shoulder of an n or m. The pen angle stays
-fixed throughout.
+fixed throughout. The output is the stroke's exact outline (the Minkowski sum of the
+nib and the path) as one closed SVG path of straight lines and circular arcs.
 
-The path is cut into short straight pieces. Along each piece the nib sweeps a
-parallelogram, as in sweep.py; the stroke is all of them together.
+The nib is a straight edge from -h to +h. Its two tips trace the path shifted by -h and
+by +h: along the stems two vertical lines each, and along the turn two circles of
+radius R, centred at C - h and C + h (C is the centre of the turn). The outline is made
+of pieces of these traces:
+
+  outer edge   up the left stem on the -h trace, over the turn on the circle about
+               C - h, then on the circle about C + h, and down the right stem on the +h
+               trace. The two circles are joined by a straight run of the nib's own
+               length, where the pen moves along its edge (the tangent there is the nib
+               angle): it touches both circles, so the edge has no corner anywhere.
+  inner edge   up the right stem on the -h trace, round the circle about C - h, then the
+               circle about C + h, and down the left stem on the +h trace. A point under
+               the turn stays unpainted only while the whole nib centred on it fits
+               inside the turn, that is inside both circles, so the two inner arcs meet
+               in one sharp corner: the circles' upper crossing.
+  ends         the nib itself, where the stroke starts and ends.
+
+Valid for a nib angle between 0 and 90 degrees and a turn wider than the nib (R > W/2).
 """
 import math
 
@@ -12,29 +29,46 @@ ANGLE = 30                  # nib angle, degrees anticlockwise from the horizont
 X = 40                      # the left stem
 BOTTOM, TOP = 130, 60       # the stems run between these heights
 R = 25                      # radius of the turn; the right stem is at X + 2R
-STEPS = 90                  # straight pieces in the half circle
 
-# the path (SVG's y axis points down): up the left stem, over the top, down the right
-path = [(X, BOTTOM)]
-for i in range(STEPS + 1):
-    a = math.pi * (1 - i / STEPS)                 # from the left of the turn (180°) to its right (0°)
-    path.append((X + R + R * math.cos(a), TOP - R * math.sin(a)))
-path.append((X + 2 * R, BOTTOM))
+assert 0 < ANGLE < 90 and R > W / 2
 
-# half the nib, as a vector
-dx = W / 2 * math.cos(math.radians(ANGLE))
-dy = -W / 2 * math.sin(math.radians(ANGLE))
+# SVG's y axis points down: a point at angle a (degrees, anticlockwise) on a circle of
+# radius R about (cx, cy) is (cx + R cos a, cy - R sin a)
+def on_circle(cx, cy, a):
+    return cx + R * math.cos(math.radians(a)), cy - R * math.sin(math.radians(a))
 
-pieces = []
-for (x0, y0), (x1, y1) in zip(path, path[1:]):
-    corners = [(x0 - dx, y0 - dy), (x0 + dx, y0 + dy),   # the nib where the piece starts
-               (x1 + dx, y1 + dy), (x1 - dx, y1 - dy)]   # the nib where it ends
-    pieces.append(" ".join(f"{x:.2f},{y:.2f}" for x, y in corners))
+
+def xy(p):
+    return f"{p[0]:.3f} {p[1]:.3f}"
+
+
+hx = W / 2 * math.cos(math.radians(ANGLE))      # half the nib, as a vector
+hy = -W / 2 * math.sin(math.radians(ANGLE))
+cx, cy = X + R, TOP                             # centre of the turn
+minus = (cx - hx, cy - hy)                      # centre of the -h tip's circle
+plus = (cx + hx, cy + hy)                       # centre of the +h tip's circle
+
+switch = ANGLE + 90                             # where the turn runs along the nib
+d = math.sqrt(R ** 2 - (W / 2) ** 2)            # the circles cross this far from the centre
+corner = (cx + d * math.cos(math.radians(switch)), cy - d * math.sin(math.radians(switch)))
+
+# arcs: "A rx ry rotation large-arc sweep x y"; sweep 1 runs clockwise on the screen
+path = " ".join([
+    f"M {xy((X - hx, BOTTOM - hy))}",                     # the nib where the stroke starts
+    f"L {xy(on_circle(*minus, 180))}",                    # up the left stem, outer edge
+    f"A {R} {R} 0 0 1 {xy(on_circle(*minus, switch))}",   # over the turn, outer edge
+    f"L {xy(on_circle(*plus, switch))}",                  # the straight run: the nib along its edge
+    f"A {R} {R} 0 0 1 {xy(on_circle(*plus, 0))}",         # on over the turn and down to the right
+    f"L {xy((X + 2 * R + hx, BOTTOM + hy))}",             # down the right stem, outer edge
+    f"L {xy((X + 2 * R - hx, BOTTOM - hy))}",             # the nib where the stroke ends
+    f"L {xy(on_circle(*minus, 0))}",                      # up the right stem, inner edge
+    f"A {R} {R} 0 0 0 {xy(corner)}",                      # under the turn to the sharp corner
+    f"A {R} {R} 0 0 0 {xy(on_circle(*plus, 180))}",       # and down to the left stem
+    f"L {xy((X + hx, BOTTOM + hy))}",                     # down the left stem, inner edge
+    "Z",
+])
 
 with open("arch.svg", "w") as f:
-    f.write('<svg xmlns="http://www.w3.org/2000/svg" width="130" height="150">\n')
-    # a hair of outline in the same black hides the seams between neighbouring pieces
-    f.write('<g fill="black" stroke="black" stroke-width="0.3" stroke-linejoin="round">\n')
-    for p in pieces:
-        f.write(f'  <polygon points="{p}"/>\n')
-    f.write('</g>\n</svg>\n')
+    f.write('<svg xmlns="http://www.w3.org/2000/svg" width="130" height="150">\n'
+            f'  <path d="{path}" fill="black"/>\n'
+            '</svg>\n')
