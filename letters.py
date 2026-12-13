@@ -21,7 +21,7 @@ Three things, kept apart:
             n whose first stem rises to the ascender, an l a lone stem that does. b, d, p
             and q are each one Stem and one Bowl: the stem rises to the ascender (b, d)
             or drops to the descender (p, q), and the bowl springs from it to the right
-            (b, p) or to the left (d, q).
+            (b, p) or to the left (d, q). The d's ascender leans back over its bowl.
 
 A letter's frame turns anchors into points. Its left bearing is the letter's left
 edge; its first stem stands one bearing to the right of it; its right bearing is one
@@ -65,6 +65,8 @@ class Hand:
     descender: float = 2.5          # nib widths: how far descenders (p, q) reach below the baseline
     bowl_knee: float = 0.5          # nib widths: the radius of a bowl's knees, where the pen turns onto
                                     # and off its far side (0: broken knees, sharp as the joins)
+    bowl_bow: float = 0.15          # nib widths: how far a bowl's top and bottom hairlines bow out from
+                                    # the counter (the sagitta; negative: in; 0: straight)
 
     @property
     def W(self):
@@ -133,11 +135,12 @@ class Flag:
     """The head: a short stroke onto the top of a stem. With a dip (nib widths; None: the
     hand's) it runs on down into the stem instead of stopping at its top; as a stem's
     head, the pen then goes straight on down the stem, so that head and stem merge into
-    one stroke."""
+    one stroke. dx moves it sideways (nib widths), onto the top of a leaning stem."""
     col: int = 0
     at: str = "xheight"
     dy: float = 0.0
     dip: float = None
+    dx: float = 0.0
 
     def merges(self, hand):
         return (hand.flag_dip if self.dip is None else self.dip) > 0
@@ -145,7 +148,7 @@ class Flag:
     def strokes(self, f):
         W = f.hand.W
         dip = f.hand.flag_dip if self.dip is None else self.dip
-        x, y, (fx, fy) = f.x(self.col), f.y(self.at, self.dy), f.hand.flag
+        x, y, (fx, fy) = f.x(self.col, self.dx), f.y(self.at, self.dy), f.hand.flag
         return [[(x + fx * W, y - fy * W), pen.line(x, y + dip * W)]]
 
 
@@ -176,7 +179,11 @@ class Stem:
     """A vertical stroke in column `col`, from `top` down to `bottom` (named heights,
     raised by top_dy / bottom_dy nib widths), with a head and a foot: brick templates
     that the stem places at its own top and bottom (e.g. head=Flag(dip=0.3)); None for
-    none."""
+    none.
+
+    With a lean (degrees), the stem above the height `bend` leans back to the left
+    that far from upright, its head with it, and stands upright below: one stroke that
+    turns at the bend (as the d's ascender leans back over its bowl)."""
     col: int
     top: str = "xheight"
     top_dy: float = 0.0
@@ -184,24 +191,32 @@ class Stem:
     bottom_dy: float = 0.0
     head: Flag = field(default_factory=Flag)
     foot: WedgeSerif = field(default_factory=WedgeSerif)
+    lean: float = 0.0
+    bend: str = "xheight"
 
     def strokes(self, f):
         x = f.x(self.col)
         top = f.y(self.top, self.top_dy)
         bottom = f.y(self.bottom, self.bottom_dy) - (f.hand.foot[1] * f.hand.W if self.foot else 0.0)
+        spine = [(x, top), (x, bottom)]
+        if self.lean:
+            bend = f.y(self.bend)
+            spine = [(x - (bend - top) * math.tan(math.radians(self.lean)), top), (x, bend), (x, bottom)]
+        down = [pen.line(*p) for p in spine[1:]]
         out = []
         if self.head:
-            head = replace(self.head, col=self.col, at=self.top, dy=self.top_dy).strokes(f)
+            dx = (spine[0][0] - x) / f.hand.W
+            head = replace(self.head, col=self.col, at=self.top, dy=self.top_dy, dx=dx).strokes(f)
             if isinstance(self.head, Flag) and self.head.merges(f.hand):
                 # the pen does not lift: it comes down the flag, dips into the stem and
                 # goes on down it, so head and stem are one stroke with one top
                 start, (_, end) = head[0][0], head[0][1]
-                out.append([start, pen.line(*end), pen.line(x, bottom)])
+                out.append([start, pen.line(*end)] + down)
             else:
                 out += head
-                out.append([(x, top), pen.line(x, bottom)])
+                out.append([spine[0]] + down)
         else:
-            out.append([(x, top), pen.line(x, bottom)])
+            out.append([spine[0]] + down)
         if self.foot:
             out += replace(self.foot, col=self.col, at=self.bottom).strokes(f)
         return out
@@ -237,28 +252,63 @@ class FootArch:
         return [[(x0, y), pen.line(x1, y - rise)]]
 
 
-def rounded(points, radius):
-    """A stroke along the polyline `points` whose corners the pen turns round arcs of
-    `radius`, each tangent to both sides of its corner; at most the largest radius that
-    fits, so that no two arcs claim the same stretch of a side. Radius 0 leaves the
-    corners sharp: breaks."""
-    turns = [0.0] + [math.atan2(pen.cross(pen.sub(k, a), pen.sub(b, k)), pen.dot(pen.sub(k, a), pen.sub(b, k)))
-                     for a, k, b in zip(points, points[1:], points[2:])] + [0.0]   # clockwise > 0
-    reach = [math.tan(abs(t) / 2) for t in turns]          # how far each arc runs back along a side, per unit radius
-    for i, (a, b) in enumerate(zip(points, points[1:])):
-        if reach[i] + reach[i + 1] > 0:
-            radius = min(radius, pen.norm(pen.sub(b, a)) / (reach[i] + reach[i + 1]))
-    stroke = [points[0]]
-    for i in range(1, len(points) - 1):
-        a, k = points[i - 1], points[i]
-        u = pen.mul(pen.sub(k, a), 1 / pen.norm(pen.sub(k, a)))
-        on = pen.sub(k, pen.mul(u, radius * reach[i]))         # where the arc leaves the side coming in
-        stroke.append(pen.line(*on))
-        if radius > 0 and turns[i]:
-            c = pen.add(on, pen.mul((-u[1], u[0]), math.copysign(radius, turns[i])))
-            stroke.append(pen.turn(*c, math.degrees(turns[i])))
-    stroke.append(pen.line(*points[-1]))
-    return stroke
+def angle(a, b):
+    """The angle from vector a round to vector b, radians, clockwise on the screen > 0."""
+    return math.atan2(pen.cross(a, b), pen.dot(a, b))
+
+
+class Hairline:
+    """A bowl's top or bottom, from p to q: straight, or bowed `bow` (the sagitta, how
+    far its middle stands off the straight line) away from the point `inside`, as an
+    arc of a circle (negative: towards it)."""
+
+    def __init__(self, p, q, bow, inside):
+        self.p, self.q, self.bow = p, q, bow
+        d, m = pen.sub(q, p), pen.mul(pen.add(p, q), 0.5)
+        L = pen.norm(d)
+        n = (-d[1] / L, d[0] / L)
+        self.out = n if pen.dot(n, pen.sub(m, inside)) > 0 else pen.mul(n, -1)   # away from inside
+        self.straight = abs(bow) < 1e-9
+        if not self.straight:
+            self.R = (L * L / 4 + bow * bow) / (2 * abs(bow))
+            self.O = pen.sub(m, pen.mul(self.out, (L * L / 4 - bow * bow) / (2 * bow)))
+
+    def param(self, pt):
+        """Where a point on it lies, from 0 at p to 1 at q."""
+        if self.straight:
+            d = pen.sub(self.q, self.p)
+            return pen.dot(pen.sub(pt, self.p), d) / pen.dot(d, d)
+        a = pen.sub(self.p, self.O)
+        return angle(a, pen.sub(pt, self.O)) / angle(a, pen.sub(self.q, self.O))
+
+    def move(self, a, b):
+        """The pen's move along it, from a to b."""
+        if self.straight:
+            return pen.line(*b)
+        return pen.turn(*self.O, math.degrees(angle(pen.sub(a, self.O), pen.sub(b, self.O))))
+
+    def knee(self, x, side, r):
+        """The circle of radius r that touches both this and the upright line through x,
+        on the counter's side of each (side: +1 if the counter lies to the right of the
+        line, -1 to the left): its centre, where it touches this, and where it touches
+        the line. None if there is no such circle."""
+        cx, n = x + side * r, pen.mul(self.out, -1)
+        cy = self.p[1] + (r - (cx - self.p[0]) * n[0]) / n[1]          # as if straight
+        if not self.straight:
+            # inside the circle when it bows out (its centre is on the counter's side),
+            # outside it when it bows in; of the two places, the one by the corner
+            D = self.R - r if self.bow > 0 else self.R + r
+            if D * D < (cx - self.O[0]) ** 2:
+                return None
+            s = math.sqrt(D * D - (cx - self.O[0]) ** 2)
+            cy = min(self.O[1] - s, self.O[1] + s, key=lambda y: abs(y - cy))
+        c = (cx, cy)
+        if self.straight:
+            t = pen.sub(c, pen.mul(n, r))
+        else:
+            u = pen.sub(c, self.O)
+            t = pen.add(self.O, pen.mul(u, self.R / pen.norm(u)))
+        return c, t, (x, cy)
 
 
 @dataclass
@@ -266,15 +316,22 @@ class Bowl:
     """The bowl of b, d, p and q: one stroke out of stem `col` and back into it, round
     column `far` (to its right for b and p, to its left for d and q).
 
-    A broad-nib bowl, not a compass circle: it is a parallelogram that the pen angle
-    leans. Its top and bottom are hairlines rising along the nib's edge, where an Arch
-    and a FootArch between the two columns would be, so they leave the stem and rejoin
-    it at the pen angle, never along it: both joins are sharp corners, whatever the
-    knees. The far side is upright, a stem's width, and the pen turns onto and off it
-    round two knees of radius `knee` nib widths (None: the hand's). The knees are not
-    alike: the pen turns 90° + angle round one and 90° − angle round the other, so one
-    is a broad curve and the other nearly a corner. At 0 both knees are broken; at the
-    largest radius that fits, the far side is all curve.
+    A broad-nib bowl, not a compass circle: the pen angle leans it. Its top and bottom
+    are hairlines rising along the nib's edge, where an Arch and a FootArch between the
+    two columns would be, so they leave the stem and rejoin it at about the pen angle,
+    never along it: both joins are sharp corners, whatever the bow and the knees.
+
+    The hairlines bow out from the counter by `bow` nib widths (the sagitta; None: the
+    hand's; negative: in; 0: straight), as gentle arcs through the same ends. A bowed
+    hairline leaves the stem steeper than the nib's edge and so swells a little there:
+    the nib's own modulation, thinnest in the middle where it runs along the edge.
+
+    The far side is upright, a stem's width, and the pen turns onto and off it round two
+    knees of radius `knee` nib widths (None: the hand's), each touching the far side and
+    its hairline, straight or bowed. The knees are not alike: the pen turns about
+    90° + angle round one and 90° − angle round the other, so one is a broad curve and
+    the other nearly a corner. At 0 both knees are broken; past the largest radius that
+    fits, they take the largest, and the far side is all curve.
 
     The top hairline reaches the right-hand column at `top`, the bottom one at
     `bottom`, the bowl height, so that it leaves the left-hand column on the
@@ -284,6 +341,7 @@ class Bowl:
     top: str = "xheight"
     bottom: str = "bowl"
     knee: float = None
+    bow: float = None
 
     def strokes(self, f):
         h = f.hand
@@ -293,8 +351,32 @@ class Bowl:
         yt, yb = f.y(self.top), f.y(self.bottom)
         side = {left: ((xl, yt + rise), (xl, yb + rise)), right: ((xr, yt), (xr, yb))}
         (s0, s1), (k0, k1) = side[self.col], side[self.far]   # the joins on the stem, the knees
-        knee = (h.bowl_knee if self.knee is None else self.knee) * h.W
-        return [rounded([s0, k0, k1, s1], knee)]
+        middle = ((xl + xr) / 2, (yt + yb + rise) / 2)
+        bow = (h.bowl_bow if self.bow is None else self.bow) * h.W
+        top, bottom = Hairline(s0, k0, bow, middle), Hairline(k1, s1, bow, middle)
+        x, inward = k0[0], (1 if self.col > self.far else -1)
+
+        def knees(r):
+            a, b = top.knee(x, inward, r), bottom.knee(x, inward, r)
+            fits = (a and b and -1e-9 <= top.param(a[1]) <= 1 + 1e-9 and -1e-9 <= bottom.param(b[1]) <= 1 + 1e-9
+                    and a[2][1] <= b[2][1] + 1e-9)                   # on their hairlines, in order down the side
+            return (a, b) if fits else None
+
+        r = (h.bowl_knee if self.knee is None else self.knee) * h.W
+        if not knees(r):                                              # the largest that fits
+            lo, hi = 0.0, r
+            for _ in range(60):
+                lo, hi = ((lo + hi) / 2, hi) if knees((lo + hi) / 2) else (lo, (lo + hi) / 2)
+            r = lo
+        (ca, ta, fa), (cb, tb, fb) = knees(r)
+        stroke = [s0, top.move(s0, ta)]
+        if r > 0:
+            stroke.append(pen.turn(*ca, math.degrees(angle(pen.sub(ta, ca), pen.sub(fa, ca)))))
+        stroke.append(pen.line(*fb))
+        if r > 0:
+            stroke.append(pen.turn(*cb, math.degrees(angle(pen.sub(fb, cb), pen.sub(tb, cb)))))
+        stroke.append(bottom.move(tb, s1))
+        return [stroke]
 
 
 @dataclass
@@ -357,7 +439,7 @@ ALPHABET = {
     "h": Letter([Stem(0, top="ascender"), Arch(0, 1), Stem(1)]),
     "l": Letter([Stem(0, top="ascender")]),
     "b": Letter([Stem(0, top="ascender", foot=None), Bowl(0, 1)]),
-    "d": Letter([Stem(1, top="ascender"), Bowl(1, 0)]),
+    "d": Letter([Stem(1, top="ascender", lean=10.0), Bowl(1, 0)]),
     "p": Letter([Stem(0, bottom="descender"), Bowl(0, 1)]),
     "q": Letter([Stem(1, bottom="descender"), Bowl(1, 0)]),
 }
