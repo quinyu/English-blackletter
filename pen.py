@@ -9,6 +9,8 @@ A letter is a list of strokes, and the pen lifts between strokes. A stroke is a 
 point followed by moves: `line(x, y)` goes straight to a point, `turn(cx, cy, degrees)`
 goes round a centre through an angle (positive is clockwise on the screen). Where two
 moves meet at an angle the path has a corner, a break; nothing more is needed for it.
+A stroke may begin with a Nib of its own, for a stroke made another way, such as with
+the quill tilted onto its corner (a narrower contact, the same thickness).
 
 How the outline is found:
   * A point is inked when the nib, centred on it, touches the path: for each straight
@@ -138,20 +140,23 @@ class Arc:
 
 # ---- what the nib sweeps ---------------------------------------------------------------
 
-def pieces(strokes):
-    """The letter's moves as Line and Arc pieces."""
+def pieces(strokes, nib=None):
+    """The letter's moves as Line and Arc pieces, each with the nib that draws it (the
+    stroke's own, or `nib`)."""
     out = []
     for stroke in strokes:
+        own = stroke[0] if isinstance(stroke[0], Nib) else nib
+        stroke = stroke[1:] if isinstance(stroke[0], Nib) else stroke
         cur = stroke[0]
         for move in stroke[1:]:
             if move[0] == "line":
-                out.append(Line(cur, move[1]))
+                out.append((Line(cur, move[1]), own))
                 cur = move[1]
             else:
                 c, deg = move[1], move[2]
                 a0 = math.atan2(cur[1] - c[1], cur[0] - c[0])
                 arc = Arc(c, norm(sub(cur, c)), a0, a0 + math.radians(deg))
-                out.append(arc)
+                out.append((arc, own))
                 cur = arc.at(1)
     return out
 
@@ -268,14 +273,15 @@ def length(e):
 # ---- the outline -----------------------------------------------------------------------
 
 def outline(strokes, nib):
-    """The letter's outline: closed loops of Line and Arc edges."""
-    path = [p for p in pieces(strokes) if length(p) > TOL]
+    """The letter's outline: closed loops of Line and Arc edges. `nib` draws every
+    stroke that does not bring its own."""
+    path = [(p, n) for p, n in pieces(strokes, nib) if length(p) > TOL]
 
     def inked(pt):
-        return any(touches(p, pt, nib) for p in path)
+        return any(touches(p, pt, n) for p, n in path)
 
     kept = []
-    for e in split([e for p in path for e in candidates(p, nib)]):
+    for e in split([e for p, n in path for e in candidates(p, n)]):
         m, d = e.at(0.5), e.direction(0.5)
         n = mul((-d[1], d[0]), SIDE / norm(d))               # to the right of travel, on the screen
         right, left = inked(add(m, n)), inked(sub(m, n))

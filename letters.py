@@ -8,14 +8,17 @@ Three things, kept apart:
             counter + that apart. And the scribe's ways with the serifs: the pen's
             entry angle (the foot's cut down to the baseline), its exit angle (the flick
             out of the foot), and how far a flag dips into its stem.
-  bricks    the strokes, each defined once: Stem, Arch, WedgeSerif, Flag, Crossbar. A
+  bricks    the strokes, each defined once: Stem, Arch, FootArch, WedgeSerif, Flag,
+            Crossbar. A
             brick knows its place only through anchors: a stem column (0 is the
             letter's first stem) and a named height ("baseline", "xheight"), each with
             an optional offset in nib widths (the named heights are the Hand's: the
-            baseline, the x-height, and the top of a t). A Stem brings its Flag and
+            baseline, the x-height, the ascender and descender lines, and the top of a
+            t). A Stem brings its Flag and
             WedgeSerif with it, unless told otherwise.
   ALPHABET  each letter as a list of bricks: an n is Stem + Arch + Stem, an m is
-            Stem + Arch + Stem + Arch + Stem.
+            Stem + Arch + Stem + Arch + Stem, a u is Stem + FootArch + Stem, an h is an
+            n whose first stem rises to the ascender.
 
 A letter's frame turns anchors into points. Its left bearing is the letter's left
 edge; its first stem stands one bearing to the right of it; its right bearing is one
@@ -25,7 +28,7 @@ Textura Quadrata. The bricks' strokes all go to the exact engine (pen.py), which
 them: a brick can end exactly where the next begins (an Arch at the top of the next
 Stem), and their meeting is a sharp corner.
 
-Run:  python3 letters.py [TEXT ...]   → specimen.svg (default: n m i t minim), with the anchors
+Run:  python3 letters.py [TEXT ...]   → specimen.svg (default: n m i t u h minimum hunt), with the anchors
 """
 import math
 import sys
@@ -54,6 +57,8 @@ class Hand:
                                     # pen angle, so that it is a pure hairline along the nib's edge)
     foot_tail: float = 0.3          # nib widths: how long the flick is
     t_rise: float = 0.35            # nib widths: how far a t's stem rises above the x-height
+    ascender: float = 2.5           # nib widths: how far ascenders (h) rise above the x-height
+    descender: float = 2.5          # nib widths: how far descenders reach below the baseline
 
     @property
     def W(self):
@@ -72,7 +77,9 @@ class Hand:
     @property
     def heights(self):
         """The named heights anchors refer to, above the baseline."""
-        return {"baseline": 0.0, "xheight": self.x_height * self.W, "ttop": (self.x_height + self.t_rise) * self.W}
+        W = self.W
+        return {"baseline": 0.0, "xheight": self.x_height * W, "ttop": (self.x_height + self.t_rise) * W,
+                "ascender": (self.x_height + self.ascender) * W, "descender": -self.descender * W}
 
     @property
     def entry(self):
@@ -84,6 +91,11 @@ class Hand:
 
     def nib(self):
         return pen.Nib(self.W, self.nib_angle, self.nib_thickness)
+
+    def tilted(self, width):
+        """The quill tilted onto a corner: a contact `width` nib widths across, as thick
+        as the flat quill's, at the same angle."""
+        return pen.Nib(width * self.W, self.nib_angle, self.nib_thickness)
 
 
 @dataclass
@@ -201,18 +213,51 @@ class Arch:
 
 
 @dataclass
+class FootArch:
+    """The foot shoulder (as in u): the pen comes down stem `left` to the height `at`,
+    turns sharply there, and rises in a hairline along the nib's edge to stem `right`,
+    joining it partway up."""
+    left: int
+    right: int
+    at: str = "baseline"
+
+    def strokes(self, f):
+        x0, x1, y = f.x(self.left), f.x(self.right), f.y(self.at)
+        rise = (x1 - x0) * math.tan(math.radians(f.hand.nib_angle))
+        return [[(x0, y), pen.line(x1, y - rise)]]
+
+
+@dataclass
 class Crossbar:
     """A hairline crossbar across stem `col` at the height `at`: from dx0 to dx1 nib
-    widths either side of the stem's centre, rising along the nib's edge."""
+    widths either side of the stem's centre, rising along the nib's edge.
+
+    With a tick (nib widths), a tiny sharp serif drops from the hairline's right tip,
+    tick_angle degrees below the horizontal. The full nib cannot make a mark that small
+    (any stroke that does not run along its edge paints its whole width), so the tick
+    is drawn with the quill tilted onto its corner, a contact tick_width nib widths
+    across."""
     col: int
     at: str = "xheight"
     dx0: float = -0.5
     dx1: float = 0.9
+    tick: float = 0.0
+    tick_angle: float = 90.0
+    tick_width: float = 0.3
 
     def strokes(self, f):
+        h = f.hand
         x0, x1, y = f.x(self.col, self.dx0), f.x(self.col, self.dx1), f.y(self.at)
-        rise = (x1 - x0) * math.tan(math.radians(f.hand.nib_angle))
-        return [[(x0, y + rise / 2), pen.line(x1, y - rise / 2)]]
+        rise = (x1 - x0) * math.tan(math.radians(h.nib_angle))
+        out = [[(x0, y + rise / 2), pen.line(x1, y - rise / 2)]]
+        if self.tick:
+            nib, small = h.nib(), h.tilted(self.tick_width)
+            # the tilted quill's upper corner on the hairline's tip
+            tx = x1 + nib.h[0] - small.h[0]
+            ty = y - rise / 2 + nib.h[1] - small.h[1]
+            a, d = math.radians(self.tick_angle), self.tick * h.W
+            out.append([small, (tx, ty), pen.line(tx + d * math.cos(a), ty + d * math.sin(a))])
+        return out
 
 
 # ---- letters ---------------------------------------------------------------------------
@@ -237,7 +282,9 @@ ALPHABET = {
     "i": Letter([Stem(0, head=Flag(dip=0.3)), Flag(0, dy=1.2)]),
     "n": Letter([Stem(0), Arch(0, 1), Stem(1)]),
     "m": Letter([Stem(0), Arch(0, 1), Stem(1), Arch(1, 2), Stem(2)]),
-    "t": Letter([Stem(0, top="ttop", head=None), Crossbar(0)]),
+    "t": Letter([Stem(0, top="ttop", head=None), Crossbar(0, tick=0.2)]),
+    "u": Letter([Stem(0, foot=None), FootArch(0, 1), Stem(1)]),
+    "h": Letter([Stem(0, top="ascender"), Arch(0, 1), Stem(1)]),
 }
 
 
@@ -272,7 +319,7 @@ def write_svg(filename, text, hand=Hand(), anchors=True, margin=1.5):
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height:.0f}">\n')
         if anchors:
             f.write('  <g stroke="#2a78d6" stroke-width="0.4" fill="none" opacity="0.6">\n')
-            for name in ("baseline", "xheight"):
+            for name in ("baseline", "xheight", "ascender"):
                 y = top - hand.heights[name]
                 f.write(f'    <line x1="0" y1="{y:.2f}" x2="{width:.2f}" y2="{y:.2f}"/>\n')
             for ch, fr, adv in frames:
@@ -284,4 +331,4 @@ def write_svg(filename, text, hand=Hand(), anchors=True, margin=1.5):
 
 
 if __name__ == "__main__":
-    write_svg("specimen.svg", " ".join(sys.argv[1:]) or "n m i t minim")
+    write_svg("specimen.svg", " ".join(sys.argv[1:]) or "n m i t u h minimum hunt")
