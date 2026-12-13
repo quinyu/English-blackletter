@@ -8,17 +8,20 @@ Three things, kept apart:
             counter + that apart. And the scribe's ways with the serifs: the pen's
             entry angle (the foot's cut down to the baseline), its exit angle (the flick
             out of the foot), and how far a flag dips into its stem.
-  bricks    the strokes, each defined once: Stem, Arch, FootArch, WedgeSerif, Flag,
-            Crossbar. A
-            brick knows its place only through anchors: a stem column (0 is the
-            letter's first stem) and a named height ("baseline", "xheight"), each with
-            an optional offset in nib widths (the named heights are the Hand's: the
-            baseline, the x-height, the ascender and descender lines, and the top of a
-            t). A Stem brings its Flag and
-            WedgeSerif with it, unless told otherwise.
+  bricks    the strokes, each defined once: Stem, Arch, FootArch, Bowl, WedgeSerif,
+            Flag, Crossbar. A brick knows its place only through anchors: a stem column
+            (0 is the letter's first stem) and a named height ("baseline", "xheight"),
+            each with an optional offset in nib widths (the named heights are the
+            Hand's: the baseline, the x-height, the ascender and descender lines, the
+            top of a t, and the bowl: where a bowl's bottom hairline reaches the
+            right-hand column). A Stem brings its Flag and WedgeSerif with it, unless
+            told otherwise.
   ALPHABET  each letter as a list of bricks: an n is Stem + Arch + Stem, an m is
             Stem + Arch + Stem + Arch + Stem, a u is Stem + FootArch + Stem, an h is an
-            n whose first stem rises to the ascender.
+            n whose first stem rises to the ascender, an l a lone stem that does. b, d, p
+            and q are each one Stem and one Bowl: the stem rises to the ascender (b, d)
+            or drops to the descender (p, q), and the bowl springs from it to the right
+            (b, p) or to the left (d, q).
 
 A letter's frame turns anchors into points. Its left bearing is the letter's left
 edge; its first stem stands one bearing to the right of it; its right bearing is one
@@ -28,7 +31,8 @@ Textura Quadrata. The bricks' strokes all go to the exact engine (pen.py), which
 them: a brick can end exactly where the next begins (an Arch at the top of the next
 Stem), and their meeting is a sharp corner.
 
-Run:  python3 letters.py [TEXT ...]   → specimen.svg (default: n m i t u h minimum hunt), with the anchors
+Run:  python3 letters.py [TEXT ...]   → specimen.svg (default: n m i t u h l b d p q plumb quid),
+      with the anchors
 """
 import math
 import sys
@@ -57,8 +61,10 @@ class Hand:
                                     # pen angle, so that it is a pure hairline along the nib's edge)
     foot_tail: float = 0.3          # nib widths: how long the flick is
     t_rise: float = 0.35            # nib widths: how far a t's stem rises above the x-height
-    ascender: float = 2.5           # nib widths: how far ascenders (h) rise above the x-height
-    descender: float = 2.5          # nib widths: how far descenders reach below the baseline
+    ascender: float = 2.5           # nib widths: how far ascenders (h, l, b, d) rise above the x-height
+    descender: float = 2.5          # nib widths: how far descenders (p, q) reach below the baseline
+    bowl_knee: float = 0.5          # nib widths: the radius of a bowl's knees, where the pen turns onto
+                                    # and off its far side (0: broken knees, sharp as the joins)
 
     @property
     def W(self):
@@ -76,10 +82,14 @@ class Hand:
 
     @property
     def heights(self):
-        """The named heights anchors refer to, above the baseline."""
+        """The named heights anchors refer to, above the baseline. The bowl is one
+        shoulder's rise (a hairline along the nib's edge across one pitch) above the
+        baseline: where a bowl's bottom hairline, or a u's foot shoulder, that leaves
+        one column on the baseline reaches the next."""
         W = self.W
         return {"baseline": 0.0, "xheight": self.x_height * W, "ttop": (self.x_height + self.t_rise) * W,
-                "ascender": (self.x_height + self.ascender) * W, "descender": -self.descender * W}
+                "ascender": (self.x_height + self.ascender) * W, "descender": -self.descender * W,
+                "bowl": self.pitch * math.tan(math.radians(self.nib_angle))}
 
     @property
     def entry(self):
@@ -227,6 +237,66 @@ class FootArch:
         return [[(x0, y), pen.line(x1, y - rise)]]
 
 
+def rounded(points, radius):
+    """A stroke along the polyline `points` whose corners the pen turns round arcs of
+    `radius`, each tangent to both sides of its corner; at most the largest radius that
+    fits, so that no two arcs claim the same stretch of a side. Radius 0 leaves the
+    corners sharp: breaks."""
+    turns = [0.0] + [math.atan2(pen.cross(pen.sub(k, a), pen.sub(b, k)), pen.dot(pen.sub(k, a), pen.sub(b, k)))
+                     for a, k, b in zip(points, points[1:], points[2:])] + [0.0]   # clockwise > 0
+    reach = [math.tan(abs(t) / 2) for t in turns]          # how far each arc runs back along a side, per unit radius
+    for i, (a, b) in enumerate(zip(points, points[1:])):
+        if reach[i] + reach[i + 1] > 0:
+            radius = min(radius, pen.norm(pen.sub(b, a)) / (reach[i] + reach[i + 1]))
+    stroke = [points[0]]
+    for i in range(1, len(points) - 1):
+        a, k = points[i - 1], points[i]
+        u = pen.mul(pen.sub(k, a), 1 / pen.norm(pen.sub(k, a)))
+        on = pen.sub(k, pen.mul(u, radius * reach[i]))         # where the arc leaves the side coming in
+        stroke.append(pen.line(*on))
+        if radius > 0 and turns[i]:
+            c = pen.add(on, pen.mul((-u[1], u[0]), math.copysign(radius, turns[i])))
+            stroke.append(pen.turn(*c, math.degrees(turns[i])))
+    stroke.append(pen.line(*points[-1]))
+    return stroke
+
+
+@dataclass
+class Bowl:
+    """The bowl of b, d, p and q: one stroke out of stem `col` and back into it, round
+    column `far` (to its right for b and p, to its left for d and q).
+
+    A broad-nib bowl, not a compass circle: it is a parallelogram that the pen angle
+    leans. Its top and bottom are hairlines rising along the nib's edge, where an Arch
+    and a FootArch between the two columns would be, so they leave the stem and rejoin
+    it at the pen angle, never along it: both joins are sharp corners, whatever the
+    knees. The far side is upright, a stem's width, and the pen turns onto and off it
+    round two knees of radius `knee` nib widths (None: the hand's). The knees are not
+    alike: the pen turns 90° + angle round one and 90° − angle round the other, so one
+    is a broad curve and the other nearly a corner. At 0 both knees are broken; at the
+    largest radius that fits, the far side is all curve.
+
+    The top hairline reaches the right-hand column at `top`, the bottom one at
+    `bottom`, the bowl height, so that it leaves the left-hand column on the
+    baseline."""
+    col: int
+    far: int
+    top: str = "xheight"
+    bottom: str = "bowl"
+    knee: float = None
+
+    def strokes(self, f):
+        h = f.hand
+        left, right = sorted((self.col, self.far))
+        xl, xr = f.x(left), f.x(right)
+        rise = (xr - xl) * math.tan(math.radians(h.nib_angle))
+        yt, yb = f.y(self.top), f.y(self.bottom)
+        side = {left: ((xl, yt + rise), (xl, yb + rise)), right: ((xr, yt), (xr, yb))}
+        (s0, s1), (k0, k1) = side[self.col], side[self.far]   # the joins on the stem, the knees
+        knee = (h.bowl_knee if self.knee is None else self.knee) * h.W
+        return [rounded([s0, k0, k1, s1], knee)]
+
+
 @dataclass
 class Crossbar:
     """A hairline crossbar across stem `col` at the height `at`: from dx0 to dx1 nib
@@ -267,7 +337,7 @@ class Letter:
     bricks: list = field(default_factory=list)
 
     def columns(self):
-        cols = [getattr(b, a) for b in self.bricks for a in ("col", "left", "right") if hasattr(b, a)]
+        cols = [getattr(b, a) for b in self.bricks for a in ("col", "left", "right", "far") if hasattr(b, a)]
         return max(cols) + 1
 
     def advance(self, hand):
@@ -285,6 +355,11 @@ ALPHABET = {
     "t": Letter([Stem(0, top="ttop", head=None), Crossbar(0, tick=0.2)]),
     "u": Letter([Stem(0, foot=None), FootArch(0, 1), Stem(1)]),
     "h": Letter([Stem(0, top="ascender"), Arch(0, 1), Stem(1)]),
+    "l": Letter([Stem(0, top="ascender")]),
+    "b": Letter([Stem(0, top="ascender", foot=None), Bowl(0, 1)]),
+    "d": Letter([Stem(1, top="ascender"), Bowl(1, 0)]),
+    "p": Letter([Stem(0, bottom="descender"), Bowl(0, 1)]),
+    "q": Letter([Stem(1, bottom="descender"), Bowl(1, 0)]),
 }
 
 
@@ -306,12 +381,14 @@ def assemble(text, hand, x0=0.0, baseline=0.0, alphabet=ALPHABET):
 
 def write_svg(filename, text, hand=Hand(), anchors=True, margin=1.5):
     """The text as one exact outline, with each letter's anchors drawn faintly: left and
-    right bearings, baseline and x-height."""
+    right bearings, and the ascender, x-height, baseline and descender lines."""
     W = hand.W
+    guides = ("ascender", "xheight", "baseline", "descender") if anchors else ("xheight", "baseline")
     strokes, frames, right = assemble(text, hand, x0=margin * W, baseline=0.0)
     loops = pen.outline(strokes, hand.nib())
     ys = [e.at(t)[1] for loop in loops for e in loop for t in (0, 0.25, 0.5, 0.75, 1)]
-    top = margin * W - min(ys + [-hand.heights["xheight"]])     # the baseline, below the tallest ink
+    ys += [-hand.heights[name] for name in guides]               # room for the lines drawn, ink or no ink
+    top = margin * W - min(ys)                                    # the baseline, below the tallest of them
     strokes, frames, right = assemble(text, hand, x0=margin * W, baseline=top)
     width, height = right + margin * W, top + max(ys) + margin * W
     d = pen.svg_path(pen.outline(strokes, hand.nib()))
@@ -319,7 +396,7 @@ def write_svg(filename, text, hand=Hand(), anchors=True, margin=1.5):
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height:.0f}">\n')
         if anchors:
             f.write('  <g stroke="#2a78d6" stroke-width="0.4" fill="none" opacity="0.6">\n')
-            for name in ("baseline", "xheight", "ascender"):
+            for name in guides:
                 y = top - hand.heights[name]
                 f.write(f'    <line x1="0" y1="{y:.2f}" x2="{width:.2f}" y2="{y:.2f}"/>\n')
             for ch, fr, adv in frames:
@@ -331,4 +408,4 @@ def write_svg(filename, text, hand=Hand(), anchors=True, margin=1.5):
 
 
 if __name__ == "__main__":
-    write_svg("specimen.svg", " ".join(sys.argv[1:]) or "n m i t u h minimum hunt")
+    write_svg("specimen.svg", " ".join(sys.argv[1:]) or "n m i t u h l b d p q plumb quid")
