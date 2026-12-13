@@ -5,7 +5,9 @@ Three things, kept apart:
   Hand      the nib and the metrics, in nib widths: x-height, the counter (the white
             between two stems), the side bearings, and the sizes of the flag, the foot
             and the shoulder. A vertical stroke is W·cos(angle) wide, so stems stand
-            counter + that apart.
+            counter + that apart. And the scribe's ways with the serifs: the pen's
+            entry angle (the foot's cut down to the baseline), its exit angle (the flick
+            out of the foot), and how far a flag dips into its stem.
   bricks    the strokes, each defined once: Stem, Arch, WedgeSerif, Flag, Crossbar. A
             brick knows its place only through anchors: a stem column (0 is the
             letter's first stem) and a named height ("baseline", "xheight"), each with
@@ -27,7 +29,7 @@ Run:  python3 letters.py [TEXT ...]   → specimen.svg (default: n m i t minim),
 """
 import math
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import pen
 
@@ -43,7 +45,14 @@ class Hand:
     counter: float = 1.0            # nib widths: white between neighbouring stems
     bearing: float = 0.5            # nib widths: white each side of a letter (half a counter)
     flag: tuple = (-0.45, 0.15)     # nib widths: the flag starts this far left of and above the stem's top
-    foot: tuple = (0.4, 0.45)       # nib widths: the wedge starts this far up the stem, ends this far right on the baseline
+    flag_dip: float = 0.0           # nib widths: how far a flag runs on down into the stem, merging with it
+    foot: tuple = (-0.15, 0.45)     # nib widths: the foot starts this far right of (here: left of) the
+                                    # stem's centre and this far above the baseline
+    serif_entry: float = None       # degrees below the horizontal: the foot's cut down to the baseline
+                                    # (None: the pen angle)
+    serif_exit: float = None        # degrees above the horizontal: the flick out of the foot (None: the
+                                    # pen angle, so that it is a pure hairline along the nib's edge)
+    foot_tail: float = 0.3          # nib widths: how long the flick is
     t_rise: float = 0.35            # nib widths: how far a t's stem rises above the x-height
 
     @property
@@ -64,6 +73,14 @@ class Hand:
     def heights(self):
         """The named heights anchors refer to, above the baseline."""
         return {"baseline": 0.0, "xheight": self.x_height * self.W, "ttop": (self.x_height + self.t_rise) * self.W}
+
+    @property
+    def entry(self):
+        return self.nib_angle if self.serif_entry is None else self.serif_entry
+
+    @property
+    def exit(self):
+        return self.nib_angle if self.serif_exit is None else self.serif_exit
 
     def nib(self):
         return pen.Nib(self.W, self.nib_angle, self.nib_thickness)
@@ -91,49 +108,80 @@ class Frame:
 
 @dataclass
 class Flag:
-    """The head: a short stroke onto the top of a stem."""
-    col: int
+    """The head: a short stroke onto the top of a stem. With a dip (nib widths; None: the
+    hand's) it runs on down into the stem instead of stopping at its top; as a stem's
+    head, the pen then goes straight on down the stem, so that head and stem merge into
+    one stroke."""
+    col: int = 0
     at: str = "xheight"
     dy: float = 0.0
+    dip: float = None
+
+    def merges(self, hand):
+        return (hand.flag_dip if self.dip is None else self.dip) > 0
 
     def strokes(self, f):
+        W = f.hand.W
+        dip = f.hand.flag_dip if self.dip is None else self.dip
         x, y, (fx, fy) = f.x(self.col), f.y(self.at, self.dy), f.hand.flag
-        return [[(x + fx * f.hand.W, y - fy * f.hand.W), pen.line(x, y)]]
+        return [[(x + fx * W, y - fy * W), pen.line(x, y + dip * W)]]
 
 
 @dataclass
 class WedgeSerif:
-    """The foot: a short separate stroke from low on the stem down to the right, onto
-    the baseline."""
-    col: int
+    """The foot: a separate stroke that starts a little left of the stem's centre, low on
+    the stem, cuts down to the baseline at the entry angle, and there turns (a break) and
+    flicks out to the right at the exit angle in a short tail. Angles in degrees (None:
+    the hand's)."""
+    col: int = 0
     at: str = "baseline"
+    entry: float = None
+    exit: float = None
 
     def strokes(self, f):
-        x, y, (fx, fy) = f.x(self.col), f.y(self.at), f.hand.foot
-        return [[(x, y - fy * f.hand.W), pen.line(x + fx * f.hand.W, y)]]
+        h, W = f.hand, f.hand.W
+        entry = math.radians(h.entry if self.entry is None else self.entry)
+        exit_ = math.radians(h.exit if self.exit is None else self.exit)
+        fx, fy = h.foot
+        x0, y0 = f.x(self.col, fx), f.y(self.at, fy)                     # the pen comes down
+        x1, y1 = x0 + fy * W / math.tan(entry), f.y(self.at)              # cut to the baseline
+        x2, y2 = x1 + h.foot_tail * W * math.cos(exit_), y1 - h.foot_tail * W * math.sin(exit_)
+        return [[(x0, y0), pen.line(x1, y1), pen.line(x2, y2)]]           # and the flick
 
 
 @dataclass
 class Stem:
     """A vertical stroke in column `col`, from `top` down to `bottom` (named heights,
-    raised by top_dy / bottom_dy nib widths), with its head and foot bricks (None for
-    none)."""
+    raised by top_dy / bottom_dy nib widths), with a head and a foot: brick templates
+    that the stem places at its own top and bottom (e.g. head=Flag(dip=0.3)); None for
+    none."""
     col: int
     top: str = "xheight"
     top_dy: float = 0.0
     bottom: str = "baseline"
     bottom_dy: float = 0.0
-    head: type = Flag
-    foot: type = WedgeSerif
+    head: Flag = field(default_factory=Flag)
+    foot: WedgeSerif = field(default_factory=WedgeSerif)
 
     def strokes(self, f):
         x = f.x(self.col)
         top = f.y(self.top, self.top_dy)
         bottom = f.y(self.bottom, self.bottom_dy) - (f.hand.foot[1] * f.hand.W if self.foot else 0.0)
-        out = self.head(self.col, self.top, self.top_dy).strokes(f) if self.head else []
-        out.append([(x, top), pen.line(x, bottom)])
+        out = []
+        if self.head:
+            head = replace(self.head, col=self.col, at=self.top, dy=self.top_dy).strokes(f)
+            if isinstance(self.head, Flag) and self.head.merges(f.hand):
+                # the pen does not lift: it comes down the flag, dips into the stem and
+                # goes on down it, so head and stem are one stroke with one top
+                start, (_, end) = head[0][0], head[0][1]
+                out.append([start, pen.line(*end), pen.line(x, bottom)])
+            else:
+                out += head
+                out.append([(x, top), pen.line(x, bottom)])
+        else:
+            out.append([(x, top), pen.line(x, bottom)])
         if self.foot:
-            out += self.foot(self.col, self.bottom).strokes(f)
+            out += replace(self.foot, col=self.col, at=self.bottom).strokes(f)
         return out
 
 
@@ -186,7 +234,7 @@ class Letter:
 
 
 ALPHABET = {
-    "i": Letter([Stem(0), Flag(0, dy=1.2)]),
+    "i": Letter([Stem(0, head=Flag(dip=0.3)), Flag(0, dy=1.2)]),
     "n": Letter([Stem(0), Arch(0, 1), Stem(1)]),
     "m": Letter([Stem(0), Arch(0, 1), Stem(1), Arch(1, 2), Stem(2)]),
     "t": Letter([Stem(0, top="ttop", head=None), Crossbar(0)]),
