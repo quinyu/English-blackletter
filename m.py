@@ -1,22 +1,50 @@
-"""The letter m, drawn with the exact engine of arch.py.
+"""The letter m in Textura Quadrata, drawn with the exact engine (pen.py).
 
-Two arch strokes: the first goes up the first stem, over a half circle and down the
-second stem; the second goes up the second stem, over and down the third. The middle
-stem is written twice, down and then up again, as a pen writing an m goes. Each stroke
-is its exact outline (arch.arch_outline); both go into one SVG path. They run the same
-way round, so the path's default (nonzero) fill paints their union in one piece, with
-no seam where they overlap.
+Spacing: the stems stand so that the white between the inner edges of two neighbours,
+COUNTER, is the nib's width. A vertical stroke is W·cos(angle) wide, so the stems are
+COUNTER + W·cos(angle) apart.
+
+Strokes, with the pen lifted between them:
+  flag      a short stroke at the top of each stem
+  stem      the first stem, straight down
+  shoulder  for the second and third stems: from the stem before, below its flag, a thin
+            stroke rising to the right, a sharp corner (a break) at the top, and the
+            stem straight down
+  foot      a short separate stroke down to the right at the bottom of each stem: the
+            wedge
 """
-import arch
+import math
 
+import pen
+
+W, ANGLE = 20, 30           # nib width; nib angle, degrees from the horizontal
+COUNTER = W                 # white between the inner edges of neighbouring stems
 X = 30                      # the first stem
-BOTTOM, TOP = 130, 60       # the stems run between these heights
-R = 25                      # radius of each turn: the stems are 2R apart
+TOP, BASE = 40, 140         # x-line and baseline: an x-height of five nib widths
 
-strokes = [arch.arch_outline(X, BOTTOM, TOP, R),
-           arch.arch_outline(X + 2 * R, BOTTOM, TOP, R)]
+FLAG = (-0.45 * W, -0.15 * W)   # the flag: from this far off the stem's top, to the top
+SHOULDER = 0.75                 # the shoulder leaves the stem before this far below the top,
+                                # in stem spacings (its rise: steeper than the nib, so not a bare line)
+FOOT = (0.4 * W, 0.45 * W)      # the foot: from the stem this far above the baseline, down to
+                                # the baseline and this far to the right
 
-with open("m.svg", "w") as f:
-    f.write('<svg xmlns="http://www.w3.org/2000/svg" width="170" height="150">\n'
-            f'  <path d="{" ".join(strokes)}" fill="black"/>\n'
-            '</svg>\n')
+STEM = W * math.cos(math.radians(ANGLE))    # width of a vertical stroke
+PITCH = COUNTER + STEM                      # stem to stem, centre to centre
+stems = [X + i * PITCH for i in range(3)]
+foot_top = BASE - FOOT[1]
+
+strokes = []
+for i, x in enumerate(stems):
+    strokes.append([(x + FLAG[0], TOP + FLAG[1]), pen.line(x, TOP)])              # flag
+    if i == 0:
+        strokes.append([(x, TOP), pen.line(x, foot_top)])                        # stem
+    else:
+        strokes.append([(stems[i - 1], TOP + SHOULDER * PITCH),                  # shoulder:
+                        pen.line(x, TOP),                                        #   rise, corner,
+                        pen.line(x, foot_top)])                                  #   stem
+    strokes.append([(x, foot_top), pen.line(x + FOOT[0], BASE)])                 # foot
+
+if __name__ == "__main__":
+    nib = pen.Nib(W, ANGLE)
+    pen.write_svg("m.svg", strokes, nib, width=round(stems[-1] + W + 20), height=BASE + 25)
+    print(f"stems {PITCH:.2f} apart; counters {COUNTER:.2f} wide; {len(strokes)} strokes")
