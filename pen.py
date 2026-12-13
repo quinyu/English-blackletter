@@ -1,5 +1,9 @@
-"""Exact broad-nib strokes: the outline swept by a straight nib held at a fixed angle
-(the Minkowski sum of the nib and the path), as one SVG path.
+"""Exact broad-nib strokes: the outline swept by a nib held at a fixed angle (the
+Minkowski sum of the nib and the path), as one SVG path.
+
+The nib is a thin rectangle: an edge `width` long at `angle`, and `thickness` across it,
+so that a stroke drawn along the edge (a hairline) still leaves a trace. With no
+thickness it is a bare edge.
 
 A letter is a list of strokes, and the pen lifts between strokes. A stroke is a start
 point followed by moves: `line(x, y)` goes straight to a point, `turn(cx, cy, degrees)`
@@ -7,15 +11,18 @@ goes round a centre through an angle (positive is clockwise on the screen). Wher
 moves meet at an angle the path has a corner, a break; nothing more is needed for it.
 
 How the outline is found:
-  * Every move is cut into pieces whose sweep is simple. A straight move sweeps a
-    parallelogram. An arc is cut wherever it runs along the nib (its tangent parallel to
-    the nib); each part sweeps the region between the arc shifted by -h and by +h, closed
-    by the nib at its two ends (h is half the nib, as a vector).
-  * The letter is the union of these regions. Their edges, straight lines and circular
-    arcs, are cut wherever they cross, and a piece of edge is kept when the letter is
-    inked on one side of it and not on the other. The kept pieces are joined end to end
-    into closed loops: the outline runs clockwise on the screen, any enclosed counter
-    anticlockwise, so the SVG fill paints exactly the letter.
+  * A point is inked when the nib, centred on it, touches the path: for each straight
+    move or arc, an exact test (does it cross the nib's edges, or lie within it).
+  * The outline is made of two kinds of edge, and of nothing else. Along the path, each
+    corner of the nib traces a copy of the path, shifted by that corner. And the nib's
+    own edges, wherever the pen stops (at the ends of each move) or slides along one of
+    them (where an arc's tangent runs parallel to it); everywhere else the nib moves
+    across its edges and leaves ink on both sides.
+  * These candidate edges, straight lines and circular arcs, are cut wherever they
+    cross, and a piece is kept when there is ink on one side of it and not on the
+    other. The kept pieces are joined end to end into closed loops: the outline runs
+    clockwise on the screen, any enclosed counter anticlockwise, so the SVG fill paints
+    exactly the letter.
 Every step is exact up to floating-point rounding: the outline is made of the true lines
 and arcs, not of samples.
 """
@@ -27,12 +34,30 @@ SIDE = 1e-4         # how far to either side of an edge it is tested for ink
 
 
 class Nib:
-    """A straight nib `width` long, held at `angle` degrees anticlockwise from the horizontal."""
+    """A nib `width` long and `thickness` across, its edge held at `angle` degrees
+    anticlockwise from the horizontal."""
 
-    def __init__(self, width, angle):
-        self.width, self.angle = width, angle
+    def __init__(self, width, angle, thickness=0.0):
+        self.width, self.angle, self.thickness = width, angle, thickness
         a = math.radians(angle)
-        self.h = (width / 2 * math.cos(a), -width / 2 * math.sin(a))   # half the nib; SVG's y points down
+        # half the nib along its edge, and half across it (SVG's y points down)
+        self.h = (width / 2 * math.cos(a), -width / 2 * math.sin(a))
+        self.k = (thickness / 2 * math.sin(a), thickness / 2 * math.cos(a))
+        h, k = self.h, self.k
+        self.corners = [(h[0] + k[0], h[1] + k[1]), (h[0] - k[0], h[1] - k[1]),
+                        (-h[0] - k[0], -h[1] - k[1]), (-h[0] + k[0], -h[1] + k[1])]
+
+    def edges_at(self, pt):
+        """The nib's outline, centred on pt (no edges of no length)."""
+        c = [(pt[0] + x, pt[1] + y) for x, y in self.corners]
+        return [Line(c[i], c[(i + 1) % 4]) for i in range(4) if not close(c[i], c[(i + 1) % 4], 1e-12)]
+
+    def directions(self):
+        """The directions of the nib's edges, as angles on the screen."""
+        out = [math.atan2(self.h[1], self.h[0])]
+        if self.thickness > 0:
+            out.append(math.atan2(self.k[1], self.k[0]))
+        return out
 
 
 def line(x, y):
@@ -111,49 +136,10 @@ class Arc:
         return Arc(self.c, self.r, self.a1, self.a0)
 
 
-# ---- what one move sweeps --------------------------------------------------------------
+# ---- what the nib sweeps ---------------------------------------------------------------
 
-class Sweep:
-    """The region a piece of path sweeps: its edges, and a test for a point inside it."""
-
-    def __init__(self, piece, h):
-        self.piece, self.h = piece, h
-        if isinstance(piece, Line):
-            p, q = piece.p, piece.q
-            self.edges = [Line(sub(p, h), sub(q, h)), Line(sub(q, h), add(q, h)),
-                          Line(add(q, h), add(p, h)), Line(add(p, h), sub(p, h))]
-        else:
-            c, r, a0, a1 = piece.c, piece.r, piece.a0, piece.a1
-            s, e = piece.at(0), piece.at(1)
-            self.edges = [Arc(sub(c, h), r, a0, a1), Line(sub(e, h), add(e, h)),
-                          Arc(add(c, h), r, a1, a0), Line(add(s, h), sub(s, h))]
-
-    def contains(self, pt):
-        """Is pt inked: does the nib, centred on pt, touch this piece of path?"""
-        h = self.h
-        if isinstance(self.piece, Line):
-            d = sub(self.piece.q, self.piece.p)
-            det = cross(d, h)
-            if abs(det) < 1e-12:
-                return False                                   # moved along its own edge: no area
-            f = sub(pt, self.piece.p)
-            s, t = cross(f, h) / det, cross(d, f) / det
-            return 0 <= s <= 1 and -1 <= t <= 1
-        c, r = self.piece.c, self.piece.r
-        f = sub(pt, c)
-        a, b, k = dot(h, h), -2 * dot(f, h), dot(f, f) - r * r  # |f - t h|^2 = r^2
-        disc = b * b - 4 * a * k
-        if disc < 0:
-            return False
-        for t in ((-b - math.sqrt(disc)) / (2 * a), (-b + math.sqrt(disc)) / (2 * a)):
-            if -1 <= t <= 1 and 0 <= self.piece.param(sub(pt, mul(h, t))) <= 1:
-                return True
-        return False
-
-
-def pieces(strokes, nib):
-    """The letter's moves as simple pieces: lines, and arcs cut where they run along the nib."""
-    along = math.atan2(nib.h[1], nib.h[0])                  # the nib's direction, as on the screen
+def pieces(strokes):
+    """The letter's moves as Line and Arc pieces."""
     out = []
     for stroke in strokes:
         cur = stroke[0]
@@ -161,22 +147,54 @@ def pieces(strokes, nib):
             if move[0] == "line":
                 out.append(Line(cur, move[1]))
                 cur = move[1]
-                continue
-            c, deg = move[1], move[2]
-            r = norm(sub(cur, c))
-            a0 = math.atan2(cur[1] - c[1], cur[0] - c[0])
-            arc = Arc(c, r, a0, a0 + math.radians(deg))
-            # the tangent at angle a is parallel to the nib where a = along ± 90°, every 180°
-            cuts = []
-            for k in range(-4, 5):
-                t = arc.param((c[0] + math.cos(along + math.pi / 2 + k * math.pi),
-                               c[1] + math.sin(along + math.pi / 2 + k * math.pi)))
-                if 1e-9 < t < 1 - 1e-9:
-                    cuts.append(t)
-            ts = [0.0] + sorted(set(round(t, 12) for t in cuts)) + [1.0]
-            out += [arc.part(t0, t1) for t0, t1 in zip(ts, ts[1:])]
-            cur = arc.at(1)
+            else:
+                c, deg = move[1], move[2]
+                a0 = math.atan2(cur[1] - c[1], cur[0] - c[0])
+                arc = Arc(c, norm(sub(cur, c)), a0, a0 + math.radians(deg))
+                out.append(arc)
+                cur = arc.at(1)
     return out
+
+
+def stops(piece, nib):
+    """Where the nib's own edges may be part of the outline: the ends of the piece, and
+    the points of an arc where its tangent runs parallel to an edge of the nib."""
+    out = [piece.at(0), piece.at(1)]
+    if isinstance(piece, Arc):
+        for d in nib.directions():
+            for m in range(-4, 5):
+                a = d + math.pi / 2 + m * math.pi            # the tangent at angle a runs along d
+                t = piece.param((piece.c[0] + math.cos(a), piece.c[1] + math.sin(a)))
+                if 0 < t < 1:
+                    out.append(piece.at(t))
+    return out
+
+
+def candidates(piece, nib):
+    """Every edge the outline can be made of, for one piece of path."""
+    out = []
+    for v in nib.corners:                                     # the corners' traces
+        if isinstance(piece, Line):
+            out.append(Line(add(piece.p, v), add(piece.q, v)))
+        else:
+            out.append(Arc(add(piece.c, v), piece.r, piece.a0, piece.a1))
+    for pt in stops(piece, nib):                              # the nib where it stops or slides
+        out += nib.edges_at(pt)
+    return [e for e in out if length(e) > TOL]
+
+
+def touches(piece, pt, nib):
+    """Does the nib, centred on pt, touch this piece of path?"""
+    u = (nib.h[0] / norm(nib.h), nib.h[1] / norm(nib.h))
+    w = (-u[1], u[0])
+    for end in (piece.at(0), piece.at(1)):                    # an end within the nib
+        d = sub(end, pt)
+        if abs(dot(d, u)) <= nib.width / 2 and abs(dot(d, w)) <= nib.thickness / 2:
+            return True
+    for e in nib.edges_at(pt):                                # the piece crossing its outline
+        if crossings(piece, e)[0]:
+            return True
+    return False
 
 
 # ---- where edges cross -----------------------------------------------------------------
@@ -251,14 +269,13 @@ def length(e):
 
 def outline(strokes, nib):
     """The letter's outline: closed loops of Line and Arc edges."""
-    sweeps = [Sweep(p, nib.h) for p in pieces(strokes, nib)]
-    sweeps = [s for s in sweeps if not (isinstance(s.piece, Line) and abs(cross(sub(s.piece.q, s.piece.p), nib.h)) < 1e-12)]
+    path = [p for p in pieces(strokes) if length(p) > TOL]
 
     def inked(pt):
-        return any(s.contains(pt) for s in sweeps)
+        return any(touches(p, pt, nib) for p in path)
 
     kept = []
-    for e in split([e for s in sweeps for e in s.edges]):
+    for e in split([e for p in path for e in candidates(p, nib)]):
         m, d = e.at(0.5), e.direction(0.5)
         n = mul((-d[1], d[0]), SIDE / norm(d))               # to the right of travel, on the screen
         right, left = inked(add(m, n)), inked(sub(m, n))
@@ -266,7 +283,7 @@ def outline(strokes, nib):
             continue                                          # inside the letter, or outside it
         e = e if right else e.reversed()                      # keep the ink on the right
         if not any(close(e.at(0), k.at(0)) and close(e.at(1), k.at(1)) and close(e.at(0.5), k.at(0.5)) for k in kept):
-            kept.append(e)                                    # (a stroke retraced: one copy)
+            kept.append(e)                                    # (an edge found twice: one copy)
     loops = []
     while kept:
         loop = [kept.pop(0)]
@@ -283,17 +300,32 @@ def outline(strokes, nib):
     return loops
 
 
+def join(p, e):
+    """p and e as one edge, if e continues p (a line in line, an arc on round), else None."""
+    if isinstance(p, Line) and isinstance(e, Line):
+        d, f = sub(p.q, p.p), sub(e.q, e.p)
+        if abs(cross(d, f)) < 1e-9 * norm(d) * norm(f) and dot(d, f) > 0:
+            return Line(p.p, e.q)
+    elif isinstance(p, Arc) and isinstance(e, Arc):
+        if close(p.c, e.c) and abs(p.r - e.r) < 1e-9 and (p.a1 - p.a0) * (e.a1 - e.a0) > 0:
+            return Arc(p.c, p.r, p.a0, p.a1 + (e.a1 - e.a0))
+    return None
+
+
 def merge(loop):
-    """Join neighbouring edges that continue each other (a line in line, an arc on round)."""
+    """Join neighbouring edges that continue each other, round the whole loop."""
     out = [loop[0]]
     for e in loop[1:]:
-        p = out[-1]
-        if isinstance(p, Line) and isinstance(e, Line) and abs(cross(sub(p.q, p.p), sub(e.q, e.p))) < 1e-9 * norm(sub(p.q, p.p)) * norm(sub(e.q, e.p)) and dot(sub(p.q, p.p), sub(e.q, e.p)) > 0:
-            out[-1] = Line(p.p, e.q)
-        elif isinstance(p, Arc) and isinstance(e, Arc) and close(p.c, e.c) and abs(p.r - e.r) < 1e-9 and (p.a1 - p.a0) * (e.a1 - e.a0) > 0:
-            out[-1] = Arc(p.c, p.r, p.a0, p.a1 + (e.a1 - e.a0))
+        j = join(out[-1], e)
+        if j:
+            out[-1] = j
         else:
             out.append(e)
+    while len(out) > 1:                                       # where the loop closes on itself
+        j = join(out[-1], out[0])
+        if not j:
+            break
+        out = [j] + out[1:-1]
     return out
 
 
