@@ -9,7 +9,7 @@ Three things, kept apart:
             entry angle (the foot's cut down to the baseline), its exit angle (the flick
             out of the foot), and how far a flag dips into its stem.
   bricks    the strokes, each defined once: Stem, Arch, FootArch, Bowl, WedgeSerif,
-            Flag, Crossbar. A brick knows its place only through anchors: a stem column
+            Flag, Crossbar, Tittle. A brick knows its place only through anchors: a stem column
             (0 is the letter's first stem) and a named height ("baseline", "xheight"),
             each with an optional offset in nib widths (the named heights are the
             Hand's: the baseline, the x-height, the ascender and descender lines, the
@@ -401,6 +401,34 @@ class Bowl:
 
 
 @dataclass
+class Tittle:
+    """The stroke over an i, as a scribe at speed makes it: the nib turned to run along
+    the stroke, so that only a hairline shows, and carried round a slight arch, the pen
+    already on its way down to the next letter. It sets off at `start` degrees above the
+    horizontal and turns `sweep` degrees clockwise round a curve of radius `radius` nib
+    widths, the pen turning in the hand as it goes so that the nib keeps running along
+    the curve. Its middle stands dy nib widths above the x-height, dx right of the stem.
+
+    The turn must be at least the angle the nib's own width spans at that radius:
+    turned less, the nib's straight edge never reaches the middle of the curve's
+    outside, and leaves a dent there."""
+    col: int = 0
+    dy: float = 1.2
+    dx: float = 0.1
+    start: float = 55.0
+    sweep: float = 65.0
+    radius: float = 1.0
+
+    def strokes(self, f):
+        h, W = f.hand, f.hand.W
+        a = math.radians(self.start)
+        c = (self.radius * W * math.sin(a), self.radius * W * math.cos(a))   # to the right of travel
+        mid = pen.rotate((0.0, 0.0), c, math.radians(self.sweep) / 2)
+        shift = pen.sub((f.x(self.col, self.dx), f.y("xheight", self.dy)), mid)
+        return [[pen.Nib(W, self.start, h.nib_thickness), shift, pen.twist(*pen.add(c, shift), self.sweep)]]
+
+
+@dataclass
 class Crossbar:
     """A hairline crossbar across stem `col` at the height `at`: from dx0 to dx1 nib
     widths either side of the stem's centre, rising along the nib's edge.
@@ -461,7 +489,7 @@ class Letter:
 
 
 ALPHABET = {
-    "i": Letter([Stem(0, head=Flag(dip=0.3)), Flag(0, dy=1.2)]),
+    "i": Letter([Stem(0, head=Flag(dip=0.3)), Tittle(0)]),
     "n": Letter([Stem(0), Arch(0, 1), Stem(1)]),
     "m": Letter([Stem(0), Arch(0, 1), Stem(1), Arch(1, 2), Stem(2)]),
     "t": Letter([Stem(0, top="ttop", head=None), Crossbar(0, tick=0.2)]),
