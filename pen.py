@@ -319,13 +319,13 @@ def crossings(e, f):
                 on_both(add(m, mul((-u[1], u[0]), s * hh)))
     else:
         ln, arc = (e, f) if isinstance(e, Line) else (f, e)
-        d, g = sub(ln.q, ln.p), sub(ln.p, arc.c)
-        a, b, k = dot(d, d), 2 * dot(d, g), dot(g, g) - arc.r ** 2
-        disc = b * b - 4 * a * k
-        if disc >= -1e-9:
-            sq = math.sqrt(max(disc, 0.0))
-            for t in {(-b - sq) / (2 * a), (-b + sq) / (2 * a)}:
-                on_both(ln.at(t))
+        u = mul(sub(ln.q, ln.p), 1 / norm(sub(ln.q, ln.p)))
+        g = sub(arc.c, ln.p)
+        along, off = dot(g, u), cross(u, g)            # the centre's foot on the line, its distance off it
+        if abs(off) <= arc.r + 1e-9:                    # (a tangent, to within rounding: one point)
+            s = math.sqrt(max(arc.r ** 2 - off ** 2, 0.0))
+            for t in {along - s, along + s}:
+                on_both(add(ln.p, mul(u, t)))
     return te, tf
 
 
