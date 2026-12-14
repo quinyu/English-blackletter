@@ -37,21 +37,27 @@ the vowel signs add none. That is how a font behaves.
    - A pen stroke laid against a body overlaps it in ink. It does not stop
      1–3 px short, every time, with the same stem.
 
-3. **The vowel signs ignore their neighbours.**
-   - Each sign is one fixed shape at one fixed offset, whatever the letter's width.
-   - The i sign (gigu) starts about one full advance to the left of its letter.
-   - The u sign (zhabkyu) is a long swash that runs left, under the previous
-     letter, and often crosses that letter's stem.
-   - In 23 rows, 42 ink pieces join two or more different letters (`spec_coll.py`).
-   - 36 of 190 pieces above the letters are wider than 3 advances, because the
-     e and o signs of one group run into the i sign of the next group and merge
-     with it.
-   - Under nga, which has no stem, the u swash floats free, attached to nothing.
+3. **Vowel signs over neighbours: retracted as a fault.** I first reported
+   the signs "ignoring their neighbours". The user corrected this: Tibetan does
+   not require syllables to keep their marks to themselves, and in cursive the
+   signs reach over neighbouring letters and syllables as a matter of course.
+   The measurements stand as description only:
+   - each sign is one fixed shape at one fixed offset, whatever the letter
+     (a font property, as in 1);
+   - the i sign starts about one advance left of its letter;
+   - the u swash runs left under the previous letter;
+   - 42 ink pieces in 23 rows join two or more letters, and 36 of 190 pieces
+     above the line are wider than 3 advances (`spec_coll.py`);
+   - under nga the u swash is attached to nothing.
 
-4. **Marks pile up when there are two below.** In rows 6.0, 8.0 (glyphs 5–8)
-   and 8.5, every letter carries a sweep below as well as the u swash. They stack
-   into two or three parallel layers of scales across the whole row. A scribe
-   would shorten or reshape one of them; this display draws both, unchanged.
+   Whether any of this is a fault is **not established**: I have no measured
+   manuscript dbu med to compare against.
+
+4. **Two sweeps below the line.** In rows 6.0, 8.0 (glyphs 5–8) and 8.5,
+   every letter carries a sweep below as well as the u swash, and they stack
+   into two or three parallel layers along the row. It is a fact that the two
+   are drawn unchanged, one over the other. I have **not established** from
+   manuscripts how a scribe treats them, so this is not claimed as a fault.
 
 5. **The numerals are uneven.**
    - The zero is about 40 % heavier than the other digits: its stroke is
