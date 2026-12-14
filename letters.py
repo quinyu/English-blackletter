@@ -28,8 +28,10 @@ edge; its first stem stands one bearing to the right of it; its right bearing is
 bearing past its last stem, and the next letter starts there. With both bearings half a
 counter, the white between letters equals the white inside them: the even fence of
 Textura Quadrata. The bricks' strokes all go to the exact engine (pen.py), which unions
-them: a brick can end exactly where the next begins (an Arch at the top of the next
-Stem), and their meeting is a sharp corner.
+them: a brick can end exactly where the next begins (a FootArch on the next Stem), and
+their meeting is a sharp corner. Where the pen does not lift between two bricks, they
+are one stroke: an Arch, the shoulder, leads into the head of the Stem it reaches, and
+that stem draws it as the start of its own stroke.
 
 Run:  python3 letters.py [TEXT ...]   → specimen.svg (default: n m i t u h l b d p q plumb quid),
       with the anchors
@@ -184,7 +186,11 @@ class Stem:
 
     With a lean (degrees), the stem above the height `bend` leans back to the left
     that far from upright, its head with it, and stands upright below: one stroke that
-    turns at the bend (as the d's ascender leans back over its bowl)."""
+    turns at the bend (as the d's ascender leans back over its bowl).
+
+    Led by an Arch (the shoulder into this stem), the stroke begins on the Arch's left
+    stem: the pen pulls the hairline up along the nib's edge to where this stem's head
+    begins, makes the head, and goes on down, all without a lift."""
     col: int
     top: str = "xheight"
     top_dy: float = 0.0
@@ -195,7 +201,7 @@ class Stem:
     lean: float = 0.0
     bend: str = "xheight"
 
-    def strokes(self, f):
+    def strokes(self, f, lead=None):
         x = f.x(self.col)
         top = f.y(self.top, self.top_dy)
         bottom = f.y(self.bottom, self.bottom_dy) - (f.hand.foot[1] * f.hand.W if self.foot else 0.0)
@@ -204,38 +210,52 @@ class Stem:
             bend = f.y(self.bend)
             spine = [(x - (bend - top) * math.tan(math.radians(self.lean)), top), (x, bend), (x, bottom)]
         down = [pen.line(*p) for p in spine[1:]]
-        out = []
+        out, first = [], [spine[0]]                  # the pen's way in, down to the top of the spine
         if self.head:
             dx = (spine[0][0] - x) / f.hand.W
             head = replace(self.head, col=self.col, at=self.top, dy=self.top_dy, dx=dx).strokes(f)
-            if isinstance(self.head, Flag) and self.head.merges(f.hand):
-                # the pen does not lift: it comes down the flag, dips into the stem and
-                # goes on down it, so head and stem are one stroke with one top
+            if lead or (isinstance(self.head, Flag) and self.head.merges(f.hand)):
+                # the pen does not lift: it makes the head (a dipping flag runs on into the
+                # stem) and goes on down, so head and stem are one stroke with one top
                 start, (_, end) = head[0][0], head[0][1]
-                out.append([start, pen.line(*end)] + down)
+                first = [start, end]
             else:
                 out += head
-                out.append([spine[0]] + down)
-        else:
-            out.append([spine[0]] + down)
+        if lead:
+            first = [lead_in(f, lead.left, first[0])] + first
+        out.append([first[0]] + [pen.line(*p) for p in first[1:]] + down)
         if self.foot:
             out += replace(self.foot, col=self.col, at=self.bottom).strokes(f)
         return out
 
 
+def lead_in(f, left, to):
+    """Where on the centre line of stem `left` a hairline must leave it to arrive at the
+    point `to` along the nib's edge."""
+    x0 = f.x(left)
+    return (x0, to[1] + (to[0] - x0) * math.tan(math.radians(f.hand.nib_angle)))
+
+
 @dataclass
 class Arch:
-    """The broken shoulder: a hairline rising along the nib's edge from stem `left`,
-    below the height `at`, to the top of stem `right`, where it meets that stem in a
-    sharp corner."""
+    """The broken shoulder, as the pen makes it: set on stem `left`, it pulls a hairline
+    up along the nib's edge to where the head of stem `right` begins (that stem's top at
+    the height `at`), and goes on, without a lift, into the head and down the stem. So
+    where the hairline leaves stem `left` is not chosen: it is where a line at the pen
+    angle back from the head's start meets it. Under the shoulder, hairline and head
+    meet in a sharp corner.
+
+    In a letter with a Stem in column `right`, that stem draws the Arch as the start of
+    its own stroke; alone, an Arch draws its hairline, to where a hand's flag would
+    begin."""
     left: int
     right: int
     at: str = "xheight"
 
     def strokes(self, f):
-        x0, x1, top = f.x(self.left), f.x(self.right), f.y(self.at)
-        rise = (x1 - x0) * math.tan(math.radians(f.hand.nib_angle))
-        return [[(x0, top + rise), pen.line(x1, top)]]
+        fx, fy = f.hand.flag
+        end = (f.x(self.right, fx), f.y(self.at) - fy * f.hand.W)
+        return [[lead_in(f, self.left, end), pen.line(*end)]]
 
 
 @dataclass
@@ -428,7 +448,16 @@ class Letter:
         return 2 * hand.bearing * hand.W + hand.stem + (self.columns() - 1) * hand.pitch
 
     def strokes(self, frame):
-        return [s for b in self.bricks for s in b.strokes(frame)]
+        """The bricks' strokes. An Arch into a Stem of this letter is no stroke of its own:
+        the pen goes on from it into that stem, so the stem draws it."""
+        stems = {b.col for b in self.bricks if isinstance(b, Stem)}
+        leads = {b.right: b for b in self.bricks if isinstance(b, Arch) and b.right in stems}
+        out = []
+        for b in self.bricks:
+            if isinstance(b, Arch) and b.right in stems:
+                continue
+            out += b.strokes(frame, lead=leads.get(b.col)) if isinstance(b, Stem) else b.strokes(frame)
+        return out
 
 
 ALPHABET = {
