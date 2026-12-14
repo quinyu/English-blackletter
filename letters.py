@@ -9,13 +9,14 @@ Three things, kept apart:
             entry angle (the foot's cut down to the baseline), its exit angle (the flick
             out of the foot), and how far a flag dips into its stem.
   bricks    the strokes, each defined once: Stem, Arch, FootArch, Bowl, WedgeSerif,
-            Flag, Crossbar, Tittle. A brick knows its place only through anchors: a stem column
-            (0 is the letter's first stem) and a named height ("baseline", "xheight"),
-            each with an optional offset in nib widths (the named heights are the
-            Hand's: the baseline, the x-height, the ascender and descender lines, the
-            top of a t, and the bowl: where a bowl's bottom hairline reaches the
-            right-hand column). A Stem brings its Flag and WedgeSerif with it, unless
-            told otherwise.
+            Flag, Bar, Tittle. A brick knows its place only through anchors: a stem
+            column (0 is the letter's first stem) and a named height ("baseline",
+            "xheight"), each with an optional offset in nib widths (the named heights
+            are the Hand's: the baseline, the x-height, the ascender and descender
+            lines, and the bowl: where a bowl's bottom hairline reaches the right-hand
+            column). A Stem brings its Flag and WedgeSerif with it, unless told
+            otherwise. A brick may also look at the letter that follows: the t's Bar
+            runs on into the next letter of its word, and hooks down at the word's end.
   ALPHABET  each letter as a list of bricks: an n is Stem + Arch + Stem, an m is
             Stem + Arch + Stem + Arch + Stem, a u is Stem + Stem, the first stem's
             foot flicking on up into the second, an h is an n whose first stem rises
@@ -68,7 +69,6 @@ class Hand:
     serif_exit: float = None        # degrees above the horizontal: the flick out of the foot (None: the
                                     # pen angle, so that it is a pure hairline along the nib's edge)
     foot_tail: float = 0.3          # nib widths: how long the flick is
-    t_rise: float = 0.35            # nib widths: how far a t's stem rises above the x-height
     ascender: float = 1.25          # nib widths: how far ascenders (h, l, b, d) rise above the x-height
     descender: float = 1.25         # nib widths: how far descenders (p, q) reach below the baseline
     bowl_knee: float = 0.5          # nib widths: the radius of a bowl's knees, where the pen turns onto
@@ -97,7 +97,7 @@ class Hand:
         baseline: where a bowl's bottom hairline that leaves one column on the baseline
         reaches the next."""
         W = self.W
-        return {"baseline": 0.0, "xheight": self.x_height * W, "ttop": (self.x_height + self.t_rise) * W,
+        return {"baseline": 0.0, "xheight": self.x_height * W,
                 "ascender": (self.x_height + self.ascender) * W, "descender": -self.descender * W,
                 "bowl": self.pitch * math.tan(math.radians(self.nib_angle))}
 
@@ -445,36 +445,36 @@ class Tittle:
 
 
 @dataclass
-class Crossbar:
-    """A hairline crossbar across stem `col` at the height `at`: from dx0 to dx1 nib
-    widths either side of the stem's centre, rising along the nib's edge.
+class Bar:
+    """The t's bar: a stroke of its own, drawn after the stem. The pen sets down on the
+    centre of stem `col` (where the nib is lost in the stem) and moves straight across
+    to the right, the nib at the pen angle, so the bar is half a nib width thick; dy
+    nib widths below the x-height its top edge lies on the line.
 
-    With a tick (nib widths), a tiny sharp serif drops from the hairline's right tip,
-    tick_angle degrees below the horizontal. The full nib cannot make a mark that small
-    (any stroke that does not run along its edge paints its whole width), so the tick
-    is drawn with the quill tilted onto its corner, a contact tick_width nib widths
-    across."""
-    col: int
-    at: str = "xheight"
-    dx0: float = -0.5
-    dx1: float = 0.9
-    tick: float = 0.0
-    tick_angle: float = 90.0
-    tick_width: float = 0.3
+    What follows decides its end. Within a word (`after`, the next letter, takes it)
+    the bar runs on into the next letter's first column and the pen stops on its
+    centre line, where the nib at the pen angle covers a stem's width exactly: the
+    bar's end is lost in the stem (or the top) it meets, and the two letters are
+    joined. The manuscript joins whatever follows, minims too: "templū", "thesau",
+    "centum", "ſtolas", "[ar]genta", "ſacerdota". At a word's end the bar runs on `end`
+    nib widths past its own stem and the pen pulls down to the left, hook_angle degrees
+    below the horizontal, `hook` nib widths: a small hook that hangs below the bar's
+    end. The bar's length is fitted to "et" twice and "Et"; the hook is measured on
+    them (it hangs 0.2 to 0.5 nib widths below the bar)."""
+    col: int = 0
+    dy: float = 0.25
+    end: float = 1.55
+    hook_angle: float = 60.0
+    hook: float = 0.44
 
-    def strokes(self, f):
-        h = f.hand
-        x0, x1, y = f.x(self.col, self.dx0), f.x(self.col, self.dx1), f.y(self.at)
-        rise = (x1 - x0) * math.tan(math.radians(h.nib_angle))
-        out = [[(x0, y + rise / 2), pen.line(x1, y - rise / 2)]]
-        if self.tick:
-            nib, small = h.nib(), h.tilted(self.tick_width)
-            # the tilted quill's upper corner on the hairline's tip
-            tx = x1 + nib.h[0] - small.h[0]
-            ty = y - rise / 2 + nib.h[1] - small.h[1]
-            a, d = math.radians(self.tick_angle), self.tick * h.W
-            out.append([small, (tx, ty), pen.line(tx + d * math.cos(a), ty + d * math.sin(a))])
-        return out
+    def strokes(self, f, after=None):
+        W = f.hand.W
+        x, y = f.x(self.col), f.y("xheight") + self.dy * W
+        if after is not None and after.takes_bar():
+            return [[(x, y), pen.line(f.x(self.col + 1), y)]]
+        x1, a = x + self.end * W, math.radians(self.hook_angle)
+        return [[(x, y), pen.line(x1, y),
+                 pen.line(x1 - self.hook * W * math.cos(a), y + self.hook * W * math.sin(a))]]
 
 
 # ---- letters ---------------------------------------------------------------------------
@@ -482,6 +482,7 @@ class Crossbar:
 @dataclass
 class Letter:
     bricks: list = field(default_factory=list)
+    mark: bool = False              # a mark (punctuation), not a letter: it stands apart
 
     def columns(self):
         cols = [getattr(b, a) for b in self.bricks for a in ("col", "left", "right", "far") if hasattr(b, a)]
@@ -491,16 +492,28 @@ class Letter:
         """Left bearing to right bearing: the next letter's left bearing."""
         return 2 * hand.bearing * hand.W + hand.stem + (self.columns() - 1) * hand.pitch
 
-    def strokes(self, frame):
+    def takes_bar(self):
+        """Whether a t's bar before it runs on into it. Every letter of the hand begins at
+        the x-height with a stem or a top the bar can meet; a mark does not."""
+        return not self.mark
+
+    def strokes(self, frame, after=None):
         """The bricks' strokes. An Arch into a Stem of this letter is no stroke of its own:
-        the pen goes on from it into that stem, so the stem draws it."""
+        the pen goes on from it into that stem, so the stem draws it. `after` is the
+        letter that follows in the word (None at its end), for the bricks whose ending
+        depends on it."""
         stems = {b.col for b in self.bricks if isinstance(b, Stem)}
         leads = {b.right: b for b in self.bricks if isinstance(b, Arch) and b.right in stems}
         out = []
         for b in self.bricks:
             if isinstance(b, Arch) and b.right in stems:
                 continue
-            out += b.strokes(frame, lead=leads.get(b.col)) if isinstance(b, Stem) else b.strokes(frame)
+            if isinstance(b, Stem):
+                out += b.strokes(frame, lead=leads.get(b.col))
+            elif isinstance(b, Bar):
+                out += b.strokes(frame, after=after)
+            else:
+                out += b.strokes(frame)
         return out
 
 
@@ -508,7 +521,7 @@ ALPHABET = {
     "i": Letter([Stem(0, head=Flag(dip=0.3)), Tittle(0)]),
     "n": Letter([Stem(0), Arch(0, 1), Stem(1)]),
     "m": Letter([Stem(0), Arch(0, 1), Stem(1), Arch(1, 2), Stem(2)]),
-    "t": Letter([Stem(0, top="ttop", head=None), Crossbar(0, tick=0.2)]),
+    "t": Letter([Stem(0), Bar(0)]),
     "u": Letter([Stem(0, foot=WedgeSerif(to=1)), Stem(1)]),
     "h": Letter([Stem(0, top="ascender"), Arch(0, 1), Stem(1)]),
     "l": Letter([Stem(0, top="ascender")]),
@@ -523,13 +536,14 @@ def assemble(text, hand, x0=0.0, baseline=0.0, alphabet=ALPHABET):
     """The strokes of a line of text, each letter set at the previous one's right bearing
     (a space is a counter wide), and each letter's frame."""
     strokes, frames, x = [], [], x0
-    for ch in text:
+    for i, ch in enumerate(text):
         if ch == " ":
             x += 2 * hand.bearing * hand.W + hand.counter * hand.W
             continue
         letter = alphabet[ch]
+        nxt = text[i + 1] if i + 1 < len(text) else " "
         frame = Frame(hand, x, baseline)
-        strokes += letter.strokes(frame)
+        strokes += letter.strokes(frame, after=None if nxt == " " else alphabet[nxt])
         frames.append((ch, frame, letter.advance(hand)))
         x += letter.advance(hand)
     return strokes, frames, x
