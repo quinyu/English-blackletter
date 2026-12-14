@@ -1,14 +1,14 @@
 # Observations: illuminated calendar page (January)
 
-Source: image shared in a Claude session on 2026-12-14, provenance not yet recorded and
-the image is not committed here. Add the shelfmark/library and licence before
-committing the image or using it as calibration data.
+Source: The Rosenbach, Free Library of Philadelphia, **MS 1057/29**, Book of Hours, Use of
+Paris (Paris or Tours, 1480-1500), leaf image 0002 of the Internet Archive item
+`ms_1057_029` (Public Domain Mark). See `ms-1057-29.md` for the whole book.
 
 ## What the page is
 
-A calendar leaf from a Book of Hours, almost certainly French and of the later 15th
-century (vernacular French saints' names; the style of the border and miniature). This is
-an inference from the image, not a catalogued fact.
+A calendar leaf from that Book of Hours. The catalogue confirms what the page suggested:
+French, 1480-1500, and a "triple-graded French calendar containing many saints associated
+with Paris".
 
 * **Month:** January. The top line reads roughly *Ianuier ... xxxi iour* ("January has 31
   days"), with the **KL** monogram (*Kalendae*) as the painted initial.
@@ -41,11 +41,11 @@ an inference from the image, not a catalogued fact.
 4. **Abbreviation and punctuation are part of the script:** *Oct'* (octave), *St.*, and
    **points as word separators** (*Samt.lucien.*, *Oct.des.innocens*). The typesetting
    layer has to emit these, not spaces.
-5. **Proportions differ from the reference drawings.** Rough measurement (image is low
-   resolution: stems 3-4 px): body ~23 px, line pitch ~52 px, stems ~3.5 px, which gives
-   a body of roughly **5 nib widths** against about 4 for the n/m drawings. This is a
-   lighter small-module *textualis formata* with smaller feet, so model it as a separate
-   hand variant, not a retune of `latin_textura`.
+5. **Proportions: corrected.** A first estimate from the low-resolution copy (stems 3-4
+   px) gave a body of about 5 nib widths. That was wrong: at full resolution the main text
+   hand measures **3.2-3.7 nib widths** at a nib angle of about 28.5 deg (see
+   `ms-1057-29.md`), close to the n/m reference drawings (about 4 nib widths, 36 deg). A
+   1 px error on a 3 px stem is a 30% error; measure only from full-resolution scans.
 6. **Capital S hairline swashes** are made with the nib corner and rotation: long curling
    hairlines that a fixed-angle nib can't produce. They need angle schedules that turn
    the edge to run along the path.
