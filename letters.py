@@ -53,8 +53,9 @@ class Hand:
     bearing: float = 0.5            # nib widths: white each side of a letter (half a counter)
     flag: tuple = (-0.45, 0.15)     # nib widths: the flag starts this far left of and above the stem's top
     flag_dip: float = 0.0           # nib widths: how far a flag runs on down into the stem, merging with it
-    foot: tuple = (-0.15, 0.45)     # nib widths: the foot starts this far right of (here: left of) the
-                                    # stem's centre and this far above the baseline
+    foot: tuple = (-0.15, 0.35)     # nib widths: the foot starts this far right of (here: left of) the
+                                    # stem's centre and this far above the baseline; low enough that its
+                                    # flick leaves clear white before the next stem's foot
     serif_entry: float = None       # degrees below the horizontal: the foot's cut down to the baseline
                                     # (None: the pen angle)
     serif_exit: float = None        # degrees above the horizontal: the flick out of the foot (None: the
