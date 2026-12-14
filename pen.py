@@ -312,7 +312,10 @@ def crossings(e, f):
                 on_both(pt)
         elif d > 1e-12 and abs(e.r - f.r) - 1e-9 <= d <= e.r + f.r + 1e-9:
             a = (e.r ** 2 - f.r ** 2 + d * d) / (2 * d)
-            hh = math.sqrt(max(e.r ** 2 - a * a, 0.0))
+            # within rounding of touching (inside or out), they touch at one point: not
+            # two points a hair apart, which would leave a scrap too thin to test for ink
+            tangent = min(e.r + f.r - d, d - abs(e.r - f.r)) <= 1e-9
+            hh = 0.0 if tangent else math.sqrt(max(e.r ** 2 - a * a, 0.0))
             u = mul(sub(f.c, e.c), 1 / d)
             m = add(e.c, mul(u, a))
             for s in ((1, -1) if hh > 1e-12 else (1,)):
@@ -322,8 +325,9 @@ def crossings(e, f):
         u = mul(sub(ln.q, ln.p), 1 / norm(sub(ln.q, ln.p)))
         g = sub(arc.c, ln.p)
         along, off = dot(g, u), cross(u, g)            # the centre's foot on the line, its distance off it
-        if abs(off) <= arc.r + 1e-9:                    # (a tangent, to within rounding: one point)
-            s = math.sqrt(max(arc.r ** 2 - off ** 2, 0.0))
+        if abs(off) <= arc.r + 1e-9:
+            # within rounding of a tangent, they touch at the foot: one point (see above)
+            s = 0.0 if arc.r - abs(off) <= 1e-9 else math.sqrt(arc.r ** 2 - off ** 2)
             for t in {along - s, along + s}:
                 on_both(add(ln.p, mul(u, t)))
     return te, tf
@@ -374,20 +378,57 @@ def outline(strokes, nib):
         e = e if right else e.reversed()                      # keep the ink on the right
         if not any(close(e.at(0), k.at(0)) and close(e.at(1), k.at(1)) and close(e.at(0.5), k.at(0.5)) for k in kept):
             kept.append(e)                                    # (an edge found twice: one copy)
-    loops = []
+
+    # Where two edges run closer together than the ink test can see (a sliver thinner
+    # than SIDE between them), a stretch of outline can be found twice, along two routes
+    # a hair apart, or once whole and once in pieces. Such a second route lies along the
+    # outline, within the test's reach of it: its loose ends are cut back, and what is
+    # left of it once the loops are made is dropped. Any other loose end, or route that
+    # does not close, is an error.
+    def along(e, edges):
+        return all(any(distance(e.at(t), k) <= 10 * SIDE for k in edges if k is not e) for t in (0, 0.5, 1))
+
+    def ins(pt): return sum(close(k.at(1), pt) for k in kept)
+    def outs(pt): return sum(close(k.at(0), pt) for k in kept)
+
+    loose = True
+    while loose:
+        loose = [e for e in kept if not ins(e.at(0)) or not outs(e.at(1))]
+        for e in loose:
+            if not along(e, kept):
+                raise ValueError("the outline does not close")
+            kept.remove(e)
+    loops, spare = [], []
     while kept:
-        loop = [kept.pop(0)]
+        # begin where as many edges arrive as leave: on the outline, not on a second route
+        first = next((k for k in kept if ins(k.at(0)) == outs(k.at(0))), kept[0])
+        kept.remove(first)
+        loop = [first]
         while not close(loop[-1].at(1), loop[0].at(0)):
             nxt = [k for k in kept if close(k.at(0), loop[-1].at(1))]
             if not nxt:
-                raise ValueError("the outline does not close")
+                spare += loop                                 # a route that does not close
+                break
             d = loop[-1].direction(1)
             # where several edges leave one point, take the sharpest turn to the right
             best = max(nxt, key=lambda k: math.atan2(cross(d, k.direction(0)), dot(d, k.direction(0))))
             kept.remove(best)
             loop.append(best)
-        loops.append(merge(loop))
+        else:
+            loops.append(merge(loop))
+    for e in spare:
+        if not along(e, [k for loop in loops for k in loop]):
+            raise ValueError("the outline does not close")
     return loops
+
+
+def distance(pt, e):
+    """How far pt is from the edge e."""
+    if isinstance(e, Line):
+        return norm(sub(pt, e.at(min(max(e.param(pt), 0.0), 1.0))))
+    if 0 <= e.param(pt) <= 1:
+        return abs(norm(sub(pt, e.c)) - e.r)
+    return min(norm(sub(pt, e.at(0))), norm(sub(pt, e.at(1))))
 
 
 def join(p, e):
