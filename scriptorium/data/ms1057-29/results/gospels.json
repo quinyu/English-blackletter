@@ -1,0 +1,50 @@
+[
+ {
+  "page": "p0027.jpg",
+  "scale": 0.5,
+  "lines": 17,
+  "x_height_px": 110.0,
+  "pitch_px": 186.0,
+  "stem_px": 28.0,
+  "nib_angle_deg": 28.5,
+  "stem_direction_deg": 82.5,
+  "nib_width_px": 34.3,
+  "x_height_nibs": 3.21,
+  "pitch_nibs": 5.42,
+  "pitch_over_x_height": 1.69,
+  "red_ink_frac": 0.0057,
+  "blue_ink_frac": 0.0094
+ },
+ {
+  "page": "p0028.jpg",
+  "scale": 0.5,
+  "lines": 17,
+  "x_height_px": 118.0,
+  "pitch_px": 185.5,
+  "stem_px": 28.0,
+  "nib_angle_deg": 28.5,
+  "stem_direction_deg": 82.5,
+  "nib_width_px": 34.3,
+  "x_height_nibs": 3.44,
+  "pitch_nibs": 5.41,
+  "pitch_over_x_height": 1.57,
+  "red_ink_frac": 0.0029,
+  "blue_ink_frac": 0.0082
+ },
+ {
+  "page": "p0032.jpg",
+  "scale": 0.5,
+  "lines": 17,
+  "x_height_px": 118.0,
+  "pitch_px": 188.0,
+  "stem_px": 28.0,
+  "nib_angle_deg": 28.5,
+  "stem_direction_deg": 89.5,
+  "nib_width_px": 32.0,
+  "x_height_nibs": 3.69,
+  "pitch_nibs": 5.87,
+  "pitch_over_x_height": 1.59,
+  "red_ink_frac": 0.0006,
+  "blue_ink_frac": 0.0112
+ }
+]

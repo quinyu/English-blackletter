@@ -1,0 +1,26 @@
+[
+ {
+  "w": 34.0,
+  "angle": 30.0,
+  "slant": 0.0,
+  "twist": false,
+  "blur": 2.0,
+  "true_nib_width_px": 34.0,
+  "true_nib_angle_deg": 30.0,
+  "true_slant_deg": 0.0,
+  "true_pitch_px": 186.0,
+  "true_stem_run_px": 29.444863728670917,
+  "true_period_px": 52.727199999999996,
+  "true_minim_ink_height_px": 197.0,
+  "meas_nib_angle_deg": 30.5,
+  "meas_stem_px": 30.0,
+  "meas_nib_width_px": 35.0,
+  "meas_x_height_px": 112.0,
+  "meas_pitch_px": 186.0,
+  "meas_stem_direction_deg": 89.5,
+  "meas_lines": 17,
+  "meas_slant_deg": 4.0,
+  "meas_period_px": 146.0,
+  "meas_pieces_per_minim": 0.7963636363636364
+ }
+]
