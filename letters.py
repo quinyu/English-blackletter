@@ -48,12 +48,16 @@ import pen
 
 @dataclass(frozen=True)
 class Hand:
+    """The proportions are the manuscript's ("ſacrum"): with its nib 30 px wide, its stems
+    are 28 px wide and stand 53 px apart, centre to centre, and a minim stands 123 px tall
+    from the top of its head to the point of its foot; the ſ rises 38 px above the minims.
+    That word has no descenders; for now they reach as far as the ascenders rise."""
     nib_width: float = 20.0
     nib_angle: float = 30.0         # degrees from the horizontal
     nib_thickness: float = 2.0      # what a hairline along the nib's edge leaves
-    x_height: float = 5.0           # nib widths
-    counter: float = 1.0            # nib widths: white between neighbouring stems
-    bearing: float = 0.5            # nib widths: white each side of a letter (half a counter)
+    x_height: float = 3.4           # nib widths
+    counter: float = 0.9            # nib widths: white between neighbouring stems
+    bearing: float = 0.45           # nib widths: white each side of a letter (half a counter)
     flag: tuple = (-0.45, 0.15)     # nib widths: the flag starts this far left of and above the stem's top
     flag_dip: float = 0.0           # nib widths: how far a flag runs on down into the stem, merging with it
     foot: tuple = (-0.15, 0.35)     # nib widths: the foot starts this far right of (here: left of) the
@@ -65,8 +69,8 @@ class Hand:
                                     # pen angle, so that it is a pure hairline along the nib's edge)
     foot_tail: float = 0.3          # nib widths: how long the flick is
     t_rise: float = 0.35            # nib widths: how far a t's stem rises above the x-height
-    ascender: float = 2.5           # nib widths: how far ascenders (h, l, b, d) rise above the x-height
-    descender: float = 2.5          # nib widths: how far descenders (p, q) reach below the baseline
+    ascender: float = 1.25          # nib widths: how far ascenders (h, l, b, d) rise above the x-height
+    descender: float = 1.25         # nib widths: how far descenders (p, q) reach below the baseline
     bowl_knee: float = 0.5          # nib widths: the radius of a bowl's knees, where the pen turns onto
                                     # and off its far side (0: broken knees, sharp as the joins)
     bowl_bow: float = 0.15          # nib widths: how far a bowl's top and bottom hairlines bow out from
