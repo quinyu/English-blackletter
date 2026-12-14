@@ -1,0 +1,9 @@
+[project]
+name = "scriptorium"
+version = "0.1.0"
+description = "Kinematic calligraphy engine: shared pen kinematics, rigid-nib and brush renderers"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
