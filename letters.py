@@ -17,21 +17,22 @@ Three things, kept apart:
             right-hand column). A Stem brings its Flag and WedgeSerif with it, unless
             told otherwise.
   ALPHABET  each letter as a list of bricks: an n is Stem + Arch + Stem, an m is
-            Stem + Arch + Stem + Arch + Stem, a u is Stem + FootArch + Stem, an h is an
-            n whose first stem rises to the ascender, an l a lone stem that does. b, d, p
-            and q are each one Stem and one Bowl: the stem rises to the ascender (b, d)
-            or drops to the descender (p, q), and the bowl springs from it to the right
-            (b, p) or to the left (d, q). The d's ascender leans back over its bowl.
+            Stem + Arch + Stem + Arch + Stem, a u is Stem + Stem, the first stem's
+            foot flicking on up into the second, an h is an n whose first stem rises
+            to the ascender, an l a lone stem that does. b, d, p and q are each one
+            Stem and one Bowl: the stem rises to the ascender (b, d) or drops to the
+            descender (p, q), and the bowl springs from it to the right (b, p) or to
+            the left (d, q). The d's ascender leans back over its bowl.
 
 A letter's frame turns anchors into points. Its left bearing is the letter's left
 edge; its first stem stands one bearing to the right of it; its right bearing is one
 bearing past its last stem, and the next letter starts there. With both bearings half a
 counter, the white between letters equals the white inside them: the even fence of
 Textura Quadrata. The bricks' strokes all go to the exact engine (pen.py), which unions
-them: a brick can end exactly where the next begins (a FootArch on the next Stem), and
-their meeting is a sharp corner. Where the pen does not lift between two bricks, they
-are one stroke: an Arch, the shoulder, leads into the head of the Stem it reaches, and
-that stem draws it as the start of its own stroke.
+them: a brick can end exactly where the next begins (the u's first foot on the next
+Stem), and their meeting is a sharp corner. Where the pen does not lift between two
+bricks, they are one stroke: an Arch, the shoulder, leads into the head of the Stem it
+reaches, and that stem draws it as the start of its own stroke.
 
 Run:  python3 letters.py [TEXT ...]   → specimen.svg (default: n m i t u h l b d p q plumb quid),
       with the anchors
@@ -89,8 +90,8 @@ class Hand:
     def heights(self):
         """The named heights anchors refer to, above the baseline. The bowl is one
         shoulder's rise (a hairline along the nib's edge across one pitch) above the
-        baseline: where a bowl's bottom hairline, or a u's foot shoulder, that leaves
-        one column on the baseline reaches the next."""
+        baseline: where a bowl's bottom hairline that leaves one column on the baseline
+        reaches the next."""
         W = self.W
         return {"baseline": 0.0, "xheight": self.x_height * W, "ttop": (self.x_height + self.t_rise) * W,
                 "ascender": (self.x_height + self.ascender) * W, "descender": -self.descender * W,
@@ -160,11 +161,17 @@ class WedgeSerif:
     """The foot: a separate stroke that starts a little left of the stem's centre, low on
     the stem, cuts down to the baseline at the entry angle, and there turns (a break) and
     flicks out to the right at the exit angle in a short tail. Angles in degrees (None:
-    the hand's)."""
+    the hand's).
+
+    With a column `to`, the flick runs on up at the exit angle into that column's stem,
+    the bottom of the counter between them (the u's first foot): the foot keeps its own
+    shape, a spur to the left and its point under the stem, and the white above it comes
+    down to a V."""
     col: int = 0
     at: str = "baseline"
     entry: float = None
     exit: float = None
+    to: int = None
 
     def strokes(self, f):
         h, W = f.hand, f.hand.W
@@ -173,7 +180,11 @@ class WedgeSerif:
         fx, fy = h.foot
         x0, y0 = f.x(self.col, fx), f.y(self.at, fy)                     # the pen comes down
         x1, y1 = x0 + fy * W / math.tan(entry), f.y(self.at)              # cut to the baseline
-        x2, y2 = x1 + h.foot_tail * W * math.cos(exit_), y1 - h.foot_tail * W * math.sin(exit_)
+        if self.to is None:
+            x2, y2 = x1 + h.foot_tail * W * math.cos(exit_), y1 - h.foot_tail * W * math.sin(exit_)
+        else:
+            x2 = f.x(self.to)
+            y2 = y1 - (x2 - x1) * math.tan(exit_)
         return [[(x0, y0), pen.line(x1, y1), pen.line(x2, y2)]]           # and the flick
 
 
@@ -260,9 +271,10 @@ class Arch:
 
 @dataclass
 class FootArch:
-    """The foot shoulder (as in u): the pen comes down stem `left` to the height `at`,
-    turns sharply there, and rises in a hairline along the nib's edge to stem `right`,
-    joining it partway up."""
+    """The foot shoulder: the pen comes down stem `left` to the height `at`, turns
+    sharply there, and rises in a hairline along the nib's edge to stem `right`, joining
+    it partway up. A bowl's bottom hairline runs where one would. (The u no longer uses
+    it: its first stem keeps its foot, whose flick runs on into the second.)"""
     left: int
     right: int
     at: str = "baseline"
@@ -493,7 +505,7 @@ ALPHABET = {
     "n": Letter([Stem(0), Arch(0, 1), Stem(1)]),
     "m": Letter([Stem(0), Arch(0, 1), Stem(1), Arch(1, 2), Stem(2)]),
     "t": Letter([Stem(0, top="ttop", head=None), Crossbar(0, tick=0.2)]),
-    "u": Letter([Stem(0, foot=None), FootArch(0, 1), Stem(1)]),
+    "u": Letter([Stem(0, foot=WedgeSerif(to=1)), Stem(1)]),
     "h": Letter([Stem(0, top="ascender"), Arch(0, 1), Stem(1)]),
     "l": Letter([Stem(0, top="ascender")]),
     "b": Letter([Stem(0, top="ascender", foot=None), Bowl(0, 1)]),
