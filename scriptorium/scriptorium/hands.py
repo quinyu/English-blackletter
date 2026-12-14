@@ -28,8 +28,10 @@ class Hand:
 HANDS: dict[str, Hand] = {h.name: h for h in [
     Hand("Latin", "latin_foundational", RigidNib(10), 30, notes="Round hand, constant angle."),
     Hand("Latin", "latin_italic", RigidNib(9), 45),
-    Hand("Latin", "latin_textura", RigidNib(14), 40,
-         notes="Textura quadrata (English blackletter): diamond heads/feet, hairline joins."),
+    Hand("Latin", "latin_textura", RigidNib(14), 36, verified=True,
+         notes="Textura quadrata. Calibrated to the repo's n.png/m.png/inodot.png/dotcirc.png "
+               "(see data/hands/latin_textura.json): nib 36 deg in head and stem, twisting to "
+               "45 deg in the foot. Glyphs: scriptorium.glyphs.textura."),
     Hand("Latin", "latin_pointed", RigidNib(0.8, flex=7), 0, notes="Pointed pen: contrast from pressure, not edge."),
     Hand("Greek", "greek_uncial", RigidNib(10), 20, notes="Some hands need angle changes within strokes."),
     Hand("Cyrillic", "cyrillic_ustav", RigidNib(10), 25),

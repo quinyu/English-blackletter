@@ -32,6 +32,33 @@ flex swell from geometry     dry-brush (feibai)
   replace it later without touching stroke data.
 * **Every hand default is `verified=False`** until it has been checked against exemplars.
 
+## Textura calibration
+
+The `latin_textura` hand is fitted to the reference drawings in the repository root
+(`calibration/fit_textura.py`, results in `data/hands/latin_textura.json`). One minim
+(5-vertex skeleton, a nib angle per vertex), one hairline join and one dot are fitted by
+maximising pixel overlap (IoU); letters are compositions of them.
+
+| reference | what is fitted | IoU |
+|---|---|---|
+| `n.png` | minim, join, nib width, period | 0.965 |
+| `m.png` | placement only (same minim) | 0.963 |
+| `inodot.png` | placement only (same minim) | 0.926 |
+| `dotcirc.png` | dot (nib angle, travel, heading) + ring | 0.967 |
+
+Findings: nib width = one ruling unit (1.05); nib at **36°** through head and stem
+(stem width 0.86 nib widths), **twisting to 45°** in the foot, which is what makes the
+diamond. A dot is the nib moved ~1.06 nib widths almost perpendicular to its edge.
+`inodot.png`'s head is steeper (~44°) than the n/m heads, hence its lower score.
+
+![overlay](calibration/overlay.png)
+*black = agreement, red = reference only, blue = engine only*
+
+```bash
+python calibration/fit_textura.py     # refit (about 30 s; needs numpy + Pillow)
+python calibration/overlay.py         # regenerate the overlay
+```
+
 ## Usage
 
 ```bash
@@ -51,8 +78,8 @@ python -m pytest -q tests        # geometry invariants (no dependencies besides 
 
 ## Roadmap
 
-1. **Calibrate Textura** against `../n.png` / `../m.png` (nib width ratio, x-height in
-   nib widths, angle) and set `verified=True`.
+1. ~~Calibrate Textura against the reference drawings~~ (done, see above). Next: a
+   lighter *textualis formata* variant from manuscript evidence (see `notes/`).
 2. **Ductus data format:** move strokes from code into JSON per glyph (path, angle,
    pressure, speed, stroke order), keyed by Unicode / MUFI code point.
 3. **CJK data:** import stroke medians and order from an openly licensed dataset

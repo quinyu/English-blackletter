@@ -1,0 +1,124 @@
+{
+  "hand": "latin_textura",
+  "source": "fitted to n.png by calibration/fit_textura.py",
+  "nib_width_px": 239.54,
+  "ruling_unit_px": 227.62,
+  "nib_width_over_ruling": 1.0523,
+  "units": "nib widths; y down from the top ruling",
+  "minim": {
+    "points": [
+      [
+        -0.042,
+        0.2964
+      ],
+      [
+        0.5092,
+        1.2357
+      ],
+      [
+        0.5,
+        2.5392
+      ],
+      [
+        0.227,
+        2.8829
+      ],
+      [
+        0.905,
+        3.4771
+      ]
+    ],
+    "angles": [
+      36.04,
+      35.99,
+      34.7,
+      30.72,
+      45.07
+    ]
+  },
+  "join": {
+    "points": [
+      [
+        0.8344,
+        0.9707
+      ],
+      [
+        1.1537,
+        0.6124
+      ]
+    ],
+    "angle": 32.92
+  },
+  "minim_period": 1.5508,
+  "origin_px": [
+    106.99,
+    6.0
+  ],
+  "dot": {
+    "angle": 43.45,
+    "travel": 1.0556,
+    "heading": -41.23,
+    "iou": 0.9776,
+    "ring": [
+      [
+        -3.003,
+        0.0004
+      ],
+      [
+        -2.1234,
+        2.6194
+      ],
+      [
+        0.0026,
+        3.7041
+      ],
+      [
+        2.1235,
+        2.6193
+      ],
+      [
+        3.0042,
+        0.0
+      ],
+      [
+        2.1236,
+        -2.6187
+      ],
+      [
+        -0.0039,
+        -3.7065
+      ],
+      [
+        -2.1237,
+        -2.618
+      ]
+    ],
+    "units": "nib widths of the dot's own nib; dotcirc.png has no rulings, so its scale relative to n.png is unknown"
+  },
+  "placements": {
+    "n.png": {
+      "minims": 2,
+      "scale": 1.0,
+      "dx": 0.0,
+      "dy": 0.0,
+      "period_px": 371.48,
+      "iou": 0.9652
+    },
+    "m.png": {
+      "minims": 3,
+      "scale": 0.7984,
+      "dx": 0.01,
+      "dy": 9.62,
+      "period_px": 371.95,
+      "iou": 0.9634
+    },
+    "inodot.png": {
+      "minims": 1,
+      "scale": 1.0117,
+      "dx": -7.6,
+      "dy": 3.07,
+      "period_px": 342.7,
+      "iou": 0.9262
+    }
+  }
+}

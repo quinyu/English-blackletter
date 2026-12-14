@@ -33,6 +33,21 @@ def interp(keys: Keys, t: float) -> float:
     return keys[-1][1]
 
 
+def vertex_keys(points: list[Point], values: list[float]) -> Keys:
+    """Keyframes pinned to the skeleton's vertices (by arc length), one value per vertex.
+
+    Use with smooth=False polylines, e.g. to give each corner of a blackletter minim its
+    own nib angle.
+    """
+    if len(points) != len(values):
+        raise ValueError("one value per vertex")
+    d = [0.0]
+    for a, b in zip(points, points[1:]):
+        d.append(d[-1] + math.dist(a, b))
+    total = d[-1] or 1.0
+    return [(di / total, v) for di, v in zip(d, values)]
+
+
 @dataclass
 class Stroke:
     points: list[Point]                  # skeleton (ductus) control points, in writing order
