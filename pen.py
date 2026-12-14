@@ -1,5 +1,5 @@
 """Exact broad-nib strokes: the outline swept by a nib held at a fixed angle (the
-Minkowski sum of the nib and the path), as one SVG path.
+Minkowski sum of the nib and the path), or turning in the hand, as one SVG path.
 
 The nib is a thin rectangle: an edge `width` long at `angle`, and `thickness` across it,
 so that a stroke drawn along the edge (a hairline) still leaves a trace. With no
@@ -7,10 +7,18 @@ thickness it is a bare edge.
 
 A letter is a list of strokes, and the pen lifts between strokes. A stroke is a start
 point followed by moves: `line(x, y)` goes straight to a point, `turn(cx, cy, degrees)`
-goes round a centre through an angle (positive is clockwise on the screen). Where two
-moves meet at an angle the path has a corner, a break; nothing more is needed for it.
-A stroke may begin with a Nib of its own, for a stroke made another way, such as with
-the quill tilted onto its corner (a narrower contact, the same thickness).
+goes round a centre through an angle (positive is clockwise on the screen), the nib
+keeping its angle. Where two moves meet at an angle the path has a corner, a break;
+nothing more is needed for it. A stroke may begin with a Nib of its own, for a stroke
+made another way, such as with the quill tilted onto its corner (a narrower contact, the
+same thickness).
+
+The pen can also turn in the hand: `twist(cx, cy, degrees)` carries the nib round a
+centre as if fixed to a spoke, so that it turns through the same angle as it goes. With
+the centre on one of the nib's corners it is a pivot on that corner; on the nib's own
+centre, a turn in place; at the centre of a curve the nib follows, it keeps its angle to
+the path (an arched hairline, with the nib turned to run along it). The moves after a
+twist are made with the nib as the twist left it.
 
 How the outline is found:
   * A point is inked when the nib, centred on it, touches the path: for each straight
@@ -19,7 +27,11 @@ How the outline is found:
     corner of the nib traces a copy of the path, shifted by that corner. And the nib's
     own edges, wherever the pen stops (at the ends of each move) or slides along one of
     them (where an arc's tangent runs parallel to it); everywhere else the nib moves
-    across its edges and leaves ink on both sides.
+    across its edges and leaves ink on both sides. In a twist every point of the nib
+    goes round the one centre, so the edges are arcs about it: those of the corners
+    (the farthest reach) and of each edge's point nearest the centre (the nearest), and
+    the nib's edges where the twist begins and ends. A point is inked by a twist when,
+    carried back round the centre through the twist, it meets the nib where it began.
   * These candidate edges, straight lines and circular arcs, are cut wherever they
     cross, and a piece is kept when there is ink on one side of it and not on the
     other. The kept pieces are joined end to end into closed loops: the outline runs
@@ -49,6 +61,16 @@ class Nib:
         self.corners = [(h[0] + k[0], h[1] + k[1]), (h[0] - k[0], h[1] - k[1]),
                         (-h[0] - k[0], -h[1] - k[1]), (-h[0] + k[0], -h[1] + k[1])]
 
+    def turned(self, degrees):
+        """The same nib, turned `degrees` clockwise on the screen."""
+        return Nib(self.width, self.angle - degrees, self.thickness)
+
+    def holds(self, centre, pt):
+        """Does the nib, centred on `centre`, cover pt?"""
+        u = (self.h[0] / norm(self.h), self.h[1] / norm(self.h))
+        d = sub(pt, centre)
+        return abs(dot(d, u)) <= self.width / 2 and abs(dot(d, (-u[1], u[0]))) <= self.thickness / 2
+
     def edges_at(self, pt):
         """The nib's outline, centred on pt (no edges of no length)."""
         c = [(pt[0] + x, pt[1] + y) for x, y in self.corners]
@@ -68,6 +90,10 @@ def line(x, y):
 
 def turn(cx, cy, degrees):
     return ("turn", (cx, cy), degrees)
+
+
+def twist(cx, cy, degrees):
+    return ("twist", (cx, cy), degrees)
 
 
 # ---- vectors ---------------------------------------------------------------------------
@@ -138,11 +164,58 @@ class Arc:
         return Arc(self.c, self.r, self.a1, self.a0)
 
 
+def rotate(pt, c, a):
+    """pt carried round c through a radians (clockwise on the screen when positive)."""
+    d = sub(pt, c)
+    return (c[0] + d[0] * math.cos(a) - d[1] * math.sin(a), c[1] + d[0] * math.sin(a) + d[1] * math.cos(a))
+
+
+class Swing:
+    """A twist: the nib, centred on p and held as `nib`, carried rigidly round c through
+    `sweep` radians, so that it turns through that angle as it goes."""
+
+    def __init__(self, c, p, nib, sweep):
+        self.c, self.p, self.nib, self.sweep = c, p, nib, sweep
+
+    def at(self, t):
+        return rotate(self.p, self.c, t * self.sweep)
+
+    def arc(self, pt, sweep):
+        """The arc pt runs along when carried round the centre through `sweep`."""
+        a = math.atan2(pt[1] - self.c[1], pt[0] - self.c[0])
+        return Arc(self.c, norm(sub(pt, self.c)), a, a + sweep)
+
+    def candidates(self):
+        out = []
+        corners = [add(self.p, v) for v in self.nib.corners]
+        for v in corners:                                     # the farthest reach: the corners
+            out.append(self.arc(v, self.sweep))
+        for a, b in zip(corners, corners[1:] + corners[:1]):  # the nearest: each edge's foot
+            d = sub(b, a)
+            if dot(d, d) > 1e-24:
+                t = dot(sub(self.c, a), d) / dot(d, d)
+                if 1e-9 < t < 1 - 1e-9:
+                    out.append(self.arc(add(a, mul(d, t)), self.sweep))
+        out += self.nib.edges_at(self.p)                      # where it begins and ends
+        out += self.nib.turned(math.degrees(self.sweep)).edges_at(self.at(1))
+        return out
+
+    def inks(self, pt):
+        """Is pt covered by the nib at some moment of the twist? Carried back round the
+        centre through the twist, it must meet the nib where the twist began."""
+        if norm(sub(pt, self.c)) < 1e-12:
+            return self.nib.holds(self.p, pt)
+        back = self.arc(pt, -self.sweep)
+        if self.nib.holds(self.p, back.at(0)) or self.nib.holds(self.p, back.at(1)):
+            return True
+        return any(crossings(back, e)[0] for e in self.nib.edges_at(self.p))
+
+
 # ---- what the nib sweeps ---------------------------------------------------------------
 
 def pieces(strokes, nib=None):
-    """The letter's moves as Line and Arc pieces, each with the nib that draws it (the
-    stroke's own, or `nib`)."""
+    """The letter's moves as Line, Arc and Swing pieces, each with the nib that draws it
+    (the stroke's own, or `nib`, as turned by any twist before it)."""
     out = []
     for stroke in strokes:
         own = stroke[0] if isinstance(stroke[0], Nib) else nib
@@ -152,12 +225,16 @@ def pieces(strokes, nib=None):
             if move[0] == "line":
                 out.append((Line(cur, move[1]), own))
                 cur = move[1]
-            else:
+            elif move[0] == "turn":
                 c, deg = move[1], move[2]
                 a0 = math.atan2(cur[1] - c[1], cur[0] - c[0])
                 arc = Arc(c, norm(sub(cur, c)), a0, a0 + math.radians(deg))
                 out.append((arc, own))
                 cur = arc.at(1)
+            else:
+                swing = Swing(move[1], cur, own, math.radians(move[2]))
+                out.append((swing, own))
+                cur, own = swing.at(1), own.turned(move[2])
     return out
 
 
@@ -177,6 +254,8 @@ def stops(piece, nib):
 
 def candidates(piece, nib):
     """Every edge the outline can be made of, for one piece of path."""
+    if isinstance(piece, Swing):
+        return [e for e in piece.candidates() if length(e) > TOL]
     out = []
     for v in nib.corners:                                     # the corners' traces
         if isinstance(piece, Line):
@@ -189,7 +268,10 @@ def candidates(piece, nib):
 
 
 def touches(piece, pt, nib):
-    """Does the nib, centred on pt, touch this piece of path?"""
+    """Does the nib, centred on pt, touch this piece of path? (For a twist: does the
+    turning nib cover pt?)"""
+    if isinstance(piece, Swing):
+        return piece.inks(pt)
     u = (nib.h[0] / norm(nib.h), nib.h[1] / norm(nib.h))
     w = (-u[1], u[0])
     for end in (piece.at(0), piece.at(1)):                    # an end within the nib
@@ -267,6 +349,8 @@ def split(edges):
 
 
 def length(e):
+    if isinstance(e, Swing):                                  # how far its farthest corner goes
+        return max(norm(sub(add(e.p, v), e.c)) for v in e.nib.corners) * abs(e.sweep)
     return norm(sub(e.q, e.p)) if isinstance(e, Line) else e.r * abs(e.a1 - e.a0)
 
 
