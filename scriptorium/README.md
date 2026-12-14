@@ -59,6 +59,20 @@ python calibration/fit_textura.py     # refit (about 30 s; needs numpy + Pillow)
 python calibration/overlay.py         # regenerate the overlay
 ```
 
+## Executions: same letters, different motion
+
+`scriptorium/glyphs/textualis.py` builds *i n c p t* on the calibrated minim. An
+**execution** sets how the pen moves:
+* how heads and feet are made, and whether the nib twists;
+* whether the pen lifts between letters;
+* how *i* is marked;
+* slant, wrist-angle drift and hand variation.
+
+The spacing of i and ii comes from measurements of MS 1057/29 (see `notes/`); their nib
+angles are guesses until the main-hand minims are fitted.
+
+![five executions of incipit](incipit.png)
+
 ## Usage
 
 ```bash

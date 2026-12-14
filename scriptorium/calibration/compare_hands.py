@@ -51,7 +51,7 @@ def shear(band, deg):
     out = np.zeros_like(band)
     t = math.tan(math.radians(deg))
     for r in range(h):
-        out[r] = np.roll(band[r], int(round((h / 2 - r) * t)))   # undo a rightward lean
+        out[r] = np.roll(band[r], int(round((r - h / 2) * t)))   # undo a rightward lean (+deg)
     return out
 
 
@@ -92,18 +92,25 @@ def line_metrics(a, ink, box, core, stem_hint):
     if len(nz) < 50:
         return None
     band = band[:, nz.min():nz.max() + 1]
-    best = max(np.arange(-20, 20.5, 0.5), key=lambda d: float((shear(band, d).sum(0) ** 2).sum()))
+    # Slant = 90 - dominant near-vertical ink-edge direction of this line (validated on
+    # the synthetic bench); the shear-sharpness method was biased and sign-flipped.
+    lum = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
+    hist = mm.edge_angles(mm.box_blur(lum, 1), ink, (ya, yb, x0, x1))
+    smh = np.convolve(np.r_[hist[-3:], hist, hist[:3]], np.ones(7) / 7, "same")[3:-3]
+    best = 90.0 - (int(np.argmax(smh[60:121])) + 60 + 0.5)
     ds = shear(band, best)
     prof = ds.sum(0)
     # stems: runs in the middle rows of the de-slanted band
     runs = [e - s for r in range(h // 3, 2 * h // 3) for s, e in mm.runs(ds[r] > 0)
             if h / 14 <= e - s <= h / 2]
     stem = float(np.median(runs)) if runs else float("nan")
-    # minim period: first autocorrelation peak of the column profile
-    p = prof - prof.mean()
-    ac = np.correlate(p, p, "full")[len(p) - 1:]
-    lo, hi = int(1.5 * stem_hint), int(6 * stem_hint)
-    period = float(lo + np.argmax(ac[lo:hi])) if hi < len(ac) else float("nan")
+    # Minim period: distances between neighbouring stem centres in the middle rows of the
+    # de-slanted band, kept only where they look like stem-to-stem within a word.
+    diffs = []
+    for r in range(h // 3, 2 * h // 3, max(1, h // 15)):
+        cs = [(s_ + e_) / 2 for s_, e_ in mm.runs(ds[r] > 0) if h / 14 <= e_ - s_ <= h / 2]
+        diffs += [b_ - a_ for a_, b_ in zip(cs, cs[1:]) if 1.2 * stem_hint <= b_ - a_ <= 3.0 * stem_hint]
+    period = float(np.median(diffs)) if len(diffs) > 5 else float("nan")
     # fusion: separate ink pieces per minim in the band (a hand that keeps the pen
     # moving and lets letters bite leaves fewer, larger pieces)
     lab = _label(band > 0)
