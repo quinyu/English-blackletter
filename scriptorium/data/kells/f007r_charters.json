@@ -1,0 +1,112 @@
+{
+ "leaf": "0014",
+ "folio": "7r",
+ "content": "Irish charters continued: three blocks in three hands, no frame",
+ "blocks": {
+  "top (about 13 lines, small dense hand)": "continuation of O'Donovan's Charter III (the Ua Breslen purchase): line 1 opens 'Dubthaig do claind Chongalaig inna ndilsi forru fen', line 3 has 'erchinnech Grellege ... bachall Reodaide ... erchinnech Cille Scire', line 5 'comarba Coluim Cille ... Oengus ua Domnallan tanaise'; it carries on past the part of the edition pasted so far",
+  "middle (about 16 lines, larger hand, enlarged F)": "a new charter headed 'Do saire Cille Delga inso' (of the freedom of Cell Delga), opening 'Fechtas tanic Conchobor ua Mael Sechlainn ...' with an interlinear addition over line 2; not in the part of the edition pasted so far",
+  "bottom (about 8 lines, faint)": "another text opening with an enlarged initial and 'ro cennaig' (bought): a further purchase record; not read"
+ },
+ "pen": {
+  "top block (Charter III cont.)": {
+   "box_view": [
+    170,
+    30,
+    1000,
+    425
+   ],
+   "valid": false,
+   "angle_deg": 56.5,
+   "W_px": 7.736749256456454,
+   "floor_px": 2.5496450563036936,
+   "rms_px": 0.7354091401122163,
+   "rms_rel": 0.09505402278592709,
+   "thinnest_bin_deg": 27.5,
+   "bins": 36,
+   "samples": 13847,
+   "ink_frac": 0.23787494666315628
+  },
+  "middle block, lines 1-8": {
+   "box_view": [
+    180,
+    450,
+    900,
+    745
+   ],
+   "valid": true,
+   "angle_deg": 37.0,
+   "W_px": 6.012339995896732,
+   "floor_px": 2.999147093701436,
+   "rms_px": 0.4328192517460363,
+   "rms_rel": 0.07198848568800573,
+   "thinnest_bin_deg": 12.5,
+   "bins": 36,
+   "samples": 8008,
+   "ink_frac": 0.1424978714010911
+  },
+  "middle block, lines 9-16": {
+   "box_view": [
+    180,
+    745,
+    900,
+    1050
+   ],
+   "valid": true,
+   "angle_deg": 35.5,
+   "W_px": 5.693010222815784,
+   "floor_px": 3.568298281103307,
+   "rms_px": 0.41545183234685823,
+   "rms_rel": 0.07297577486895399,
+   "thinnest_bin_deg": 22.5,
+   "bins": 36,
+   "samples": 8494,
+   "ink_frac": 0.14176221182847548
+  },
+  "bottom block": {
+   "box_view": [
+    200,
+    1065,
+    900,
+    1310
+   ],
+   "valid": false,
+   "angle_deg": 34.0,
+   "W_px": 4.076490516605973,
+   "floor_px": 4.769792788167651,
+   "rms_px": 0.8193577599938967,
+   "rms_rel": 0.20099587050581003,
+   "thinnest_bin_deg": 17.5,
+   "bins": 36,
+   "samples": 4187,
+   "ink_frac": 0.40236195360703964
+  },
+  "top block, left part (x 200-760 view, clear of the green stain)": {
+   "valid": true,
+   "angle_deg": 55.0,
+   "W_px": 7.76,
+   "floor_px": 2.21,
+   "rms_rel": 0.07,
+   "bins": 36,
+   "samples": 10236
+  },
+  "top block, lines 1-6 left": {
+   "valid": false,
+   "angle_deg": 55.5,
+   "W_px": 8.01,
+   "floor_px": 1.89,
+   "rms_rel": 0.108,
+   "bins": 36,
+   "samples": 5027
+  }
+ },
+ "pen_reading": [
+  "Middle block: 37.0 and 35.5 deg, valid (W 6.0 and 5.7 px, at and below the bench's lower edge, so +-3-6 deg).",
+  "Top block: 55-56.5 deg in all three regions tried; valid only on the region that leaves out the green-stained right side. I chose that region after the first try failed; the stain is a visible, independent reason, and the angle did not move with the box, but it is recorded as a second-try result.",
+  "Bottom block: gate fails (faint ink).",
+  "Charter III's opening on 6v read 46 deg; its continuation here reads 55 deg with a wider nib (7.8 vs 7.0 px). Either a second writer took over the same charter, or one writer's setup changed; the instrument cannot tell which."
+ ],
+ "findings": [
+  "Three hands on one page, with three distinct pen angles: about 55, 36, and unmeasured.",
+  "Charter III runs from the foot of 6v to the head of 7r, but the pen changes at the page turn."
+ ]
+}

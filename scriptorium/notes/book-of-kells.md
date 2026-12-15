@@ -614,3 +614,36 @@ reference's sources disagree in a few places themselves.
     0.084 W, 2338 samples). Lines 4–6 fail; the sewn tear runs through them.
   - So the hand that O'Donovan separates from Charter II's reads about 15° flatter.
     That is one region close to the gate: suggestive, not established.
+
+### 7r (leaf 0014)
+
+- **Content:** Irish charters continued, in three blocks and three hands, with no frame.
+  Record: `data/kells/f007r_charters.json`.
+  - **Top block** (about 13 lines, small and dense): the continuation of O'Donovan's
+    Charter III, the Ua Breslen purchase.
+    - Line 1 opens *Dubthaig do claind Chongalaig inna ndilsi forru fen*.
+    - Line 3 has *erchinnech Grellege … bachall Reodaide … erchinnech Cille Scire*.
+    - Line 5 has *comarba Coluim Cille … Oengus ua Domnallan tanaise*.
+    - It runs past the part of the edition pasted so far.
+  - **Middle block** (about 16 lines, a larger hand with an enlarged *F*): a new text
+    headed *Do saire Cille Delga inso*, "of the freedom of Cell Delga". It opens
+    *Fechtas tanic Conchobor ua Mael Sechlainn …*, with an addition written between lines
+    1 and 2.
+  - **Bottom block** (about 8 faint lines): another text with an enlarged initial and
+    *ro cennaig*, "bought". Not read.
+- **Pen:**
+  - **Middle block:** 37.0° and 35.5°, both valid. W is 6.0 and 5.7 px, at or below the
+    bench's lower edge, so ±3–6°.
+  - **Top block:** 55–56.5° in all three regions tried. It passes the gate only on the
+    region that leaves out the green-stained right side. I picked that region after the
+    first try failed. The stain is a visible reason independent of the result, and the
+    angle did not move with the box, but this is a second-try result and is recorded as
+    such.
+  - **Bottom block:** fails the gate (faint ink).
+- **Finding: the pen changes at the page turn inside Charter III.** Its opening on 6v read
+  46° with W 7.0 px; its continuation here reads 55° with W 7.8 px.
+  - Either a second writer carried on the same charter, or one writer's setup changed.
+    The instrument can't tell which.
+  - The Cell Delga hand, at about 36°, is a third setup again.
+- **Waiting on:** the next part of O'Donovan (the end of III, then the Cell Delga text
+  and after), to identify the middle and bottom blocks.
