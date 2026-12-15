@@ -213,6 +213,8 @@ reference's sources disagree in a few places themselves.
   - One arch on four pillars; the four symbols in the lunette; above the arch a haloed,
     bearded head holding two beasts.
   - The gutter is on the right, with the stitched repair visible along it.
+  - The two beasts above the arch are meant to be lions, and Christ is pulling their
+    tongues (iconography per the user).
 - **Layout, new on this page:** three gospels, but six numeral columns. Each gospel is
   split into two sub-columns of 25 row positions (1–25, then 26–50), side by side between
   the same pair of pillars.
@@ -259,3 +261,33 @@ reference's sources disagree in a few places themselves.
   - The numerals are about 5 px nib at this resolution, below the 6–7.5 px where the bench
     still holds. Tuning the crops until the gate passes would be fitting to the answer, so
     I stopped.
+
+### 3r (leaf 0006)
+
+- **Content:** Canon II continued. Same layout as 2v: three gospels, each in two
+  sub-columns of 25 positions. The first sub-column holds reference rows 53–77, the second
+  rows 78–102. Readings: `data/kells/f003r_canon2_readings.json`.
+  - Above the arch is again a bust flanked by two beasts, the same motif as 2v.
+- **Prediction confirmed:** the page opens at reference row 53 in all three gospels (Mt
+  *clxxiiii*, Mk *xci*, Lk *xcuiiii*). So 2v did hold rows 1–52 less two.
+- **Finding: the frame was too short for the table.**
+  - The small arches at the foot of the arcade took the space of position 25 in Mt and
+    Mk. Those rows are written on one line beneath the arcade, outside the frame:
+    - Mt row 77 *ccxxuiiii* and Mk row 77 *cxxx(u)* in red;
+    - Mt row 102 *cccxuii* and Mk row 102 *cxcuiii*, faint.
+  - Red for row 77 and faint black for row 102 are exactly the colours each sub-column's
+    last block should have. That is what ties the stray line to its columns.
+  - In Luke's first sub-column the last numeral, *cxxxuii*, was squeezed in against the
+    base arch instead. A group of minims with a long linking stroke sits in the gap above
+    it, most likely the numeral's end carried upward.
+  - Together with 2v's *lxxxu* / *ii* wrap, the scribe twice adapted numerals to a space
+    that was already fixed. The arcade was drawn before the numerals were written, and its
+    height allowed 24 rows, not 25.
+- **Ink survival reversed:** on 3r the red is strong and the black blocks are ghosts. On
+  2v the black was crisp and the red had faded. The two pages face each other at one
+  opening.
+- **The yellow dots explained:** in faded rows a small yellow dot often survives at the
+  left edge. It is the yellow fill of the numeral's initial *c*, which outlasts the ink
+  outline; the gold blobs on 2v are the same.
+- **Open:** rows 103–111 are not on 3r. At viewing resolution, 3v's top block looks like
+  rows 106–110 (to be read properly on 3v). If so, rows 103–105 and 111 need finding.

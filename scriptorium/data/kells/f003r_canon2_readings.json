@@ -1,0 +1,21 @@
+{
+ "leaf": "0006",
+ "folio": "3r",
+ "table": "Canon II (Mt Mk Lk), continued",
+ "reference": "yekesys/eusebian_canons (CC BY-SA 4.0), comparison only",
+ "layout": "as 2v: three gospels, each in two sub-columns of 25 positions; first sub-column = reference rows 53-77, second = rows 78-102; five-row blocks alternate red and black, first sub-column starts red, second starts black",
+ "prediction_from_2v": "page opens at reference row 53 (Mt clxxiiii, Mk xci, Lk xcuiiii): confirmed in all three gospels",
+ "readings": {
+  "Mt": "1-5 red: Clxxiiii (decorated) clxxui clxxuiii clxxuiii clxxuiiii; 6-10 black, ghost; 11-15 red: cxciiii cxcu cxcuiii cxcuiiii cci; 16-20 black, ghost; 21-24 red: ccxuiiii ccxxiii ccxxu ccxxui; position 25 (ccxxuiiii, row 77) written below the arcade | 26-30 black, ghost; 31-35 red: ccxluiii ccxluiiii ccli ccliii ccluiii (rows 83-87); 36-40 black, ghost; 41-45 red: cclxxxi cclxxxu cclxxxu ccxcui ccxcui (rows 93-97, first partly read); 46-49 black, ghost; position 50 (row 102, cccxuii) faint, below the arcade",
+  "Mk": "1-5 red: (x)ci (decorated) xciii xcu xcu xcuiiii; 11-15 red: cuiii cuiiii cx cxi cxii; 21-24 red: cxxuiii cxxx cxxxiiii cxxxiii; position 25 (cxxxu, row 77) written below the arcade, the u uncertain | 31-35 red: cxliii cxliiii cxlui cxluiii cl; 41-45 red: clxiii clxui clxui clxxuii clxxuii (partly read); position 50 (row 102, cxcuiii) faint, below the arcade; black blocks ghost",
+  "Lk": "1-5 red: xcuiiii (c)i (c)ii ccxuii cxcuii; 11-15 red: ccxuiiii ccxx ccxxi clxxiii ccxxii; 21-25 red: ccxli ccxliii ccxlu ccxl(i)ii cxxxu(ii); the fifth is squeezed against the base arch, and a group of minims (iii) with a long linking stroke stands in the gap above it, most likely the end of the squeezed numeral carried up | 26 decorated CCXL(ui); 31-35 red: ccliii ccliiii cclu cciiii ccluii; 41-45 red: (cclxuiii) cclxu cclxuii cclxxx cclxxxiiii; black blocks ghost; position 50 not located"
+ },
+ "findings": [
+  "The page opens at reference row 53, as predicted from 2v.",
+  "Where Mt and Mk run into the small arches at the foot of the arcade, the 25th position of each sub-column did not fit. Four of those rows are written on one line beneath the arcade, below the frame. Mt and Mk row 77 there are red, and Mt and Mk row 102 are faint (black), which is exactly the colour each sub-column's last block should have. In Lk's first sub-column the fifth row (cxxxuii) was instead squeezed in against the base arch, with minims apparently carried into the line above.",
+  "So the arcade was laid out, or at least drawn, before the numerals were written, and the frame left room for 24 rows, not 25.",
+  "Ink survival is the reverse of 2v: here the red is strong and the black blocks are ghosts; on 2v the black was crisp and the red had faded.",
+  "In faded rows a small yellow dot often survives at the left edge: the yellow fill of a numeral's initial c, which outlasts the ink outline. This explains the gold blobs seen on 2v."
+ ],
+ "open": "Rows 103-111 are not on 3r. 3v's top block looks like rows 106-110 at viewing resolution; if so, rows 103-105 and 111 need finding."
+}
