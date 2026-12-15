@@ -83,10 +83,12 @@ INIT = {
     # into a kinked diagonal) and started the bar at the diagonal.
     # Second trace (after fit11 rendered as a "Q"): the diagonal starts inside the thick top
     # arc, not below it, so the counter is closed; the bowl's bottom curves up into the
-    # diagonal instead of ending flat. (The thin top and bottom of the rendered bowl are
+    # diagonal instead of ending flat; its end runs into the diagonal's lower part, as on
+    # the page (fit12 left a gap there, since the ink is the diagonal's and the fit gains
+    # nothing by closing it). (The thin top and bottom of the rendered bowl are
     # the fixed 16-degree nib's, as in o; the page's Et is thicker there.)
     "&": (8.7, [[(4.7, -0.2), (3.8, -0.9), (2.2, -1.2), (0.7, -0.8), (-0.2, 0.8), (-0.3, 2.7),
-                 (0.4, 4.1), (1.6, 4.85), (3.2, 4.8), (4.5, 4.2)],
+                 (0.4, 4.1), (1.6, 4.85), (3.2, 4.9), (4.4, 4.7), (5.3, 4.4)],
                 [(3.0, -0.7), (3.6, 0.4), (4.4, 1.8), (5.0, 3.2), (5.5, 4.3), (5.7, 4.9)],
                 [(4.8, 0.15), (6.6, 0.15), (8.4, 0.15)]]),
     # e joined to t inside a word (key "%"), seen 13 of 16 times on 8v-10r (petrum, petri,
