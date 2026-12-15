@@ -1,0 +1,163 @@
+{
+ "leaf": "0020",
+ "folio": "10r",
+ "d": {
+  "columns": [
+   "word",
+   "line",
+   "next letter (# = word end)",
+   "form"
+  ],
+  "instances": [
+   [
+    "sedens",
+    1,
+    "e",
+    "D"
+   ],
+   [
+    "(et) de semine",
+    2,
+    "e",
+    "D"
+   ],
+   [
+    "degrano",
+    4,
+    "e",
+    "d"
+   ],
+   [
+    "(et) de rete",
+    5,
+    "e",
+    "D"
+   ],
+   [
+    "(et) de bona",
+    6,
+    "e",
+    "D"
+   ],
+   [
+    "(et) de his",
+    11,
+    "e",
+    "D"
+   ],
+   [
+    "quae de ore",
+    11,
+    "e",
+    "D"
+   ],
+   [
+    "a demonio",
+    15,
+    "e",
+    "d"
+   ],
+   [
+    "(et) de fermento",
+    18,
+    "e",
+    "D"
+   ],
+   [
+    "(et) depiscopatu",
+    19,
+    "e",
+    "d"
+   ],
+   [
+    "in disco",
+    7,
+    "i",
+    "D"
+   ],
+   [
+    "(et) duobus",
+    8,
+    "u",
+    "D"
+   ],
+   [
+    "lauandis",
+    11,
+    "i",
+    "D"
+   ],
+   [
+    "(et) saducaei",
+    17,
+    "u",
+    "d"
+   ],
+   [
+    "ad (ihm)",
+    1,
+    "#",
+    "d"
+   ]
+  ],
+  "reading": "before a, e, o: uncial 3 of 10 (8v-9v: 13 of 18). After the Et ligature the word de has the upright d 5 of 6 (depiscopatu is the exception). Elsewhere: upright 3 of 4. ad: uncial (6 of 6 over four pages). Initial D (lines 4, 6, 7, 8, 11, 15, 16) not counted.",
+  "pooled_8v_9r_9v_10r": "before a, e, o: uncial 16 of 28. The word ad: uncial 6 of 6. Elsewhere, ad left out: upright 20 of 33."
+ },
+ "s": {
+  "instances": [
+   [
+    "stant",
+    1,
+    "t",
+    "S"
+   ]
+  ],
+  "reading": "before t: round S in stant, standing apart from the t. Pooled over four pages: st ligature (long s joined to the t crossbar) 9 of 13; every long s seen on 8v-10r is in this ligature."
+ },
+ "et": {
+  "word": "the word et is always the ligature (13 of 13): a tall E like a 6 joined to the t's crossbar",
+  "in_word": [
+   [
+    "petram",
+    3,
+    "&"
+   ],
+   [
+    "petrum",
+    10,
+    "&"
+   ],
+   [
+    "petri",
+    19,
+    "&"
+   ],
+   [
+    "petunt",
+    17,
+    "&"
+   ],
+   [
+    "rete",
+    5,
+    "e t"
+   ],
+   [
+    "nazareth (8v)",
+    1,
+    "&"
+   ],
+   [
+    "petunt (9v)",
+    18,
+    "&"
+   ]
+  ],
+  "reading": "e+t inside a word takes the same ligature 6 of 7: it is a letter-pair ligature, not only the word sign."
+ },
+ "n_r": "N and R throughout, as on 8v-9v",
+ "readings": {
+  "line 19": "Et depiscopatu: de episcopatu written with one e",
+  "line 5": "ends misa + the 3-shaped line-end sign for m (as on 9r lines 1 and 11, 9v line 4): misa(m). Line 6 ends margare-, line 7 begins mare."
+ }
+}

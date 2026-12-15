@@ -50,12 +50,12 @@ TEST_9R = [
     (19, 855, 1123, "oculoS"), (19, 1142, 1390, "apeRuit"),
 ]
 TRAIN_9V = [
-    (1, 438, 841, "demoNium"), (1, 867, 1092, "eicit"), (1, 1843, 2180, "apostoliS"),
+    (1, 438, 841, "demoNium"), (1, 867, 1092, "eicit"), (1, 1843, 2180, "apo$oliS"),
     (2, 907, 1059, "dem"), (2, 1080, 1335, "multa"), (2, 1355, 1656, "opeRaRi"),
-    (2, 1684, 1926, "autem"), (3, 454, 898, "potestatem"), (3, 930, 1256, "cuRaNDi"),
-    (3, 1771, 1958, "omNi"), (3, 1996, 2144, "Doc"), (4, 835, 1352, "apostoloRum"),
-    (4, 1380, 1597, "dicit"), (4, 1619, 2024, "quoSmiSit"), (5, 722, 934, "Siuos"),
-    (5, 948, 1527, "peRSequuNtuR"), (5, 1563, 1880, "iNuNam"), (6, 1891, 2036, "est"),
+    (2, 1684, 1926, "autem"), (3, 454, 898, "pote$atem"), (3, 930, 1256, "cuRaNDi"),
+    (3, 1771, 1958, "omNi"), (3, 1996, 2144, "Doc"), (4, 835, 1352, "apo$oloRum"),
+    (4, 1380, 1597, "dicit"), (4, 1619, 2024, "quoSmiSit"), (5, 722, 934, "SiuoS"),
+    (5, 948, 1527, "peRSequuNtuR"), (5, 1563, 1880, "iNuNam"), (6, 1891, 2036, "e$"),
     (7, 955, 1286, "patRem"), (7, 1307, 1805, "autmatRem"), (7, 1826, 2180, "SupeRme"),
     (8, 800, 1061, "digNuS"), (8, 1469, 1690, "iohaNNe"), (8, 1715, 2094, "adtuRbaS"),
     (9, 565, 820, "haNNiS"), (9, 1120, 1532, "decaRceRe"), (9, 1572, 1799, "miSit"),
@@ -68,14 +68,44 @@ TEST_9V = [
     (15, 1014, 1272, "SpicaS"), (15, 1313, 1677, "uelluNt"), (15, 1697, 2059, "SabbatiS"),
     (16, 667, 981, "maNum"), (16, 1010, 1316, "aRiDam"), (16, 1341, 1665, "SaNauit"),
     (17, 467, 835, "ademoNio"), (17, 864, 1098, "caecum"), (17, 1555, 1927, "cuRauit"),
-    (18, 683, 992, "ScRibae"), (18, 1514, 1811, "SigNum"), (18, 1835, 2137, "petuNt"),
+    (18, 683, 992, "ScRibae"), (18, 1514, 1811, "SigNum"), (18, 1835, 2137, "p&uNt"),
     (19, 1877, 2180, "DicuNt"),
+]
+TRAIN_10R = [
+    (1, 674, 1148, "StaNtfoRiS"), (1, 1159, 1428, "SeDeNS"), (1, 1451, 1900, "iNNauicula"),
+    (2, 399, 508, "biS"), (2, 537, 851, "paRabu"), (2, 861, 996, "laS"), (2, 1021, 1321, "expoNit"),
+    (2, 1376, 2132, "&DeSemiNeSupeR"),
+    (3, 468, 705, "&Ram"),                      # p-et-ram: the Et ligature inside a word
+    (3, 737, 1117, "&SpiNaS"), (3, 1147, 1459, "&iNboN"), (3, 1469, 1752, "ateRRa"),
+    (4, 1179, 1526, "degRaNo"), (4, 1549, 1844, "SiNapiS"), (4, 1866, 2081, "&feR"),
+    (5, 722, 978, "meNto"), (5, 1512, 1862, "&DeRete"),
+    (6, 920, 1304, "abScoNSo"), (6, 1336, 1755, "&DeboNa"), (6, 1770, 2119, "maRgaRe"),
+    (7, 382, 633, "maRe"), (7, 1259, 1509, "capite"), (7, 1534, 1827, "iNDiSco"),
+    (8, 468, 871, "equiNque"), (8, 894, 1240, "paNibuS"), (8, 1260, 1635, "&DuobuS"),
+    (8, 1658, 1992, "piScibuS"), (8, 2012, 2107, "iN"),
+    (9, 375, 912, "quiNquemilia"), (9, 923, 1308, "homiNum"),
+    (10, 570, 1061, "SupeRmaRe"), (10, 1077, 1459, "ambulat"), (10, 1477, 1855, "&p&Rum"),
+    (10, 1881, 2044, "meR"),
+]
+TEST_10R = [
+    (11, 597, 870, "aNibuS"), (11, 902, 1273, "lauaNDiS"), (11, 1296, 1591, "&DehiS"),
+    (11, 1615, 2062, "quaeDeoRe"),
+    (12, 376, 632, "exeuNt"), (12, 1440, 1745, "omiNem"), (12, 1759, 1897, "NoN"), (12, 1907, 2124, "quae"),
+    (13, 369, 763, "iNtRaNt"), (13, 1153, 1560, "fimbRiam"), (14, 1243, 1459, "multa"),
+    (15, 837, 1033, "lieRiS"), (15, 1057, 1292, "quam"), (15, 1428, 1711, "emoNio"),
+    (16, 825, 1169, "paNibuS"), (16, 1200, 1567, "&pauciS"), (16, 1589, 1976, "piScibuS"),
+    (16, 1996, 2091, "iN"),
+    (17, 373, 725, "quattuoR"), (17, 756, 911, "mili"), (17, 921, 1342, "auiRoRum"),
+    (17, 1383, 1825, "&Saducaei"), (17, 1858, 2140, "p&uNt"),
+    (18, 644, 945, "SigNum"), (18, 972, 1539, "&DefeRmeNto"), (18, 1566, 2108, "faRiSaeoRum"),
+    (19, 982, 1191, "p&Ri"),
 ]
 # page: (leaf image, line centres, train words, test words, nib width px from broadnib)
 PAGES = {
     "8v": ("p0017.jpg", "data/kells/f008v_lines.json", F.TRAIN, F.TEST, 9.12),
     "9r": ("p0018.jpg", "data/kells/f009r_lines.json", TRAIN_9R, TEST_9R, 9.24),
     "9v": ("p0019.jpg", "data/kells/f009v_lines.json", TRAIN_9V, TEST_9V, 10.60),
+    "10r": ("p0020.jpg", "data/kells/f010r_lines.json", TRAIN_10R, TEST_10R, 9.33),
 }
 
 
@@ -134,7 +164,7 @@ def summary(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
-    ap.add_argument("--pages", default="8v,9r,9v")
+    ap.add_argument("--pages", default="8v,9r,9v,10r")
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--eval-only")
     a = ap.parse_args()
@@ -145,6 +175,10 @@ def main():
         fit = json.load(open(a.eval_only))
         g = glyphs_of(fit)
         adv = {k: v.get("measured_advance", v["advance"]) for k, v in fit["glyphs"].items()}
+        skipped = [key(w) for w in test if not all(k in g for k in w.keys)]
+        test = [w for w in test if all(k in g for k in w.keys)]
+        if skipped:
+            print("skipped (letter forms the fit does not have):", skipped)
         m = F.Model(g)
         placed, composed = score_test(m, test, adv)
         res = {"fit": a.eval_only, "placed": placed, "composed": composed,
@@ -189,7 +223,7 @@ def main():
         "units": "nib widths; y down; body y=0..%s" % F.BODY,
         "nib": {"angle_deg": F.ANGLE, "width_px": F.W_PX,
                 "source": "broadnib pooled: 8v 16.0 deg / 9.12 px, 9r 16.5 / 9.24, 9v 13.5 / 10.60 "
-                          "(9v line mean 15.3); width_px is the unit of letter size, each page "
+                          "(9v line mean 15.3), 10r 15.5 / 9.33; width_px is the unit of letter size, each page "
                           "is fitted with its own nib width",
                 "nib_px_by_page": {p: PAGES[p][4] for p in pages}},
         "body_nibs": F.BODY,

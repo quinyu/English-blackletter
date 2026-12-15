@@ -54,11 +54,29 @@ INIT = {
                 [(1.8, 2.4), (3.2, 4.0), (4.5, 4.6)]]),
     "S": (4.5, [[(3.7, 0.7), (2.6, 0.0), (1.0, 0.3), (0.6, 1.4), (2.4, 2.4), (3.8, 3.4),
                  (3.4, 4.3), (1.8, 4.6), (0.4, 4.0)]]),
-    "s": (3.6, [[(0.8, 0.2), (0.8, 4.5)], [(0.8, 1.0), (1.3, -2.2), (2.4, -3.1), (3.6, -2.6)]]),
+    # st ligature (key "$"; 8v-9v, seen after the user pointed to *perangustam*): the long s
+    # rises about 3 nib widths above the body and its head curls right and down into the
+    # crossbar of the t. Every long s seen so far stands before t and joins it this way;
+    # where s and t stand apart (*magister*, *stant*) the s is round. So the "long s
+    # before t" count is the count of this ligature. It replaces a separate long s glyph.
+    "$": (7.8, [[(0.9, -2.0), (0.8, 4.5)],
+                [(0.8, 0.5), (1.0, -2.0), (1.8, -3.0), (3.0, -2.8), (3.6, -1.6), (3.9, 0.0)],
+                [(3.6, 0.1), (7.4, 0.0)],
+                [(5.6, 0.1), (4.6, 1.2), (4.4, 3.0), (5.2, 4.4), (7.0, 4.0)]]),
     "t": (4.3, [[(0.0, 0.25), (4.0, 0.0)], [(2.0, 0.1), (1.0, 1.2), (0.8, 3.0), (1.6, 4.4), (3.4, 4.0)]]),
     "g": (4.5, [[(0.0, 0.25), (4.0, 0.0)], [(2.0, 0.1), (2.0, 2.6), (3.6, 3.7), (3.0, 6.1), (1.4, 6.8), (0.4, 6.0)]]),
     "x": (4.6, [[(0.4, 0.0), (4.2, 4.5)], [(4.2, 0.0), (2.2, 2.6), (-0.4, 6.5)]]),
     "z": (4.5, [[(0.3, 0.2), (3.8, 0.2)], [(3.8, 0.2), (0.6, 4.4)], [(0.6, 4.4), (4.2, 4.4), (4.8, 5.2)]]),
+    # Et ligature (key "&"), first modelled on 10r: a tall round E, rising about 1 nib
+    # width above the body, its bowl closed: the right side climbs from the baseline to
+    # meet the t (no tongue inside; a first version had one and the fit left it in empty
+    # parchment). The t's crossbar starts from the E's top; its stem runs down to the
+    # right. The scribe uses the same construction for the letter pair e+t inside a word
+    # (p-et-ram, 10r line 3), so it is a letter-pair ligature, not a word sign.
+    "&": (7.0, [[(3.0, -0.5), (1.9, -1.1), (0.7, -0.4), (0.1, 1.6), (0.5, 3.6), (1.8, 4.6),
+                 (3.2, 4.1), (3.8, 2.8), (3.9, 1.6)],
+                [(2.4, 0.3), (6.8, 0.0)],
+                [(4.6, 0.1), (3.7, 1.3), (3.6, 3.1), (4.4, 4.4), (6.2, 4.0)]]),
     "f": (4.3, [WEDGE(0.8, 0.0), [(0.8, 0.0), (0.8, 7.2)], [(0.8, 0.6), (1.8, -0.3), (3.6, 0.0)],
                 [(0.8, 2.4), (3.2, 2.4)]]),
 }

@@ -51,10 +51,10 @@ SHRINK_PENALTY = 5.0
 # leave out ornament (noted). Keys: lower-case = that letter; N R S = majuscule forms;
 # D = upright d, d = uncial (round-backed) d; s = long s.
 TRAIN = [
-    (1, 558, 864, "exegipto"), (1, 889, 1363, "iNNazaReth"), (1, 1616, 1973, "baptiSma"),
+    (1, 558, 864, "exegipto"), (1, 889, 1363, "iNNazaR&h"), (1, 1616, 1973, "baptiSma"),
     (2, 1123, 1433, "iohaNNiS"), (2, 1450, 1844, "iNioRdaNe"),
     (4, 399, 514, "xl"), (4, 539, 836, "DiebuS"), (4, 1222, 1471, "iohaNN"),
-    (4, 1483, 2016, "eStRadituSest"),
+    (4, 1483, 2016, "eStRadituSe$"),
     (5, 411, 737, "SeceSSit"),
     (6, 997, 1397, "piScatoReS"), (6, 1416, 1790, "coNuocat"),     # x1 trimmed: ornament
     (7, 1469, 1868, "maNdata"), (7, 1919, 2145, "addiS"),
@@ -62,9 +62,9 @@ TRAIN = [
 ]
 TEST = [
     (10, 402, 531, "dum"), (10, 1407, 1860, "iNimicoRum"), (11, 1035, 1340, "NeSciat"),
-    (11, 1366, 1651, "SiNistRa"), (14, 415, 871, "loqueNDum"), (15, 700, 986, "potest"),
+    (11, 1366, 1651, "SiNi$Ra"), (14, 415, 871, "loqueNDum"), (15, 700, 986, "pote$"),
     (15, 1002, 1623, "DuobuSdomiNiS"), (15, 1647, 1949, "SeRuiRe"), (17, 1371, 1673, "iNoculo"),
-    (18, 1151, 1340, "aNte"), (19, 782, 1343, "peRaNgustam"), (19, 1369, 1692, "poRtam"),
+    (18, 1151, 1340, "aNte"), (19, 782, 1343, "peRaNgu$am"), (19, 1369, 1692, "poRtam"),
 ]
 
 

@@ -1,9 +1,9 @@
-"""Kells Hand A (8v, 9r, 9v) from the fitted skeletons. Run: python examples/kells_8v.py
+"""Kells Hand A (8v, 9r, 9v, 10r) from the fitted skeletons. Run: python examples/kells_8v.py
 
 Writes kells_8v.svg (and kells_8v.png if Pillow is present): every fitted letter form,
 the TEST words of the fit composed from the skeletons and the measured spacing, then
-five lines of 8v set as the scribe wrote them (his word grouping, line pitch, variant
-choices and pen).
+lines 1-8 of 8v set as the scribe wrote them (his word grouping, line pitch, variant
+choices, the Et ligature, and his pen).
 """
 import pathlib
 import sys
@@ -21,8 +21,8 @@ d = insular.load()
 shapes, labels = [], []
 tool = RigidNib(U)
 ang = d["nib"]["angle_deg"]
-order = ["a", "b", "c", "d", "D", "e", "f", "g", "h", "i", "l", "m", "N", "o", "p", "q",
-         "R", "S", "s", "t", "u", "x", "z"]
+order = ["a", "b", "c", "d", "D", "e", "&", "f", "g", "h", "i", "l", "m", "N", "o", "p", "q",
+         "R", "S", "$", "t", "u", "x", "z"]
 x, y = 30.0, 60.0
 for k in order:
     if k not in d["glyphs"]:
@@ -48,23 +48,26 @@ for w in words:
     if x > 760:
         x, y = 30.0, y + 110
 labels.append((30, y + 90, f"Kells Hand A: nib {ang:g} deg, body {d['body_nibs']} nib widths; "
-                           "skeletons fitted on the upper lines of 8v, 9r and 9v; words above are from their lower lines, composed"))
+                           "skeletons fitted on the upper lines of 8v, 9r, 9v and 10r; words above are from their lower lines, composed"))
 
-# Five lines of 8v (1, 2, 4, 5, 8) with the scribe's word groups. Line pitch 134.5 px =
-# 14.75 nib widths; gap between word groups 3.5 nib widths (8v-9v gaps run 25-40 px).
-# Left out: coloured initials (drawn as plain letters), the Et ligature, the bars over
-# nomina sacra, and the ornament that fills the line ends.
+# Lines 1-8 of 8v with the scribe's word groups. Line pitch 134.5 px = 14.75 nib
+# widths; gap between word groups 3.5 nib widths (8v-10r gaps run 25-40 px).
+# Left out: the bars over nomina sacra and the ornament that fills the line ends.
+# Coloured initials are drawn as plain letters.
 PAGE_LINES = [
     (1, "ihu exegipto innazareth baptisma"),
-    (2, "de babptismo iohannis iniordane"),   # the scribe spells babptismo
-    (4, "xl diebus ubi iohannes traditusest"),
-    (5, "secessit ihs incafarnaum ubi petrum"),   # f, not ph
-    (8, "cipulossuos loquitur qon nouenit ihs so"),   # as written: Q-o-n n-o-u-e-n-i-t (the user's reading)
+    (2, "de babptismo iohannis iniordane"),        # the scribe spells babptismo
+    (3, "ubi zabuslus temptat ihm etieiunauit ihs"),  # zabuslus as written (zabulus expected)
+    (4, "xl diebus ubi iohannes traditusest et"),
+    (5, "secessit ihs incafarnaum ubi petrum"),     # f, not ph
+    (6, "etandream piscatores conuocat"),
+    (7, "debeatitudine etcaetera mandata addis"),
+    (8, "cipulossuos loquitur qon nouenit ihs so"),  # as written: Q-o-n n-o-u-e-n-i-t (the user's reading)
 ]
 U2, PITCH, GAP = 4.6, 14.75, 3.5   # the written lines span x 350-2180 px = 200 nib widths
 tool2 = RigidNib(U2)
 y = y + 190
-labels.append((30, y - 40, "8v, lines 1, 2, 4, 5, 8, as the scribe grouped the words (initials, Et, "
+labels.append((30, y - 40, "8v, lines 1-8, as the scribe grouped the words (initials drawn plain; "
                            "nomina-sacra bars and line fillers not modelled)"))
 for n, text in PAGE_LINES:
     x = 30.0

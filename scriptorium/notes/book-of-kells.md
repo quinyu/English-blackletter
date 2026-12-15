@@ -763,7 +763,9 @@ Kells text hand. Records: `data/kells/f008v_nib.json`, `data/kells/f008v_variant
     sit at a line start or end. (My interim message to the user overstated this as a
     rule for i, u, r and word end; the counts above are the finding.)
   - **Long s before t,** 4 of 5 (*est*, *potest*, *angustam*, *sinistra*; *fistuca* has
-    round S). In *sinistra* it runs below the baseline. Every other s is round S.
+    round S). Every other s is round S. (An earlier version said the long s of
+    *sinistra* runs below the baseline. It does not: the descender is a subfixed i; see
+    the 10r section.)
   - **n and r are always majuscule** N and R in the 30 words read; no minuscule form seen.
   - Word-final *a* and *e* can be drawn out into a long baseline hairline to fill the line.
     *Et* is a G-shaped ligature. Nomina sacra carry a stroke above.
@@ -983,3 +985,133 @@ measurements, then refit.
     causae* that would read *Non uenit ihs soluere*. So the Q may be a misdrawn N
     initial, and *no* a doubling like the dittography on 7r. This is a hypothesis, not
     checked against an edition.
+
+### 10r (leaf 0020): Hand A with the 8v pen; the Et ligature modelled; the d habit shifts
+
+Records: `data/kells/f010r_lines.json`, `f010r_nib.json`, `f010r_variants.json`. The hand
+file is now fitted on 8v, 9r, 9v and 10r.
+
+- **Content:** *Breves causae* of Matthew continued, 19 lines, from *(mater et fratres) ad
+  ihm stant foris* to *et episcopatu petri super petram*. Chapter openings: the parable
+  of the sower, the tares and the mustard seed, the treasure and the pearl, John's head
+  in a dish, the five loaves, walking on the sea, washing of hands, the hem of the
+  garment, the many healed (line 14, place name not read with confidence), the
+  daughter healed *a demonio*, the seven loaves, the sign and the
+  leaven, Peter's office. Seven coloured initials, two red-dotted ornament sprays, a
+  short line 5 filled with ornament, and a modern pencil "10" at the foot.
+- **Pen:**
+  - 16 of 19 lines valid; lines 16, 17 and 19 fail the gate (19 carries the ornament
+    tail).
+  - Angles 10.0–16.5° (mean 14.4°, sd 1.6°); pooled 15.5°, W 9.33 px.
+  - Lines 17–18 read 10°, the lowest single lines so far. They also read wider
+    (W 10.2–10.4 px), so the pen may have been turned or re-dipped near the foot of the
+    page. Two lines are not enough to call that a pattern.
+  - Stroke weight, the same measure on all four pages (median width on the skeleton of
+    the body-band ink): 8v 8.0 px, 9r 8.25, 9v 8.94, 10r 8.25; body 41, 41, 42, 42 px.
+    **10r is back to the 8v/9r pen**; 9v's broader pen was a page-level episode. (This
+    method gives smaller contrasts than the one quoted at 9v; both put 9v heaviest.)
+- **The d habit shifts:**
+  - Before a, e, o the uncial d appears **3 of 10** times (8v–9v: 13 of 18).
+  - After the *Et* ligature the word *de* takes the upright d 5 of 6 (*et de semine,
+    rete, bona, his, fermento*); the exception is *Et depiscopatu*.
+  - Elsewhere: upright 3 of 4 (*in disco*, *duobus*, *lauandis*; uncial in *saducaei*).
+  - *ad* is uncial again: **6 of 6** over four pages.
+  - Pooled over four pages: uncial before a/e/o 16 of 28, which is still just a
+    majority; upright elsewhere 20 of 33. Whether the shift on 10r reflects the context
+    after *et*, or a change of habit as the scribe goes on, needs more pages.
+- **Long s before t:** round S in *stant* (0 of 1). Pooled: 9 of 13.
+- **The Et ligature, now a glyph (`&`):**
+  - The word *et* is always the ligature on 10r, 13 of 13. Its shape: a tall, round E,
+    rising about 1 nib width above the body, its bowl closed; the t's crossbar starts
+    from the E's top, and the t's stem runs down to the right.
+  - **The same ligature writes the letter pair e+t inside words:** *petram*, *petrum*,
+    *petri*, *petunt* on 10r, *petunt* on 9v and *nazareth* on 8v (6 of 7; *rete* has a
+    plain e). It is a letter-pair ligature, not only a word sign.
+  - Word keys for those earlier words, which had e and t separate, are corrected in the
+    fit lists. The engine writes `&` for *et* at the start of a word group
+    (`ET_AT_WORD_START` = 13/13) and inside words by the 6/7 count (`ET_IN_WORD`).
+- **Readings:**
+  - Line 19: *Et depiscopatu*, *de episcopatu* written with one e.
+  - Lines 5–7: line 5 ends *misa* + the 3-shaped m sign (below), so *misa(m)*. Line 6
+    ends *margare-* and line 7 begins *mare*. The expected sense is the net cast into
+    the sea and the pearl (*margarita*); the letters are recorded as written.
+- **8v line 3** (set in the specimen): *ubi zabuslus temptat ihm* (= *Iesum*; the user's
+  reading agrees). *Zabulus* is a Late Latin form of *diabolus*. The *s* is either a slip
+  (the same scribe wrote *babptismo*, an intruded consonant in a harmless word) or a
+  deliberate deforming of the devil's name (the user's suggestion; compare English
+  "deuce"). **Test:** if Hand A writes *zabulus*/*diabolus* cleanly elsewhere, it is a
+  slip; if every occurrence is bent, it is avoidance. Check every later occurrence.
+- **Transfer check:** the 8v–9v glyphs, unchanged, on 10r's lines 11–19 (23 words, the 4
+  with *Et* left out because the old model has no `&`): placed 0.679, composed 0.535.
+  That is as good as on the pages they were fitted on.
+- **A subfixed i, 8v line 11 (pointed out by the user):** *nesciat sinistra quid faciat
+  dextera*. In *sinistra* the letters run S · i · N, then a stroke hangs from the foot of
+  the N below the baseline and curls left: the second i, written under the line. Then
+  the long s, t, R, a. I had read the descender as the long s dropping below the line,
+  and the 8v notes and variant record said so; both are corrected. That gives Hand A a
+  third i form besides the wedged minim. The descending i is the ancestor of j, so `j`
+  is reserved as its key. A read through every line strip of 8v, 9r, 9v and 10r found
+  no second clear instance, though the strips are at reduced scale and a short one
+  could be missed. One instance is too few to fit: the form is recorded and will be
+  modelled when more appear. The 8v test word is keyed as plain *SiNistRa*, so its
+  score carries this error.
+- **The st ligature (pointed out by the user: *perangustam portam*, 8v line 19):** the
+  long s of *angustam* rises above everything in the line, and its head curls right and
+  comes down into the t's crossbar. Checked on every long s before t on 8v and 9v
+  (*potest*, *est*, *angustam*, *apostolis*, *potestatem*, *reuelasti*): all join the t
+  this way. Where s and t stand apart (*magister* 9r, *stant* 10r) the s is round.
+  - So the "long s before t" variant, 9 of 13, is really an **st ligature**, built like
+    the *Et*: the letter before t hooks into its crossbar.
+  - Hand A writes no long s anywhere else on these four pages, so the separate long-s
+    glyph is replaced by a joined `$` glyph (long s + t). The engine writes it for s+t
+    by the 9/13 count; otherwise round S, standing apart.
+  - *sinistra* is keyed as *SiNi$Ra*, with its subfixed i drawn as a plain i for now.
+  - **The long-s family (the user's information):** long s forms ligatures with a
+    following s (long + long, or long + round, the origin of German ß), h, i, j, l, k,
+    and f (the last in rather wild, improvised forms). sp and st are the rarer pairs in
+    this script, though not unheard of in later Textualis. Against that background,
+    Hand A's only long s on 8v–10r is in st (9 of 13 st pairs), which is notable. Watch
+    on later pages for ss, sh, si, sl, sf and sp. When a second partner appears, `$`
+    should become one member of a family that shares the long-s head, fitted across
+    all partners.
+- **The 3-shaped sign at line ends (pointed out by the user at 9r line 1, *in regnum
+  caelorum*):** a 3-shaped stroke hooked onto the last letter and dropping below the
+  baseline. In Latin palaeography the sign can stand for several things (s, -rum, and
+  others; the user's information). In Hand A it appears four times, always as the last
+  mark of a line, and stands for **m** each time:
+  - 9r line 1: *caeloru* + sign = *caelorum*;
+  - 9r line 11: *demoniu* + sign = *demonium*;
+  - 9v line 4: *cu* + sign = *cum*;
+  - 10r line 5: *misa* + sign = *misa(m)*.
+  It is used only at the right margin, so it reads as a device to fit a word into the
+  line. Not modelled yet (none of the four is in a training word); it belongs with
+  line-end fitting, together with the drawn-out final a and e and the line fillers.
+  - Later practice (the user's information): especially in less formal Gothic hands,
+    *cum* (and *con-*) got its own sign, shaped like a 9, with its bowl at x-height and
+    its tail hanging below the baseline. In Hand A, *cum* is still *cu* + the m sign.
+    Keep for the Gothic and Textualis hands.
+  - The user's example of standard later shorthand: **9niuͥũ**, read *connivium*: the 9
+    sign for *con-*, a superscript vowel, and a tilde over the last u for *-um*. Three
+    abbreviation devices in one word.
+- **Fit on four pages** (train: upper lines of 8v, 9r, 9v, 10r; test: their lower lines;
+  3 rounds; with the `&` and `$` ligatures, and all e+t and s+t words re-keyed):
+
+  | test IoU, mean | 8v | 9r | 9v | 10r |
+  |---|---|---|---|---|
+  | unfitted, placed | 0.566 | 0.564 | 0.567 | 0.548 |
+  | unfitted, composed | 0.479 | 0.464 | 0.464 | 0.453 |
+  | fitted, placed | 0.681 | 0.695 | 0.672 | 0.676 |
+  | fitted, composed | 0.549 | 0.548 | 0.531 | 0.534 |
+
+  - Composed rose on every page against the three-page fit (0.534 / 0.533 / 0.529):
+    the first real gain on that score since 9v.
+  - The first `&` had an inner tongue that the page does not have. The fit left it in
+    empty parchment, and the overlap score did not object (0.547 with it against 0.547
+    without, on 8v). This is the third structural error that IoU passed and the eye
+    caught; overlays against the page are now a required step after each fit.
+  - A wrong key was found while re-keying: 9v *siuos* had been keyed with a long s
+    since 9v. The page has a round S; corrected.
+  - Angle check: composed IoU varies by under 0.01 from 6° to 26° on every page. 16°
+    is the best or within 0.001 of it.
+- **Specimen:** 8v lines 1–8 in order, no line skipped; *Et* and the e+t and st
+  ligatures now drawn.

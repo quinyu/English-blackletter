@@ -16,12 +16,15 @@ if not insular.DATA.exists():
 
 def test_variant_choice():
     assert insular.keys_for("dominis") == ["d", "o", "m", "i", "N", "i", "S"]
-    assert insular.keys_for("diebus") == ["D", "i", "e", "b", "u", "S"]      # 12/29 < half
-    assert insular.keys_for("potest") == ["p", "o", "t", "e", "s", "t"]      # 9/12 > half
+    assert insular.keys_for("diebus") == ["D", "i", "e", "b", "u", "S"]      # 13/33 < half
+    assert insular.keys_for("potest") == ["p", "o", "t", "e", "$"]           # st ligature, 9/13
     assert insular.keys_for("seruire", mode="none") == ["S", "e", "R", "u", "i", "R", "e"]
-    assert insular.keys_for("ad") == ["a", "d"]                              # 5/5
+    assert insular.keys_for("ad") == ["a", "d"]                              # 6/6
     draws = [insular.keys_for("de", mode="sample", seed=s)[0] for s in range(400)]
-    assert 0.6 < draws.count("d") / 400 < 0.85                               # 13/18 = 0.72
+    assert 0.45 < draws.count("d") / 400 < 0.7                               # 16/28 = 0.57
+    assert insular.keys_for("et") == ["&"]                                   # 13/13
+    assert insular.keys_for("petram") == ["p", "&", "R", "a", "m"]           # 6/7
+    assert insular.keys_for("petram", mode="none") == ["p", "e", "t", "R", "a", "m"]
 
 
 def test_fit_carries_over_to_held_out_words():
