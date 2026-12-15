@@ -37,6 +37,8 @@ TRAIN_9R = [
     (8, 698, 836, "Dam"), (8, 908, 1162, "dixit"), (8, 1175, 1564, "magiSteR"),
     (9, 462, 679, "dixit"), (9, 865, 1284, "SequeReme"), (9, 1883, 2124, "doRmi"),
     (10, 614, 969, "excitatuR"), (10, 999, 1471, "addiScipuliS"),
+    (3, 1379, 1918, "SupeRp%Ram"),   # x1 trimmed: line filler joined to the m
+    (7, 906, 1102, "p%Ri"),
 ]
 TEST_9R = [
     (11, 834, 1370, "geRaSeNoRum"), (11, 1405, 1733, "legioNem"), (12, 679, 1178, "paRaliticum"),
@@ -68,14 +70,14 @@ TEST_9V = [
     (15, 1014, 1272, "SpicaS"), (15, 1313, 1677, "uelluNt"), (15, 1697, 2059, "SabbatiS"),
     (16, 667, 981, "maNum"), (16, 1010, 1316, "aRiDam"), (16, 1341, 1665, "SaNauit"),
     (17, 467, 835, "ademoNio"), (17, 864, 1098, "caecum"), (17, 1555, 1927, "cuRauit"),
-    (18, 683, 992, "ScRibae"), (18, 1514, 1811, "SigNum"), (18, 1835, 2137, "p&uNt"),
+    (18, 683, 992, "ScRibae"), (18, 1514, 1811, "SigNum"), (18, 1835, 2137, "p%uNt"),
     (19, 1877, 2180, "DicuNt"),
 ]
 TRAIN_10R = [
     (1, 674, 1148, "StaNtfoRiS"), (1, 1159, 1428, "SeDeNS"), (1, 1451, 1900, "iNNauicula"),
     (2, 399, 508, "biS"), (2, 537, 851, "paRabu"), (2, 861, 996, "laS"), (2, 1021, 1321, "expoNit"),
     (2, 1376, 2132, "&DeSemiNeSupeR"),
-    (3, 468, 705, "&Ram"),                      # p-et-ram: the Et ligature inside a word
+    (3, 468, 705, "%Ram"),                      # p-et-ram: e joined to t, not the Et sign
     (3, 737, 1117, "&SpiNaS"), (3, 1147, 1459, "&iNboN"), (3, 1469, 1752, "ateRRa"),
     (4, 1179, 1526, "degRaNo"), (4, 1549, 1844, "SiNapiS"), (4, 1866, 2081, "&feR"),
     (5, 722, 978, "meNto"), (5, 1512, 1862, "&DeRete"),
@@ -84,7 +86,7 @@ TRAIN_10R = [
     (8, 468, 871, "equiNque"), (8, 894, 1240, "paNibuS"), (8, 1260, 1635, "&DuobuS"),
     (8, 1658, 1992, "piScibuS"), (8, 2012, 2107, "iN"),
     (9, 375, 912, "quiNquemilia"), (9, 923, 1308, "homiNum"),
-    (10, 570, 1061, "SupeRmaRe"), (10, 1077, 1459, "ambulat"), (10, 1477, 1855, "&p&Rum"),
+    (10, 570, 1061, "SupeRmaRe"), (10, 1077, 1459, "ambulat"), (10, 1477, 1855, "&p%Rum"),
     (10, 1881, 2044, "meR"),
 ]
 TEST_10R = [
@@ -96,9 +98,9 @@ TEST_10R = [
     (16, 825, 1169, "paNibuS"), (16, 1200, 1567, "&pauciS"), (16, 1589, 1976, "piScibuS"),
     (16, 1996, 2091, "iN"),
     (17, 373, 725, "quattuoR"), (17, 756, 911, "mili"), (17, 921, 1342, "auiRoRum"),
-    (17, 1383, 1825, "&Saducaei"), (17, 1858, 2140, "p&uNt"),
+    (17, 1383, 1825, "&Saducaei"), (17, 1858, 2140, "p%uNt"),
     (18, 644, 945, "SigNum"), (18, 972, 1539, "&DefeRmeNto"), (18, 1566, 2108, "faRiSaeoRum"),
-    (19, 982, 1191, "p&Ri"),
+    (19, 982, 1191, "p%Ri"), (19, 1208, 1738, "SupeRp%Ram"),   # x1 trimmed: filler
 ]
 # page: (leaf image, line centres, train words, test words, nib width px from broadnib)
 PAGES = {

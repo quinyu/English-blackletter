@@ -115,45 +115,114 @@
   "reading": "before t: round S in stant, standing apart from the t. Pooled over four pages: st ligature (long s joined to the t crossbar) 9 of 13; every long s seen on 8v-10r is in this ligature."
  },
  "et": {
-  "word": "the word et is always the ligature (13 of 13): a tall E like a 6 joined to the t's crossbar",
-  "in_word": [
-   [
-    "petram",
-    3,
-    "&"
+  "word": "the word et is always the Et sign (13 of 13): a broad round E, its head curling back to the left, joined to the t's crossbar. It is used for the word et ('and') only.",
+  "in_word_joined_e_t": {
+   "columns": [
+    "page",
+    "line",
+    "word",
+    "form (% = e joined to t, e t = plain)"
    ],
-   [
-    "petrum",
-    10,
-    "&"
+   "instances": [
+    [
+     "8v",
+     1,
+     "nazareth",
+     "%"
+    ],
+    [
+     "8v",
+     5,
+     "petrum",
+     "%"
+    ],
+    [
+     "8v",
+     7,
+     "(Et) caetera",
+     "%"
+    ],
+    [
+     "8v",
+     19,
+     "(Et) cauete",
+     "e t"
+    ],
+    [
+     "9r",
+     3,
+     "superpetram",
+     "%"
+    ],
+    [
+     "9r",
+     7,
+     "petri",
+     "%"
+    ],
+    [
+     "9r",
+     13,
+     "de te(loneo)",
+     "%"
+    ],
+    [
+     "9v",
+     10,
+     "profetae",
+     "e t"
+    ],
+    [
+     "9v",
+     11,
+     "(Et) bethsaida",
+     "%"
+    ],
+    [
+     "9v",
+     18,
+     "petunt",
+     "%"
+    ],
+    [
+     "10r",
+     3,
+     "petram",
+     "%"
+    ],
+    [
+     "10r",
+     5,
+     "(Et) de rete",
+     "e t"
+    ],
+    [
+     "10r",
+     10,
+     "(Et) petrum",
+     "%"
+    ],
+    [
+     "10r",
+     17,
+     "petunt",
+     "%"
+    ],
+    [
+     "10r",
+     19,
+     "petri",
+     "%"
+    ],
+    [
+     "10r",
+     19,
+     "superpetram",
+     "%"
+    ]
    ],
-   [
-    "petri",
-    19,
-    "&"
-   ],
-   [
-    "petunt",
-    17,
-    "&"
-   ],
-   [
-    "rete",
-    5,
-    "e t"
-   ],
-   [
-    "nazareth (8v)",
-    1,
-    "&"
-   ],
-   [
-    "petunt (9v)",
-    18,
-    "&"
-   ]
-  ],
-  "reading": "e+t inside a word takes the same ligature 6 of 7: it is a letter-pair ligature, not only the word sign."
+   "reading": "inside a word, e+t is joined 13 of 16: an ordinary body-height e whose back rises a little above the headline and runs on into the t's crossbar. This is not the Et sign (narrower, head turned right into the bar), and it also crosses a word boundary in de te(loneo). Correction after the user's note: earlier this file counted these as the Et ligature (6 of 7)."
+  }
  },
  "n_r": "N and R throughout, as on 8v-9v",
  "readings": {

@@ -29,10 +29,15 @@ D_UNCIAL_IN_AD = (6, 6)            # the word "ad" (8v 1, 9r 1, 9v 3, 10r 1): al
 D_UNCIAL_ELSEWHERE = (13, 33)      # other contexts, "ad" left out (upright 20 of 33)
 LONG_S_BEFORE_T = (9, 13)          # st ligature "$" (long s joined to t; 8v 4/5, 9r 0/2, 9v 5/5,
                                    # 10r 0/1); round S elsewhere, standing apart from t
-# The e+t ligature ("&": tall E joined to the t's crossbar).
-ET_AT_WORD_START = (13, 13)        # the word et and groups starting with it (10r 13/13)
-ET_IN_WORD = (6, 7)                # e+t inside a word (8v nazareth, 9v petunt, 10r petram, petrum,
-                                   # petri, petunt; plain in rete)
+# The Et sign ("&") stands for the word et ("and") only, never for the letters e+t inside
+# a word (the user's correction after 10r; "p&&" for petet would be wrong). The scribe
+# writes et run together with the next word, so "et" at the start of a written group is
+# taken as the word. Inside a word the e is joined to the t's crossbar instead ("%").
+ET_WORD = (13, 13)                 # the word et as the Et sign (10r 13/13)
+ET_JOINED_IN_WORD = (13, 16)       # e joined to t inside a word, 8v-10r: nazareth, petrum,
+                                   # caetera, superpetram, petri, de te(loneo), bethsaida,
+                                   # petunt, petram, petrum, petunt, petri, superpetram;
+                                   # plain in cauete, profetae, rete
 
 
 def load() -> dict:
@@ -41,7 +46,10 @@ def load() -> dict:
 
 def keys_for(text: str, mode: str = "majority", seed: int = 0) -> list[str]:
     """Map text to glyph keys. n and r are always N and R (no minuscule form seen);
-    e+t may become the ligature "&", s+t the ligature "$"."""
+    "et" opening the text is the word et, written with the Et sign "&"; e+t inside a word
+    may be joined ("%"); s+t may become the st ligature "$". A word that merely begins
+    with et (etiam, etenim) would be taken for the conjunction; none is seen in this hand
+    yet, so that case is not modelled."""
     rng = random.Random(seed)
 
     def pick(counts):
@@ -56,8 +64,11 @@ def keys_for(text: str, mode: str = "majority", seed: int = 0) -> list[str]:
         if skip:
             skip = False
             continue
-        if ch == "e" and nxt == "t" and mode != "none" and pick(ET_AT_WORD_START if i == 0 else ET_IN_WORD):
+        if ch == "e" and nxt == "t" and i == 0 and mode != "none" and pick(ET_WORD):
             out.append("&")
+            skip = True
+        elif ch == "e" and nxt == "t" and i > 0 and mode != "none" and pick(ET_JOINED_IN_WORD):
+            out.append("%")
             skip = True
         elif ch == "s" and nxt == "t" and mode != "none" and pick(LONG_S_BEFORE_T):
             out.append("$")

@@ -1024,12 +1024,9 @@ file is now fitted on 8v, 9r, 9v and 10r.
   - The word *et* is always the ligature on 10r, 13 of 13. Its shape: a tall, round E,
     rising about 1 nib width above the body, its bowl closed; the t's crossbar starts
     from the E's top, and the t's stem runs down to the right.
-  - **The same ligature writes the letter pair e+t inside words:** *petram*, *petrum*,
-    *petri*, *petunt* on 10r, *petunt* on 9v and *nazareth* on 8v (6 of 7; *rete* has a
-    plain e). It is a letter-pair ligature, not only a word sign.
-  - Word keys for those earlier words, which had e and t separate, are corrected in the
-    fit lists. The engine writes `&` for *et* at the start of a word group
-    (`ET_AT_WORD_START` = 13/13) and inside words by the 6/7 count (`ET_IN_WORD`).
+  - ~~The same ligature writes the letter pair e+t inside words~~ **Wrong; see
+    "Correction after 10r: the Et sign is the word et only" below.** Inside words the e
+    is an ordinary e joined to the t's crossbar, a different shape from the Et sign.
 - **Readings:**
   - Line 19: *Et depiscopatu*, *de episcopatu* written with one e.
   - Lines 5–7: line 5 ends *misa* + the 3-shaped m sign (below), so *misa(m)*. Line 6

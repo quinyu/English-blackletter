@@ -21,7 +21,7 @@ d = insular.load()
 shapes, labels = [], []
 tool = RigidNib(U)
 ang = d["nib"]["angle_deg"]
-order = ["a", "b", "c", "d", "D", "e", "&", "f", "g", "h", "i", "l", "m", "N", "o", "p", "q",
+order = ["a", "b", "c", "d", "D", "e", "%", "&", "f", "g", "h", "i", "l", "m", "N", "o", "p", "q",
          "R", "S", "$", "t", "u", "x", "z"]
 x, y = 30.0, 60.0
 for k in order:

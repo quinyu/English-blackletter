@@ -23,7 +23,9 @@ def test_variant_choice():
     draws = [insular.keys_for("de", mode="sample", seed=s)[0] for s in range(400)]
     assert 0.45 < draws.count("d") / 400 < 0.7                               # 16/28 = 0.57
     assert insular.keys_for("et") == ["&"]                                   # 13/13
-    assert insular.keys_for("petram") == ["p", "&", "R", "a", "m"]           # 6/7
+    assert insular.keys_for("etandream")[0] == "&"                           # et run into the next word
+    assert insular.keys_for("petram") == ["p", "%", "R", "a", "m"]           # joined e-t, 13/16
+    assert "&" not in insular.keys_for("petet")                              # the Et sign is the word only
     assert insular.keys_for("petram", mode="none") == ["p", "e", "t", "R", "a", "m"]
 
 

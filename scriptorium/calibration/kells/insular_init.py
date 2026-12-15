@@ -67,16 +67,24 @@ INIT = {
     "g": (4.5, [[(0.0, 0.25), (4.0, 0.0)], [(2.0, 0.1), (2.0, 2.6), (3.6, 3.7), (3.0, 6.1), (1.4, 6.8), (0.4, 6.0)]]),
     "x": (4.6, [[(0.4, 0.0), (4.2, 4.5)], [(4.2, 0.0), (2.2, 2.6), (-0.4, 6.5)]]),
     "z": (4.5, [[(0.3, 0.2), (3.8, 0.2)], [(3.8, 0.2), (0.6, 4.4)], [(0.6, 4.4), (4.2, 4.4), (4.8, 5.2)]]),
-    # Et ligature (key "&"), first modelled on 10r: a tall round E, rising about 1 nib
-    # width above the body, its bowl closed: the right side climbs from the baseline to
-    # meet the t (no tongue inside; a first version had one and the fit left it in empty
-    # parchment). The t's crossbar starts from the E's top; its stem runs down to the
-    # right. The scribe uses the same construction for the letter pair e+t inside a word
-    # (p-et-ram, 10r line 3), so it is a letter-pair ligature, not a word sign.
+    # Et sign (key "&"), first modelled on 10r: the word et ("and") only (13 of 13 on
+    # 8v-10r), never the letters e+t inside a word. A broad round E, rising about 1 nib
+    # width above the body, its head curling back to the left, its bowl closed: the right
+    # side climbs from the baseline to meet the t (a first version had a tongue inside
+    # and the fit left it in empty parchment). The t's crossbar starts from the E's top.
     "&": (7.0, [[(3.0, -0.5), (1.9, -1.1), (0.7, -0.4), (0.1, 1.6), (0.5, 3.6), (1.8, 4.6),
                  (3.2, 4.1), (3.8, 2.8), (3.9, 1.6)],
                 [(2.4, 0.3), (6.8, 0.0)],
                 [(4.6, 0.1), (3.7, 1.3), (3.6, 3.1), (4.4, 4.4), (6.2, 4.0)]]),
+    # e joined to t inside a word (key "%"), seen 13 of 16 times on 8v-10r (petrum, petri,
+    # petram, petunt, nazareth, bethsaida, ...; plain in rete, cauete, profetae): an
+    # ordinary body-height e whose back rises a little above the headline and runs on
+    # into the t's crossbar. Narrower than the Et sign, and its head turns right, into
+    # the bar, where the Et sign's head curls back to the left.
+    "%": (6.6, [[(2.2, -0.8), (1.0, -0.3), (0.3, 1.6), (0.6, 3.6), (1.8, 4.5), (3.2, 4.1)],
+                [(0.6, 1.9), (2.2, 1.6), (2.7, 0.6), (2.2, -0.8)],
+                [(2.2, -0.8), (3.4, -0.2), (6.4, 0.0)],
+                [(4.3, 0.1), (3.4, 1.3), (3.3, 3.1), (4.1, 4.4), (5.9, 4.0)]]),
     "f": (4.3, [WEDGE(0.8, 0.0), [(0.8, 0.0), (0.8, 7.2)], [(0.8, 0.6), (1.8, -0.3), (3.6, 0.0)],
                 [(0.8, 2.4), (3.2, 2.4)]]),
 }

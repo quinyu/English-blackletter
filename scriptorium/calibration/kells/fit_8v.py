@@ -44,18 +44,17 @@ UP, DOWN = 60, 60  # crop above body top / below baseline, px
 MIN_LEN = 0.7      # a stroke keeps at least this share of its starting length
 SHRINK_PENALTY = 5.0
 
-# (line, x0, x1, glyph keys). Keys: lower-case = that letter; N R S = majuscule forms;
-# D = upright d, d = uncial (round-backed) d; s = long s.
 # (line, x0, x1, glyph keys). Boxes are the ink-gap word segments of each line (body band,
 # gaps of 10 px or more), read off with the text; a few are trimmed by hand at the end to
 # leave out ornament (noted). Keys: lower-case = that letter; N R S = majuscule forms;
-# D = upright d, d = uncial (round-backed) d; s = long s.
+# D = upright d, d = uncial (round-backed) d; & = the Et sign (the
+# word et only); % = e joined to t inside a word; $ = the st ligature.
 TRAIN = [
-    (1, 558, 864, "exegipto"), (1, 889, 1363, "iNNazaR&h"), (1, 1616, 1973, "baptiSma"),
+    (1, 558, 864, "exegipto"), (1, 889, 1363, "iNNazaR%h"), (1, 1616, 1973, "baptiSma"),
     (2, 1123, 1433, "iohaNNiS"), (2, 1450, 1844, "iNioRdaNe"),
     (4, 399, 514, "xl"), (4, 539, 836, "DiebuS"), (4, 1222, 1471, "iohaNN"),
     (4, 1483, 2016, "eStRadituSe$"),
-    (5, 411, 737, "SeceSSit"),
+    (5, 411, 737, "SeceSSit"), (5, 1765, 2030, "p%Rum"),   # x1 trimmed: line filler
     (6, 997, 1397, "piScatoReS"), (6, 1416, 1790, "coNuocat"),     # x1 trimmed: ornament
     (7, 1469, 1868, "maNdata"), (7, 1919, 2145, "addiS"),
     (8, 900, 1245, "loquituR"), (9, 415, 631, "lueRe"), (9, 682, 1468, "legemSeDaDimpleRe"),
