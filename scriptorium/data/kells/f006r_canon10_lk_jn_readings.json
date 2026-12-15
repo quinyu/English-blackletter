@@ -1,0 +1,24 @@
+{"leaf": "0012", "folio": "6r",
+ "table": "Canon X, Luke's and John's own sections, in a grid of 4 columns: three rows of five-numeral boxes and one box of 25; headings LUCAS and IOHANNIS above the frame, LUCAS repeated in the band over column 2's third box",
+ "reference": "yekesys/eusebian_canons (CC BY-SA 4.0), comparison only",
+ "reading_order": "column by column (1, 2, then 3, 4, then the right margin), not row by row: each column is a single gospel's list",
+ "Lk": {"count": 72, "reference": 72,
+  "col1": "i iii u uiiii xuiii | xx xxii xxuiiii xxxi l | li lxuii lxuiii lxxii lxxu | ciiii ... cxcui (25)",
+  "col2": "cci cciii ccuiii ccx ccxiiii | ccxxiii ccxxu ccxxuii ccxxxui cclii :: | cclui ccluiiii cclxiiii cclxxi cclxxiii | cclxxui ... cccxxxuiiii cccxlii ::, then Explicit ... lucas propri(e) / Incipit canon x in quo Iohannis proprie"},
+ "Jn": {"count": 97, "reference": 96,
+  "col3": "iiii uii uiiii xi xiii | xui xuiii xxii xxiiii xxuii | xxuiiii xxx xxxi xxxiii xxxui, then xxxuiiii written on the frame band below the box | xli ... (25)",
+  "col4": "xcuiiii cii ciiii cui cuiii | cx ... | cxxiii ... cxxxii | cxxxiiii ... cxc iii (25)",
+  "margin": "outside the frame on the right, level with the grid rows: cxcu cc ccii ccu ccuii (black) | ccx ccxii ccxiiii ccxui ccxuiii (red) | ccxx ccxxiiii ccxxui ccxxuiii ccxxx (black) | ccxxxii (red) with a flourish; then Expl(icit) ... canon in red with a long stroke",
+  "extra": "xxx (Jn 30), not in the reference's Canon X; Jn 30 is in Canon III (reference row 11), where Kells also has it (3v)"},
+ "other_hands": [
+  "a long text in Irish below the frame, at least six lines, opening with a cross: not read",
+  "a short Latin note in black at the right margin, later hand: not read"
+ ],
+ "physical": "a tear across the lower part, repaired by sewing, runs through John's column 3 and the Irish text",
+ "findings": [
+  "Luke's 72 sections are complete and in the reference's order.",
+  "John has 97 entries for the reference's 96: Jn 30 is listed here as well as in Canon III. The extra entry made the third box hold six, and the sixth was written on the frame band below it: the box size was fixed before the numerals went in.",
+  "John's list overran the grid: its last 16 numbers stand outside the frame in the right margin, in groups of five level with the grid rows and keeping the red/black alternation.",
+  "These lists are read column by column, so the rubric opening John's list stands at the foot of column 2, after Luke, though John's numbers begin at the top of column 3."
+ ]
+}

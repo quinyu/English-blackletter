@@ -493,3 +493,37 @@ reference's sources disagree in a few places themselves.
   with the left edge trimmed by the binder. Not read. I recall that Kells has Irish land
   charters copied onto blank leaves near here. That is from memory and needs checking
   against a catalogue; I have not established it from the page.
+
+### 6r (leaf 0012)
+
+- **Content:** Canon X continued: Luke's and John's own sections.
+  - The grid has four columns: three rows of five-numeral boxes, then one box of 25.
+  - The headings *LUCAS* and *IOHANNIS* are above the frame, and *LUCAS* is repeated in
+    the band over column 2's third box.
+  - Readings: `data/kells/f006r_canon10_lk_jn_readings.json`.
+- **Reading order is column by column** (1, 2, then 3, 4, then the margin), since each
+  column is one gospel's list.
+  - So John's incipit stands at the foot of column 2, after Luke, although John's
+    numbers start at the top of column 3.
+- **Luke:** all 72 sections, in the reference's order.
+- **Finding: John has 97 entries for the reference's 96.** The extra is *xxx* (Jn 30),
+  which also stands in Canon III (reference row 11, and in Kells on 3v).
+  - The extra made the third box hold six numbers. The sixth, *xxxuiiii*, is written on
+    the frame band below the box. The boxes were drawn to hold five before the numerals
+    were entered, which is the same order of work the arcades showed.
+- **Finding: John overruns the grid into the margin.** The last 16 numbers stand outside
+  the frame on the right, in groups of five level with the grid rows and still
+  alternating black and red: *cxcu … ccuii*, *ccx … ccxuiii*, *ccxx … ccxxx*, *ccxxxii*.
+  A red *Expl(icit) … canon* with a long stroke follows them.
+  - With the arcade pages, that makes the margin the scribe's standing reserve, used in
+    the same five-row rhythm as the table itself.
+- **Other hands:**
+  - At least six lines of Irish below the frame, opening with a cross. This fits the
+    charter material noted on 5v, but it is not read.
+  - A short later Latin note in black at the right margin, not read.
+- **Physical:** a sewn tear runs across the lower part, through John's third column and
+  the Irish text.
+- **Canon tables done.** With 6r, all ten canons have been read against the reference.
+  - Two rows are explained by different classification: 2v→4v, and 1v→5r in part.
+  - Two pairings are truly absent: 2r row 74, and 3v's Canon II rows 108–111.
+  - Several repeated blocks are reordered (3v, 4r, 5v), and John 30 is doubled.
