@@ -1,0 +1,64 @@
+"""Kells 8v main hand from the fitted skeletons. Run: python examples/kells_8v.py
+
+Writes kells_8v.svg (and kells_8v.png if Pillow is present): every fitted letter form,
+then the TEST words of the fit composed from the skeletons and the measured spacing.
+"""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+from scriptorium.backends import nib
+from scriptorium.glyphs import insular
+from scriptorium.skeleton import sample
+from scriptorium.svg import to_svg
+from scriptorium.tools import RigidNib
+
+U = 6.0                                   # sheet units per nib width
+d = insular.load()
+shapes, labels = [], []
+tool = RigidNib(U)
+ang = d["nib"]["angle_deg"]
+order = ["a", "b", "c", "d", "D", "e", "f", "g", "h", "i", "l", "m", "N", "o", "p", "q",
+         "R", "S", "s", "t", "u", "x", "z"]
+x, y = 30.0, 60.0
+for k in order:
+    if k not in d["glyphs"]:
+        continue
+    g = d["glyphs"][k]
+    for st in g["strokes"]:
+        pts = [(x + px * U, y + py * U) for px, py in st]
+        from scriptorium.skeleton import Stroke
+        shapes += nib.render(sample(Stroke(pts, angle=[(0, ang)] * 2, smooth=len(pts) > 2), ang, 0.4), tool)
+    labels.append((x, y + 11 * U, k))
+    x += (g["measured_advance"] + 3.0) * U
+    if x > 860:
+        x, y = 30.0, y + 125
+y += 150
+words = ["dominis", "potest", "seruire", "inimicorum", "portam", "loquendum", "nesciat", "aNte"]
+x = 30.0
+for w in words:
+    st = insular.word(w.lower(), unit=U, origin=(x, y))
+    for s in st:
+        shapes += nib.render(sample(s, ang, 0.4), tool)
+    width = sum(d["glyphs"][k]["measured_advance"] for k in insular.keys_for(w.lower())) * U
+    x += width + 6 * U
+    if x > 760:
+        x, y = 30.0, y + 110
+labels.append((30, y + 90, f"Kells 8v main hand: nib {ang:g} deg, body {d['body_nibs']} nib widths; "
+                           "skeletons fitted on lines 1-9, words above composed for lines 10-19"))
+H = y + 110
+root = pathlib.Path(__file__).resolve().parents[1]
+(root / "kells_8v.svg").write_text(to_svg(shapes, 960, H, labels))
+try:
+    from PIL import Image, ImageDraw
+    img = Image.new("RGB", (960 * 2, int(H) * 2), (246, 241, 230))
+    dr = ImageDraw.Draw(img)
+    for sh in shapes:
+        dr.polygon([(px * 2, py * 2) for px, py in sh["points"]], fill=(26, 20, 16))
+    for lx, ly, t in labels:
+        dr.text((lx * 2, ly * 2), t, fill=(107, 93, 79))
+    img.save(root / "kells_8v.png")
+except ImportError:
+    pass
+print("wrote", root / "kells_8v.svg")

@@ -32,6 +32,11 @@ HANDS: dict[str, Hand] = {h.name: h for h in [
          notes="Textura quadrata. Calibrated to the repo's n.png/m.png/inodot.png/dotcirc.png "
                "(see data/hands/latin_textura.json): nib 36 deg in head and stem, twisting to "
                "45 deg in the foot. Glyphs: scriptorium.glyphs.textura."),
+    Hand("Latin", "latin_insular_majuscule", RigidNib(9.1), 16,
+         notes="Book of Kells fol. 8v main hand. Nib angle and width measured on the page "
+               "(calibration/broadnib.py, 17 of 19 lines valid, 11.5-20.5 deg, pooled 16); "
+               "skeletons fitted to words, scriptorium.glyphs.insular. Angle/width are "
+               "measurements; the skeletons are a fit, see data/hands/kells_8v_majuscule.json."),
     Hand("Latin", "latin_pointed", RigidNib(0.8, flex=7), 0, notes="Pointed pen: contrast from pressure, not edge."),
     Hand("Greek", "greek_uncial", RigidNib(10), 20, notes="Some hands need angle changes within strokes."),
     Hand("Cyrillic", "cyrillic_ustav", RigidNib(10), 25),

@@ -1,0 +1,179 @@
+{
+ "leaf": "0017",
+ "folio": "8v",
+ "d": {
+  "forms": {
+   "D": "upright: straight ascender with a wedge",
+   "d": "uncial: round back, ascender bent back to the left, rising less high"
+  },
+  "instances": [
+   [
+    "iordane",
+    2,
+    "a",
+    "d"
+   ],
+   [
+    "dominis",
+    15,
+    "o",
+    "d"
+   ],
+   [
+    "de (margaritis)",
+    17,
+    "e",
+    "d"
+   ],
+   [
+    "mandata",
+    7,
+    "a",
+    "d"
+   ],
+   [
+    "dextera",
+    12,
+    "e",
+    "d"
+   ],
+   [
+    "diebus",
+    4,
+    "i",
+    "D"
+   ],
+   [
+    "andream",
+    6,
+    "r",
+    "D"
+   ],
+   [
+    "sed",
+    9,
+    "#",
+    "D"
+   ],
+   [
+    "adimplere",
+    9,
+    "i",
+    "D"
+   ],
+   [
+    "duobus",
+    15,
+    "u",
+    "D"
+   ],
+   [
+    "quid",
+    11,
+    "#",
+    "D"
+   ],
+   [
+    "beatitudine",
+    7,
+    "i",
+    "D"
+   ],
+   [
+    "loquendum",
+    14,
+    "u",
+    "D"
+   ],
+   [
+    "sollicitudine",
+    16,
+    "i",
+    "D"
+   ],
+   [
+    "dum",
+    10,
+    "u",
+    "d"
+   ],
+   [
+    "ad",
+    7,
+    "d",
+    "d"
+   ],
+   [
+    "dis",
+    7,
+    "i",
+    "d"
+   ],
+   [
+    "diei",
+    16,
+    "i",
+    "d"
+   ],
+   [
+    "traditus",
+    4,
+    "i",
+    "d"
+   ]
+  ],
+  "columns": [
+   "word",
+   "line",
+   "next letter (# = word end)",
+   "form"
+  ],
+  "reading": "before a, e, o: uncial 5 of 5. Elsewhere: upright 9 of 14; the five uncial exceptions are dum (first word of line 10), ad and dis (last words of line 7), diei (last word of line 16), traditus (line 4). Not checked: mittendis (line 18)."
+ },
+ "s": {
+  "forms": {
+   "S": "round majuscule S",
+   "s": "long s"
+  },
+  "instances": [
+   [
+    "est",
+    4,
+    "t",
+    "s"
+   ],
+   [
+    "potest",
+    15,
+    "t",
+    "s"
+   ],
+   [
+    "angustam",
+    19,
+    "t",
+    "s"
+   ],
+   [
+    "sinistra",
+    11,
+    "t",
+    "s"
+   ],
+   [
+    "fistuca",
+    17,
+    "t",
+    "S"
+   ]
+  ],
+  "reading": "before t: long s 4 of 5 (fistuca has round S). Every other s seen on the page is round S. In sinistra the long s runs below the baseline; in the other three it stands on it."
+ },
+ "n_r": "every n and r in the 30 words read for the fit is majuscule N and R; no minuscule n or r was seen on the page",
+ "other": [
+  "word-final a and e can be drawn out along the baseline into a long hairline (baptisma, mandata, luere-, iordane-), used to fill the line",
+  "et is written as a ligature shaped like a G with a tail (lines 2, 3, 6, 7, 13, 14, 15, 16, 17, 19)",
+  "nomina sacra ihu, ihm, ihs, xpi carry an abbreviation stroke above",
+  "first letter of line 8 (cipulos, continuing dis- from line 7): c and i joined read like an a"
+ ]
+}

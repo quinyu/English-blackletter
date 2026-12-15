@@ -715,3 +715,64 @@ reference's sources disagree in a few places themselves.
   - The six heads on 7v face this page.
   - A stack of painted marks stands in the left margin: a hooked shape, a cross of four
     squares, and a thin staff ending in a black block. Not explained.
+
+### 8v (leaf 0017): the main text hand, measured, sampled and modelled
+
+The user asked from this page on to sample the letters, work out how they were written,
+note variant forms and reproduce them in code. This lifts the measure-only rule for the
+Kells text hand. Records: `data/kells/f008v_nib.json`, `data/kells/f008v_variants.json`,
+`data/hands/kells_8v_majuscule.json`.
+
+- **Content:** Matthew's *Breves causae* continued, 19 lines, from *Ihu ex egipto in
+  nazareth* to *Intrate per angustam portam et cauete*. Coloured initials open each
+  chapter, and line ends are filled with ornament.
+- **Pen (instrument):** 17 of the 19 lines are valid. Angles run 11.5–20.5° (mean 15.2°,
+  sd 2.2°); pooled 16.0°, W 9.12 px, rms 0.065.
+  - W is inside the bench's ±1.2° domain, so part of the 2.2° spread between lines is
+    probably real. Lines 11–15 run lowest (11.5–13.5°).
+  - The main hand of 1r measured 18°, W 8.5 px: consistent with one hand.
+- **Proportions:** body (half-max ink band) 41 px = **4.5 nib widths**; line pitch 134.5 px
+  = 3.3 bodies. From the fitted skeletons (centre-lines): ascenders rise about 3.6 nib
+  widths above the body, descenders drop about 2.6–3 below the baseline.
+- **Variant forms** (counts in `f008v_variants.json`):
+  - **d has two forms.** Before *a*, *e*, *o* the round-backed uncial *d* is used 5 of 5
+    times. Elsewhere the upright *d* is used 9 of 14 times; four of the five exceptions
+    sit at a line start or end. (My interim message to the user overstated this as a
+    rule for i, u, r and word end; the counts above are the finding.)
+  - **Long s before t,** 4 of 5 (*est*, *potest*, *angustam*, *sinistra*; *fistuca* has
+    round S). In *sinistra* it runs below the baseline. Every other s is round S.
+  - **n and r are always majuscule** N and R in the 30 words read; no minuscule form seen.
+  - Word-final *a* and *e* can be drawn out into a long baseline hairline to fill the line.
+    *Et* is a G-shaped ligature. Nomina sacra carry a stroke above.
+  - Line 8 begins *cipulos* (from *dis-* on line 7): the joined *ci* reads like an *a*.
+- **How it was modelled** (`calibration/kells/fit_8v.py`):
+  - Cutting the page into letters with vertical cuts **failed**: letters overlap and join
+    at the feet. The cut tool was dropped. Instead each word (boxes from ink gaps of at
+    least 10 px in the body band) is modelled as a row of letter skeletons, one per letter
+    form, written with the measured nib (16°, 9.12 px), and scored by IoU with the
+    word's ink.
+  - Starting skeletons are drawn by eye (`insular_init.py`). The fit moves points only:
+    the number and order of strokes is my claim about the ductus.
+  - **Train:** 17 words from lines 1–9. **Test:** 12 words from lines 10–19, shapes frozen.
+- **Results:**
+
+  | IoU, mean | starting skeletons | fitted skeletons |
+  |---|---|---|
+  | train, placements fitted | 0.502 | 0.640 |
+  | test, placements fitted | 0.558 | 0.644 |
+  | test, composed (measured spacing only, nothing per letter) | 0.394 | 0.511 |
+
+  - The gain carries over to the held-out lines, and the composed check (the one that
+    matters for writing new words) gains 0.12.
+  - **Nib-angle check, weak:** composed test IoU at 6/11/16/21/26° is
+    0.506/0.508/0.511/0.508/0.502. The measured 16° is best, but the curve is nearly flat,
+    so this check barely constrains the angle. The angle rests on the instrument.
+  - Remaining error is mostly a one-pixel fringe along thin strokes, decoration inside
+    some boxes, and the *st* ligature, where the long s's top runs into the t.
+- **Weakly determined letters:** few training instances for b, g, h, x (2 each), q, z,
+  long s (1 each). **f has none in lines 1–9 and is the unfitted starting guess.** The
+  rendered g and h look wrong. *Et*, the nomina-sacra strokes and the line-end
+  extensions are not modelled.
+- **In the engine:** `scriptorium.glyphs.insular` (variant rules in `keys_for`), hand
+  `latin_insular_majuscule`, specimen `examples/kells_8v.py` → `kells_8v.svg/png` (engine
+  output only, no manuscript pixels), tests `tests/test_kells_8v.py`.

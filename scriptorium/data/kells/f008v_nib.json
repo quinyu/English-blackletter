@@ -1,0 +1,217 @@
+{
+ "leaf": "0017",
+ "folio": "8v",
+ "content": "Breves causae of Matthew, main hand, 19 lines",
+ "instrument": "calibration/broadnib.py, one band per line (line centre +-55 px, x 556-2121 px, leaving out the initials)",
+ "line_centres_px": [
+  313,
+  452,
+  586,
+  708,
+  854,
+  986,
+  1121,
+  1254,
+  1375,
+  1510,
+  1657,
+  1780,
+  1912,
+  2047,
+  2180,
+  2315,
+  2464,
+  2582,
+  2717
+ ],
+ "per_line": [
+  {
+   "valid": true,
+   "angle_deg": 15.0,
+   "W_px": 9.13,
+   "floor_px": 1.335,
+   "rms_rel": 0.079,
+   "bins": 35,
+   "samples": 1520
+  },
+  {
+   "valid": true,
+   "angle_deg": 17.0,
+   "W_px": 8.987,
+   "floor_px": 1.91,
+   "rms_rel": 0.052,
+   "bins": 36,
+   "samples": 1823
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.0,
+   "W_px": 9.108,
+   "floor_px": 1.541,
+   "rms_rel": 0.063,
+   "bins": 36,
+   "samples": 1861
+  },
+  {
+   "valid": true,
+   "angle_deg": 14.5,
+   "W_px": 9.08,
+   "floor_px": 1.734,
+   "rms_rel": 0.076,
+   "bins": 36,
+   "samples": 1826
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.5,
+   "W_px": 9.154,
+   "floor_px": 2.233,
+   "rms_rel": 0.066,
+   "bins": 35,
+   "samples": 1455
+  },
+  {
+   "valid": true,
+   "angle_deg": 18.5,
+   "W_px": 8.961,
+   "floor_px": 1.787,
+   "rms_rel": 0.073,
+   "bins": 36,
+   "samples": 1807
+  },
+  {
+   "valid": true,
+   "angle_deg": 14.0,
+   "W_px": 9.159,
+   "floor_px": 1.29,
+   "rms_rel": 0.076,
+   "bins": 36,
+   "samples": 1761
+  },
+  {
+   "valid": true,
+   "angle_deg": 17.0,
+   "W_px": 9.004,
+   "floor_px": 1.649,
+   "rms_rel": 0.062,
+   "bins": 36,
+   "samples": 1681
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.5,
+   "W_px": 8.95,
+   "floor_px": 1.674,
+   "rms_rel": 0.074,
+   "bins": 36,
+   "samples": 1752
+  },
+  {
+   "valid": false,
+   "angle_deg": 16.0,
+   "W_px": 8.956,
+   "floor_px": 3.3,
+   "rms_rel": 0.092,
+   "bins": 36,
+   "samples": 1651
+  },
+  {
+   "valid": true,
+   "angle_deg": 12.5,
+   "W_px": 9.069,
+   "floor_px": 1.216,
+   "rms_rel": 0.085,
+   "bins": 35,
+   "samples": 1640
+  },
+  {
+   "valid": false,
+   "angle_deg": 15.5,
+   "W_px": 9.088,
+   "floor_px": 1.757,
+   "rms_rel": 0.098,
+   "bins": 36,
+   "samples": 1474
+  },
+  {
+   "valid": true,
+   "angle_deg": 11.5,
+   "W_px": 9.075,
+   "floor_px": 0.857,
+   "rms_rel": 0.076,
+   "bins": 36,
+   "samples": 1582
+  },
+  {
+   "valid": true,
+   "angle_deg": 12.5,
+   "W_px": 9.055,
+   "floor_px": 1.846,
+   "rms_rel": 0.063,
+   "bins": 36,
+   "samples": 1789
+  },
+  {
+   "valid": true,
+   "angle_deg": 13.5,
+   "W_px": 9.091,
+   "floor_px": 1.421,
+   "rms_rel": 0.075,
+   "bins": 36,
+   "samples": 1895
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.5,
+   "W_px": 9.569,
+   "floor_px": 1.248,
+   "rms_rel": 0.068,
+   "bins": 36,
+   "samples": 1800
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.5,
+   "W_px": 9.192,
+   "floor_px": 1.48,
+   "rms_rel": 0.073,
+   "bins": 36,
+   "samples": 1866
+  },
+  {
+   "valid": true,
+   "angle_deg": 20.5,
+   "W_px": 9.264,
+   "floor_px": 1.18,
+   "rms_rel": 0.073,
+   "bins": 36,
+   "samples": 1448
+  },
+  {
+   "valid": true,
+   "angle_deg": 16.0,
+   "W_px": 9.267,
+   "floor_px": 1.554,
+   "rms_rel": 0.084,
+   "bins": 36,
+   "samples": 1806
+  }
+ ],
+ "pooled": {
+  "valid": true,
+  "angle_deg": 16.0,
+  "W_px": 9.12,
+  "floor_px": 1.777,
+  "rms_rel": 0.065,
+  "bins": 36,
+  "samples": 32307
+ },
+ "reading": "17 of 19 lines valid (lines 10 and 12 fail on rms); valid angles 11.5-20.5 deg, mean 15.2, sd 2.2; W 8.95-9.57 px; pooled 16.0 deg, W 9.12 px, rms 0.065. W is in the bench's +-1.2 deg domain, so the 2.2 deg line-to-line spread is probably partly real. Lines 11-15 run lowest (11.5-13.5). The 1r main hand measured 18 deg, W 8.5 px.",
+ "body": {
+  "half_max_band_px_median": 41,
+  "in_nib_widths": 4.5,
+  "line_pitch_px": 134.5,
+  "pitch_in_bodies": 3.3,
+  "pitch_in_nib_widths": 14.8
+ }
+}
