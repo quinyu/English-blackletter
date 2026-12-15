@@ -115,3 +115,34 @@ validation is synthetic only. On a real page the gate and the residual are the o
 - This is the Hebrew-names page. Whether the gospel text uses the same pen angle is
   for the main-text pages to show.
 
+
+### 1v (leaf 0002)
+
+- **Content:** a canon table with four columns of Roman numerals under one arch, so
+  **Canon I** (the passages shared by all four gospels).
+  - The lunette holds the four symbols: man, lion, calf, eagle.
+  - The top tab holds a haloed half-figure.
+  - Small figures stand inside the pillars.
+- **First entries:** the second column begins *ii* and the third *uii* (= vii). As far
+  as I recall, the Eusebian Canon I begins Mt viii, Mk ii, Lk vii, Jn x. This is unchecked
+  until there is a reference table.
+- **Numerals:**
+  - V is written **u**.
+  - Insular *x* has a long tail running down to the left and ending in a curl. On
+    consecutive x-numerals these stack into a ladder of diagonals and curls along the
+    column's left edge. I nearly reported that ladder as marks; it is letterform.
+- **Ink:** red and dark brown.
+- **Row count: instrument failed.** The projection count, with red and black ink
+  separated, missed rows and classed the faded brown ink as red; the overlay showed it.
+  No count is reported. This needs a validated row counter, or the Eusebian table to
+  check against.
+- **Column 1:** a seated figure in green sits inside the numeral column. The numerals
+  level with it are confined to the narrower space to its left, and none overlap the
+  paint. Whether the space was reserved or the figure was fitted in afterwards cannot be
+  decided at this resolution.
+- **Column 2:** a round hole in the parchment. The row beside it shows only *u*, so
+  either a numeral was lost or it was written around the hole. Not decidable here.
+- **Check of the map:** the hole on 1v sits at the mirror position of the hole on 1r
+  (about 0.58 of the leaf width from the outer edge, 0.58 of the height on both sides).
+  Same hole, same leaf.
+- **Physical state:** the same inlaid, stitched mount as 1r.
