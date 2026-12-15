@@ -338,3 +338,39 @@ reference's sources disagree in a few places themselves.
 - **Uncertain:** in John's rows 11–21, where Mt and Lk only repeat (*cxi* ×3, *cxii* ×8 /
   *cxuiiii* ×11), the John numbers appear to be the reference's set in a different order.
   Readings there are weak, so this is not established.
+
+### 4r (leaf 0008)
+
+- **Content:** Canon IV (Mt Mk Jn), 25 rows in three columns, under a triple arch. Readings:
+  `data/kells/f004r_canon4_readings.json`.
+  - The gospel names *MATTHEUS MARCUS IOHANNES* are written in red display capitals in
+    the arch, not over the columns.
+  - The symbols (man with book, lion, eagle) stand in the small arches.
+  - A bearded, haloed bust sits above the frame.
+- **No row shown absent.** Every reference row has a place in the table.
+  - Matthew's rows 11–12 are empty, but they fall in a black block. The black ink on this
+    page is ghostly elsewhere (Mk rows 6–10, Jn rows 2–5 and 16–20), so I take them as
+    faded, not omitted.
+  - Mark's last numeral, *cc xi*, stands one line low, beside the column base.
+- **Finding: the colour rhythm breaks.** The blocks are rows 1–5, 6–10, 11–12, 13–15,
+  16–20 and 21–25. The 11–15 block is split 2 + 3, in all three columns at once, and the
+  colours still alternate and stay out of phase between neighbouring columns. Up to now
+  every block has been five rows. I see no reason in the content for the split.
+- **Tabular numerals are now the rule in Matthew.** The hundreds (*cc*, *ccc*) form a left
+  sub-column, and the rest of the numeral is aligned to the right: *cc iiii*, *cc xui*,
+  *ccc xxuiiii*. Luke's *cxu iiii* on 3v was the first case.
+- **Second sign of reordering.** In rows 9–12, Mt (*ccxui* ×4) and Mk (*cxxu* ×4) only
+  repeat. There John's row 9 reads *cl* (150), which is the reference's row 12. As on 3v,
+  inside a block where two gospels only repeat, the third gospel's sections seem to stand
+  in a different order from the reference. Both readings are partial; together they make
+  this worth checking on every page that follows.
+- **Later annotation:** two lines in a later cursive hand, in brown ink, beside Matthew's
+  rows 2–3. Not read. It begins with something like *gauri* / *f…*, with a long
+  descender.
+- **Line fillers:** yellow flourishes trail after numerals in mid-column: Mt and Mk rows
+  4–5, Mk row 14, Jn rows 3 and 14–15. On 3v the same kind closed Canon II; here they mark
+  no ending.
+- **Rubric below the arcade:** two or three red lines under the column bases, partly
+  hidden behind the base roundels. I can make out *Expl(icit)*, *canon*, *in quo iii*,
+  *quo*. That is consistent with an explicit for Canon IV and an incipit for Canon V, but
+  it is not fully read.
