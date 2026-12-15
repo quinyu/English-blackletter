@@ -645,5 +645,27 @@ reference's sources disagree in a few places themselves.
   - Either a second writer carried on the same charter, or one writer's setup changed.
     The instrument can't tell which.
   - The Cell Delga hand, at about 36°, is a third setup again.
-- **Waiting on:** the next part of O'Donovan (the end of III, then the Cell Delga text
-  and after), to identify the middle and bottom blocks.
+- **Waiting on:** the next part of O'Donovan. Resolved below.
+
+#### 7r identified (after the user pasted O'Donovan 1846, charters III end–VI)
+
+- **Top block:** the end of Charter III. The edition's last words, *ria luag ⁊ ni dlegar
+  iar na luag*, are not in the last line; a hooked mark at the right edge below it may
+  lead to a run-over. Not read.
+- **Middle block:** the whole of Charter IV, Cell Delga: heading plus 18 lines (my
+  earlier count of about 16 was low).
+- **Bottom block:** the whole of Charter V, the house bought by Congal ua Breslen, 7 lines.
+- **Charter VI** (Ard Breccain) is not on 7r.
+- **Novel against the edition:**
+  - In Charter IV, names that O'Donovan prints in the running text are interlinear in the
+    manuscript, in a smaller hand: Mael Muire ua Uchtain over line 3 (the one he puts in
+    parentheses), the names of the four kings over line 12, and Queen Mor's clause over
+    line 13. The line names the offices; the office-holders were added above it. Same
+    scribe or later: not determined.
+  - The repetition O'Donovan brackets as unnecessary (*gid guaracht do cach rig is
+    guaractucha do rig*) is written twice in the manuscript, line 17. The dittography is
+    the scribe's.
+  - Charter V: the edition's runs of dots fall where the ink is faintest. The editor's gaps
+    and the gate failure look like the same damage (view resolution only).
+- **Pen by charter:** III end 55–56.5° (second-try region), IV about 36°, V not
+  measurable.

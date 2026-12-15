@@ -97,7 +97,8 @@
    "rms_rel": 0.108,
    "bins": 36,
    "samples": 5027
-  }
+  },
+  "note_after_identification": "pen by charter: III end 55-56.5 (valid on the second-try region); IV 37.0 and 35.5 (valid); V fails the gate"
  },
  "pen_reading": [
   "Middle block: 37.0 and 35.5 deg, valid (W 6.0 and 5.7 px, at and below the bench's lower edge, so +-3-6 deg).",
@@ -108,5 +109,18 @@
  "findings": [
   "Three hands on one page, with three distinct pen angles: about 55, 36, and unmeasured.",
   "Charter III runs from the foot of 6v to the head of 7r, but the pen changes at the page turn."
+ ],
+ "identified_with": {
+  "edition": "J. O'Donovan, 'The Irish charters in the Book of Kells', Miscellany of the Irish Archaeological Society I (1846), charters III (end), IV and V; pages pasted by the user",
+  "top block": "end of Charter III, from 'Dubthaig do claind Chongalaig' to 'is samlaid ata in ferann sa acht ni roilecht nach cis de ...'; the edition's last words 'ria luag ocus ni dlegar iar na luag' were not found in the line; a hooked mark at the right edge below the last line may lead to a run-over, not read",
+  "middle block": "the whole of Charter IV, Do saire Cille Delga inso: heading plus 18 lines (the earlier count of about 16 was low), ending 'uair is bratair he do Col[uim] Cille'",
+  "bottom block": "the whole of Charter V, 'Land ro cennaig Congal ua Breslen .i. leth land mic Aeda cerd', 7 lines, ending '... airchinnech'",
+  "charter VI (Ard Breccain)": "not on 7r"
+ },
+ "compared_with_edition": [
+  "Charter IV: several names that O'Donovan prints in the running text are interlinear in the manuscript, in a smaller hand: '.i. maelmuire ua uchtan' over line 3 (the edition puts this one in parentheses); the names of the kings of Telach Ard, Telach Cail, Mag Lacha and Tuath Luigne over line 12; and the clause naming the queen, Mor ingen meic Conchobair, over line 13. The main line names offices; the office-holders were added above. Whether by the main scribe or a later one is not determined.",
+  "Charter IV: the clause O'Donovan brackets as an unnecessary repetition ('ocus gid guaracht do cach rig is guaractucha do rig') is written twice in the manuscript, on line 17: the doubling is the scribe's, not the editor's.",
+  "Charter V: the edition's runs of dots (lines 4, 6, 7: 'ua m......', 'toisech ......', 'for dilsi ......') fall where the ink is faintest in the enhanced crop; the edition's gaps and the gate failure look like the same damage. Observed at view resolution only.",
+  "Charter III end: in the manuscript each new guarantor is introduced by 'Oc' with a point-mark (ocus); the edition writes ocus or the tironian sign."
  ]
 }
