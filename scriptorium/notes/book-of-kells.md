@@ -30,16 +30,47 @@
 
 ## Instruments
 
-The page metrics in `calibration/manuscript_metrics.py` were validated on
-Textura. Two of them **do not carry over** to insular majuscule:
+The page metrics in `calibration/manuscript_metrics.py` were validated on Textura. Two of
+them **do not carry over** to insular majuscule: the nib-angle search only looks between
+15° and 65°, and the stem filter assumes narrow upright minims. They are not used here.
 
-- the nib-angle search only looks between 15° and 65°, while this hand uses a
-  much flatter pen;
-- the stem filter assumes narrow upright minims.
+### Broad-nib instrument (`calibration/broadnib.py`), validated 2026-12-15
 
-They stay unused here until they have been validated on a synthetic majuscule
-page. The line projection does not depend on the script, so it is used, and
-checked each time against an overlay.
+**Method.** Stroke width against stroke direction along the ink skeleton, fitted to
+w(h) = sqrt((W·sin(h − a))² + f²). This gives the pen angle a, the nib width W and the
+hairline floor f, without assuming anything about the script.
+
+**Bench** (`calibration/majuscule_bench.py`): synthetic round-hand pages written with
+known W and a, then degraded like a scan.
+
+| test set | angle error, mean / sd / worst | W error, mean / sd |
+|---|---|---|
+| 168 pages: a 0–40°, W 9/12/16 px, body 3.5/5 W, ±5° per-stroke jitter, blur 0.8/2 | +0.4° / 1.2° / 4.0° | within ±3% / ≤ 5% |
+| 32 pages at W 7.5 px | −0.1° / 1.5° / 3.0° | +3% / 9% |
+| 32 pages at W 6 px | +0.2° / 2.2° / 6.5° | +13% / 12% |
+
+At W 6 px, blur inflates the width: +16% at blur 2.
+
+**Domain.** The instrument **fails on Textura**:
+
+| page | measured angle | true angle |
+|---|---|---|
+| real `n.png` / `m.png` | 25° | 36–45° |
+| synthetic Textura | 22–28° | 20–40° |
+
+Textura strokes are short broken segments, and a blob about one nib wide skeletonises
+along its longest side instead of its direction of travel.
+
+**Validity gate.** A fit counts only with at least 30 of 36 direction bins filled and an
+rms residual of at most 0.09 W.
+
+- All 8 Textura scope pages are rejected (`--scope`), with at most 29 bins.
+- 167 of 168 + 63 of 64 round pages pass. They have at least 32 bins, and rms up to
+  0.080 W (0.101 W at W 6 px).
+- The margins are narrow.
+
+**Limit.** There is no real round-hand page with a known nib, so the round-hand
+validation is synthetic only. On a real page the gate and the residual are the only checks.
 
 ## Pages
 
@@ -70,3 +101,17 @@ checked each time against an overlay.
   paint is lost.
 - **Physical state:** a damaged fragment inlaid in a later mount, with a
   stitched edge, a tab at the top and a hole in the central band.
+- **Pen:** measured with the broad-nib instrument (`data/kells/f001r_nib.json`).
+
+  | ink measured | angle | nib W | floor | rms | gate |
+  |---|---|---|---|---|---|
+  | meaning lines | **18°** | **8.5 px** | 2.7 px | 0.068 W | valid, 36 bins |
+  | whole column | 19° | 8.2 px | | 0.070 W | valid |
+  | name lines only | 21° | | | 0.095 W | **rejected** |
+
+  The name lines are probably thrown off by their painted initials.
+- At this nib size the bench gives about ±2° and ±10%. So: pen angle **18° ± 2°**,
+  body 37–47 px = 4.4–5.5 W, line pitch about 15.5 W.
+- This is the Hebrew-names page. Whether the gospel text uses the same pen angle is
+  for the main-text pages to show.
+

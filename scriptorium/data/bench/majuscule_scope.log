@@ -1,0 +1,9 @@
+  n.png                        truth 36 head/stem, 45 foot  -> valid=False  only 7 direction bins
+  m.png                        truth 36 head/stem, 45 foot  -> valid=False  angle 25.5 bins 10 rms/W 0.105
+  synthetic textura 20         truth 20.0                   -> valid=False  angle 24.0 bins 27 rms/W 0.065
+  synthetic textura 20 twist   truth 20.0                   -> valid=False  angle 27.0 bins 29 rms/W 0.121
+  synthetic textura 30         truth 30.0                   -> valid=False  angle 28.5 bins 26 rms/W 0.130
+  synthetic textura 30 twist   truth 30.0                   -> valid=False  angle 25.0 bins 20 rms/W 0.118
+  synthetic textura 40         truth 40.0                   -> valid=False  angle 22.0 bins 23 rms/W 0.144
+  synthetic textura 40 twist   truth 40.0                   -> valid=False  angle 22.5 bins 19 rms/W 0.142
+scope check: PASS (all rejected)
