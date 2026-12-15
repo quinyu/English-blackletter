@@ -1,0 +1,18 @@
+{
+ "leaf": "0015",
+ "folio": "7v",
+ "content": "full-page miniature: the Virgin and Child enthroned with four angels; no script",
+ "script": "none; the only writing is the modern folio number '7v' at the foot, left",
+ "pen": "not measured: no text",
+ "observed": [
+  "the frame has stepped corner pieces at all four corners, standing outside the rectangle",
+  "a small panel of six male heads in profile, two rows of three, is set into the right side of the frame at about two-thirds height, and the heads face right, out of the page, toward the facing recto 8r",
+  "the four angels stand two above and two below; the upper pair and the lower-left angel each hold a staff with a flowered head",
+  "the throne's top left ends in a beast head",
+  "the Child sits on the Virgin's lap turned toward her; at view resolution his two feet look the same way round; not checked at full resolution",
+  "the Virgin's robe carries white dots in groups of three and a lozenge-shaped brooch on the right shoulder"
+ ],
+ "checked_on_7r": "the foot of 7r below Charter V holds only a single mark like a tironian et at the left; nothing else is written there",
+ "edition_pasted": "O'Donovan 1846, end of Charter VI (Ard Breccain) and Charter VII (Gillachrist Mac Manchain's purchase) plus his Observations: neither charter is on 6r-7v; to be matched when their pages come",
+ "edition_note": "O'Donovan's Observations say the charters are printed without stops or capitals and with the contractions extended; the edition also does not show interlinear placement, which is why the interlinear names in Charter IV on 7r could only be seen on the page"
+}

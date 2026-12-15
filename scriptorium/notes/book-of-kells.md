@@ -669,3 +669,25 @@ reference's sources disagree in a few places themselves.
     and the gate failure look like the same damage (view resolution only).
 - **Pen by charter:** III end 55–56.5° (second-try region), IV about 36°, V not
   measurable.
+
+### 7v (leaf 0015)
+
+- **Content:** full-page miniature of the Virgin and Child enthroned, with four angels. No
+  script, so the pen instrument has nothing to measure. The only writing is the modern
+  folio number at the foot. Record: `data/kells/f007v_miniature.json`.
+- **Observed:**
+  - Stepped corner pieces stand outside the frame at all four corners.
+  - A small panel of six male heads in profile, two rows of three, is set into the right
+    side of the frame. The heads face right, out of the page, toward 8r.
+  - Three of the angels hold staffs with flowered heads. The throne's top left ends in a
+    beast head.
+  - At view resolution the Child's two feet look the same way round. Not checked at full
+    resolution.
+- **7r foot checked:** below Charter V there is only one mark like a tironian *et*. Nothing
+  else is written.
+- **Edition:** the user pasted the end of O'Donovan's Charter VI (Ard Breccain), Charter VII
+  (Gillachrist Mac Manchain's purchase) and his Observations. Neither charter is on 6r–7v;
+  they are held for when their pages come. His Observations say the charters are printed
+  without stops or capitals and with contractions extended. The edition does not show
+  interlinear placement either, so the interlinear names in Charter IV on 7r could only be
+  seen on the page itself.
