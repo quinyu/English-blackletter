@@ -68,14 +68,23 @@ INIT = {
     "x": (4.6, [[(0.4, 0.0), (4.2, 4.5)], [(4.2, 0.0), (2.2, 2.6), (-0.4, 6.5)]]),
     "z": (4.5, [[(0.3, 0.2), (3.8, 0.2)], [(3.8, 0.2), (0.6, 4.4)], [(0.6, 4.4), (4.2, 4.4), (4.8, 5.2)]]),
     # Et sign (key "&"), first modelled on 10r: the word et ("and") only (13 of 13 on
-    # 8v-10r), never the letters e+t inside a word. A broad round E, rising about 1 nib
-    # width above the body, its head curling back to the left, its bowl closed: the right
-    # side climbs from the baseline to meet the t (a first version had a tongue inside
-    # and the fit left it in empty parchment). The t's crossbar starts from the E's top.
-    "&": (7.0, [[(3.0, -0.5), (1.9, -1.1), (0.7, -0.4), (0.1, 1.6), (0.5, 3.6), (1.8, 4.6),
-                 (3.2, 4.1), (3.8, 2.8), (3.9, 1.6)],
-                [(2.4, 0.3), (6.8, 0.0)],
-                [(4.6, 0.1), (3.7, 1.3), (3.6, 3.1), (4.4, 4.4), (6.2, 4.0)]]),
+    # 8v-10r), never the letters e+t inside a word. Traced at 5x on 10r lines 3, 6 and 8
+    # (after the user asked for clear strokes): three strokes.
+    #  1. The bowl: from the head, just right of the headline, up and left over the top
+    #     (about 1.2 nib widths above the body), down the left side, round the bottom to
+    #     meet the diagonal.
+    #  2. The t's stem: a straight, thick diagonal from the inside top of the bowl down to
+    #     the right, to the baseline, ending in a short downward tick (10r line 6). It is
+    #     the right wall of the bowl's counter, which gives the "6 + alpha" look.
+    #  3. The crossbar: a hairline just under the headline, from the end of the head to
+    #     the right (its length varies with the space before the next word).
+    # The long base strokes running right on lines 3 and 8 are joins into the next letter,
+    # not part of the sign. Earlier versions drew the t as a c-curve (fit10 straightened it
+    # into a kinked diagonal) and started the bar at the diagonal.
+    "&": (8.7, [[(4.7, -0.2), (3.8, -0.9), (2.2, -1.2), (0.7, -0.8), (-0.2, 0.8), (-0.3, 2.7),
+                 (0.4, 4.1), (1.8, 4.85), (3.5, 4.9), (4.9, 4.7)],
+                [(3.0, 0.3), (4.0, 1.6), (4.8, 3.0), (5.4, 4.3), (5.6, 4.9)],
+                [(4.8, 0.15), (6.6, 0.15), (8.4, 0.15)]]),
     # e joined to t inside a word (key "%"), seen 13 of 16 times on 8v-10r (petrum, petri,
     # petram, petunt, nazareth, bethsaida, ...; plain in rete, cauete, profetae). Not the
     # Et sign: a tall e, its back rising about 2 nib widths above the headline (1.6-2.7
