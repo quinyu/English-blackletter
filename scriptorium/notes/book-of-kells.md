@@ -527,3 +527,47 @@ reference's sources disagree in a few places themselves.
   - Two rows are explained by different classification: 2v→4v, and 1v→5r in part.
   - Two pairings are truly absent: 2r row 74, and 3v's Canon II rows 108–111.
   - Several repeated blocks are reordered (3v, 4r, 5v), and John 30 is doubled.
+
+### 6v (leaf 0013)
+
+- **Content:** the originally blank back of the last canon leaf, filled with Irish-language
+  records: the "Kells charters", or notitiae. No frame and no decoration. Record:
+  `data/kells/f006v_charters.json`.
+- **Layout:**
+  - An upper block of about 22 long lines in one hand (A).
+  - A lower block of about 11 lines, smaller and denser (B, possibly a second hand).
+  - Both run to the right edge and into the gutter repair, and a sewn tear crosses the
+    lower block.
+- **What I can read, all uncertain:**
+  - *comarba Coluim Cille*: the coarb (abbot) of Colum Cille.
+  - *Domnall m(a)c Rob(artaig)?*
+  - *Mael Sechnaill m(a)c C…*
+  - *disert Choluim Chille*: the dísert (hermitage) of Colum Cille.
+  - *Ri Mide .i. Mael Sechnaill*: king of Mide.
+  - *Mide archena*, *Donnchad m(a)c*, *hui Chellachain*, *Gaileng…*
+  - *Mallacht* and *Bennacht*, with enlarged initials. These are the curse and blessing
+    clauses that close a grant: a curse on whoever breaks it, a blessing on whoever keeps
+    it.
+  - Hand B: single words only.
+- **Not transcribed or translated.** My reading of Middle Irish in this script is not good
+  enough to go further honestly.
+  - Editions exist but were not consulted: G. Mac Niocaill, *Notitiae as Leabhar
+    Cheanannais, 1033–1161* (1961); his chapter in the 1990 Fox facsimile commentary
+    (pp. 153–165); and J. O'Donovan's English translation (1846).
+  - CELT holds a text (G102003), but celt.ucc.ie is not reachable from this environment.
+- **Finding: the first valid pen measurement since 1r.** The broad-nib instrument passes
+  its gate on all three regions tried:
+
+  | Region | Angle | W | rms |
+  |---|---|---|---|
+  | A, lines 1–8 | 44.0° | 6.6 px | 0.060 W |
+  | A, lines 15–20 | 49.5° | 6.3 px | 0.067 W |
+  | B | 46.0° | 7.0 px | 0.076 W |
+
+  - W sits at the low edge of the bench, where the angle error reaches ±2–6°, so read
+    this as **about 46° ± 4°**.
+  - The main text hand of 1r measured **18°**. The charter scribes hold the nib far
+    steeper, as a minuscule beside a majuscule usually is.
+  - Their nib is roughly 0.75–0.8 of the 1r nib, before correcting for the small-W bias.
+  - The angle does not separate hands A and B. They differ in size and density, which
+    this instrument does not measure.

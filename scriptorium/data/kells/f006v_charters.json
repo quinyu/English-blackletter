@@ -1,0 +1,86 @@
+{
+ "leaf": "0013",
+ "folio": "6v",
+ "content": "Irish-language records (the 'Kells charters' / notitiae) written on the originally blank back of the last canon leaf; no frame, no decoration",
+ "layout": "upper block of about 22 long lines in one hand (A); lower block of about 11 lines, smaller and denser (B, possibly a second hand); text runs to the right edge and into the gutter repair; a sewn tear crosses the lower block",
+ "legible_fragments_uncertain": [
+  "line 2: 'comarba Coluim Cille' (successor, i.e. abbot, of Colum Cille); 'Domnall m(a)c Rob(artaig)?'",
+  "line 1: 'Mael Sechnaill m(a)c C...'",
+  "line 6: 'disert Choluim Chille' (the dísert of Colum Cille)",
+  "about line 11: 'Ri Mide .i. Mael Sechnaill' (king of Mide); 'Mide archena' (Mide besides); 'Donnchad m(a)c'",
+  "about line 13: 'hui Chellachain'; 'Gaileng...'",
+  "about lines 16-18: 'Mallacht' and 'Bennacht' with enlarged initials: the curse and blessing clauses",
+  "lower block: not read beyond single words"
+ ],
+ "reading_status": "not transcribed or translated: my Middle Irish reading of this script is not reliable enough to give more than the fragments above, each uncertain",
+ "editions_known_not_consulted": [
+  "G. Mac Niocaill, Notitiae as Leabhar Cheanannais, 1033-1161 (1961)",
+  "G. Mac Niocaill, 'The Irish charters', in P. Fox (ed.), The Book of Kells: commentary (1990), pp. 153-165",
+  "J. O'Donovan, English translation (1846); CELT text G102003 (celt.ucc.ie), not reachable from this environment"
+ ],
+ "pen": {
+  "instrument": "calibration/broadnib.py, gate valid in all three regions",
+  "results": {
+   "hand A (upper), lines 1-8": {
+    "box": [
+     92,
+     57,
+     2341,
+     927
+    ],
+    "valid": true,
+    "angle_deg": 44.0,
+    "W_px": 6.62999962179491,
+    "floor_px": 3.202171780934872,
+    "rms_px": 0.39592694618385005,
+    "rms_rel": 0.05971749151874951,
+    "thinnest_bin_deg": 27.5,
+    "bins": 36,
+    "samples": 13928,
+    "ink_frac": 0.14065561705585625
+   },
+   "hand A, lines 15-20": {
+    "box": [
+     92,
+     1599,
+     2341,
+     2132
+    ],
+    "valid": true,
+    "angle_deg": 49.5,
+    "W_px": 6.3032900211174265,
+    "floor_px": 3.73501410473558,
+    "rms_px": 0.4210870256124948,
+    "rms_rel": 0.06680432348848925,
+    "thinnest_bin_deg": 42.5,
+    "bins": 36,
+    "samples": 6317,
+    "ink_frac": 0.15870885288187286
+   },
+   "hand B (lower)": {
+    "box": [
+     92,
+     2237,
+     1761,
+     2642
+    ],
+    "valid": true,
+    "angle_deg": 46.0,
+    "W_px": 6.962209027250057,
+    "floor_px": 3.597568350151351,
+    "rms_px": 0.5286037584606008,
+    "rms_rel": 0.07592471820246245,
+    "thinnest_bin_deg": 32.5,
+    "bins": 36,
+    "samples": 6097,
+    "ink_frac": 0.2522305808904571
+   }
+  },
+  "caveat": "W is 6.3-7.0 px, at the low edge of the bench (W 6: angle sd 2.2 deg, worst 6.5 deg, W biased +13%); read the angle as 44-50 deg, about 46 +- 4"
+ },
+ "findings": [
+  "First valid pen measurement since 1r: both blocks read about 46 deg (44.0, 49.5, 46.0), against 18 deg for the main text hand on 1r. The charter scribes hold the nib far steeper, as is usual for a minuscule beside a majuscule.",
+  "The fitted nib (W 6.3-7.0 px) is about 0.75-0.8 of the 1r text nib (8.5 px), before allowing for the small-W bias.",
+  "The pen angle does not separate blocks A and B; their difference is in size and density, which this instrument does not measure."
+ ]
+}
