@@ -1,0 +1,29 @@
+{"leaf": "0011", "folio": "5v",
+ "table": "Canon IX (Lk Jn) and the start of Canon X (Mt proper, Mk proper), in a grid of boxes, 5 columns x 7 rows, no arcade; headings LUCAS IOHANNIS MATTHE(US) above the frame",
+ "reference": "yekesys/eusebian_canons (CC BY-SA 4.0), comparison only",
+ "layout": "each box holds five numerals; columns 1-2 Canon IX Lk | Jn (grid rows 1-5), then Canon X Mt 1-15 in grid rows 6-7; column 3 Mt 16-50; column 4 Mt 51-62, rubric, Mk 1-19; column 5 rubrics only, in black",
+ "canon_IX": {
+  "Lk": "xxx xxx cclxii cclxii cclxxiiii | cclxxiiii cclxxiiii ccciii cccuii cccxii | ccc iii, ccc uii, ccc xii, ccc iii, ccc uii | ccc xii, ccc xl, ccc xl, ccc xli, ccc xli | ccc xli",
+  "Jn": "ccxuiiii ccxxii cxiii cxxiiii ccxxuii | ccxxuiiii ccxxx i cxc cxc cxc | clxxxui clxxxui clxxxui clxxx ii, clxxx ii | clxxx ii, ccx iii, ccx uii, cc xxi, cc xxiii | cc xxu",
+  "rows": "21, as the reference"
+ },
+ "canon_X": {
+  "Mt": "Mattheus / ii / iiii / ui (iii?) / xiii xxiiii (two on one line) | xxui xxuiiii xxxiii xxxu xxxuii | xxxuiiii xlii xlu lii lui; column 3: lxxu ... ccxxxu (Mt 16-50, five per box); column 4: ccxxxuiiii ... ccclu (51-62): 62, as the reference",
+  "Mk": "after the rubric in column 4: Xuiiii xxxi xliii xlui luiii | lxii lxx lxxiiii lxxxi lxxxuiii | xc xcii xciiii ci ciiii | cxxiii cxxxii clxxxui ccxiii, flourish: 19, as the reference",
+  "Lk_Jn": "not on this page"
+ },
+ "rubrics": [
+  "col1-2 grid 5: Explicit canon uiiii incipit canon x in quo | matthe(us) proprie",
+  "col2 grid 7, black, beside Mt 11-15: Explicit canon x in quo matthe(i) proprie",
+  "col4 grid 3: Incipit canon x in quo mar(cus) proprie",
+  "col5, black, one per box: Incipit canon x in quo / mar(cus) proprie / Incipit canon in quo Lucas proprie / Incipit canon x in quo mar(cus) proprie / Incipit canon in quo Lucas / PROPRI(E) in tall capitals / flourish"
+ ],
+ "later_text": "two lines in Irish in a later insular minuscule below the frame, left edge trimmed by the binder; not read",
+ "findings": [
+  "In Canon IX rows 8-16 Kells has the same nine Lk-Jn pairs as the reference in a different order. Reference: Lk 303 x3, 307 x3, 312 x3 against Jn 182, 186, 190 repeating. Kells: Jn 190 x3, 186 x3, 182 x3 against Lk 303, 307, 312 repeating. The block is transposed and John's order reversed. This reads clearly, and it confirms the weaker signs on 3v and 4r: inside a block of repeated pairings Kells orders by the other gospel.",
+  "The 2r gap (Lk 336 with Jn 211) is not in Kells's Canon IX either, so that pairing is absent, not moved.",
+  "The arcade is given up for a grid in which each box holds exactly five numerals: the five-row colour block of 1v-4v becomes the unit of the frame itself.",
+  "Canon X is laid out out of reading order: Mt 1-15 in the boxes left over under Canon IX, then from the top of column 3. Its explicit for Matthew is written mid-sequence, beside Mt 11-15.",
+  "Column 5 holds only rubrics, in black and a less formal hand, repeating incipits for Mark and Luke, with PROPRI(E) in tall capitals. The Luke and John sections of Canon X are not on this page."
+ ]
+}

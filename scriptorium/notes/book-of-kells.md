@@ -453,3 +453,43 @@ reference's sources disagree in a few places themselves.
   pillar: *Expli- | -cit canon / ui in quo | ii · Incipit / canon | uii in / quo | duo ·*.
 - **Still open:** 2r's row 74 (the women at the tomb with Jn 20:11–12) and 3v's Canon II
   rows 108–111. Canon IX (Lk–Jn) on 5v is the next place to look for the first.
+
+### 5v (leaf 0011)
+
+- **Content:** Canon IX (Lk Jn) and the start of Canon X: Matthew's and Mark's own
+  sections. The headings *LUCAS IOHANNIS MATTHE(US)* are above the frame. Readings:
+  `data/kells/f005v_canons9-10_readings.json`.
+- **New frame: a grid, not an arcade.** Five columns by seven rows of boxes, each box
+  holding exactly five numerals. The five-row colour block of 1v–4v has become the unit
+  of the frame itself. All the numerals are red.
+- **Finding: a block reordered, clearly read.** Canon IX rows 8–16 hold the same nine
+  Lk–Jn pairs as the reference, in another order.
+  - Reference: Lk 303 ×3, 307 ×3, 312 ×3, against Jn 182, 186, 190 repeating.
+  - Kells: Jn *cxc* ×3, *clxxxui* ×3, *clxxx ii* ×3 (190, 186, 182), against Lk *ccciii,
+    cccuii, cccxii* repeating.
+  - So the block is transposed, and John's order is reversed. This confirms the weak
+    signs on 3v and 4r: inside a block of repeated pairings, Kells orders by the other
+    gospel.
+  - Canon IX otherwise has 21 rows, matching the reference.
+- **2r gap settled:** the pairing of Lk 336 with Jn 211 is not in Kells's Canon IX
+  either, so it is absent, not moved.
+- **Canon X out of reading order:**
+  - Matthew's 62 sections start in the boxes left over under Canon IX (grid rows 6–7,
+    columns 1–2), with *xiii xxiiii* doubled on one line. They then continue from the
+    top of column 3 (16–50) into column 4 (51–62).
+  - A black *Explicit canon x in quo matthe(i) proprie* is written beside Mt 11–15, in
+    the middle of the sequence.
+  - Mark's 19 sections follow in column 4 after a red incipit. Matthew and Mark are
+    complete.
+  - Luke's and John's own sections (72 and 96) are not on this page.
+- **Column 5 holds only rubrics,** in black and a less formal hand, one per box:
+  - repeated incipits for Mark and Luke;
+  - *PROPRI(E)* in tall capitals;
+  - a flourish.
+
+  They look like headings set out for numerals that never went in, or later imitations.
+  Not decided.
+- **Later text:** two lines in Irish, in a later insular minuscule, stand below the frame,
+  with the left edge trimmed by the binder. Not read. I recall that Kells has Irish land
+  charters copied onto blank leaves near here. That is from memory and needs checking
+  against a catalogue; I have not established it from the page.
