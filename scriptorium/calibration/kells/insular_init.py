@@ -10,6 +10,8 @@ BODY = 4.5
 
 L_BOWL = [(2.4, 0.1), (0.9, 0.6), (0.3, 2.25), (0.9, 3.9), (2.5, 4.5)]
 WEDGE = lambda x, y: [(x - 0.7, y - 0.35), (x + 0.6, y + 0.15)]
+ASC = 2.0  # ascender height above the body line, nib widths (measured)
+HEAD = lambda x: [(x - 0.8, -ASC), (x, -ASC + 0.5)]  # wedge head, start of the stem stroke
 
 INIT = {
     "o": (5.0, [L_BOWL, [(2.4, 0.1), (3.9, 0.6), (4.5, 2.25), (3.9, 3.9), (2.5, 4.5)]]),
@@ -17,13 +19,22 @@ INIT = {
     "e": (4.3, [L_BOWL + [(3.8, 4.2)], [(0.8, 2.0), (2.8, 1.9), (3.7, 1.0), (2.6, 0.05)]]),
     "a": (5.2, [L_BOWL, [(2.4, 0.15), (3.6, 0.0), (4.1, 1.0), (4.1, 3.7), (4.8, 4.5)]]),
     "i": (1.9, [WEDGE(0.7, 0.0), [(0.7, 0.0), (0.7, 3.9), (1.3, 4.5)]]),
-    "l": (3.0, [WEDGE(0.8, -3.6), [(0.8, -3.6), (0.8, 3.8), (1.6, 4.5), (2.8, 4.2)]]),
-    "b": (4.9, [WEDGE(0.8, -3.6), [(0.8, -3.6), (0.8, 4.4)],
+    # Ascenders (l, b, h, upright d): measured on 8v, 9r, 9v, the stem rises about 2 nib
+    # widths above the body line (median 2.0 for l and D, 1.5-2.1 for b). Its head is a
+    # wedge leaning up-left, made by the same stroke: the pen enters from the left and
+    # turns down into the stem (HEAD). An earlier version had a 3.6-unit stem with a
+    # separate dash on top; the fit left the dash floating.
+    "l": (3.0, [HEAD(0.8) + [(0.8, 3.6), (1.6, 4.5), (2.8, 4.2)]]),
+    "b": (4.9, [HEAD(0.8) + [(0.8, 4.4)],
                 [(0.8, 1.2), (2.4, 0.0), (3.9, 1.0), (4.3, 2.5), (3.6, 4.0), (2.0, 4.5), (0.9, 4.3)]]),
-    "h": (4.9, [WEDGE(0.8, -3.6), [(0.8, -3.6), (0.8, 4.5)],
+    "h": (4.9, [HEAD(0.8) + [(0.8, 4.5)],
                 [(0.8, 1.3), (2.4, 0.0), (3.6, 1.0), (3.6, 3.8), (4.4, 4.5)]]),
-    "d": (4.9, [L_BOWL, [(2.5, 4.5), (3.7, 3.8), (4.2, 2.2), (3.8, 0.0), (2.8, -2.2), (1.2, -3.2)]]),
-    "D": (4.9, [L_BOWL, [(3.8, 0.0), (3.8, 3.9), (4.5, 4.5)], WEDGE(3.8, -3.6), [(3.8, -3.6), (3.8, 0.2)]]),
+    # Round (uncial) d: the back rises on the right, runs flat over the top of the bowl
+    # and ends in a point about one nib width left of the bowl, just above the body line
+    # (ink above the body line: median 0.4 nib widths, 18 instances on 8v, 9r, 9v).
+    "d": (4.9, [L_BOWL, [(2.5, 4.5), (3.7, 3.9), (4.3, 2.3), (4.0, 0.6), (3.0, -0.3),
+                         (1.2, -0.4), (-0.7, -0.6)]]),
+    "D": (4.9, [L_BOWL, HEAD(3.8) + [(3.8, 3.9), (4.5, 4.5)]]),
     # N: the crossbar is a hairline from about 2/3 down the first stem to the foot of the
     # second (8v, 9r). A 16 deg nib cannot make a hairline on that slope, so it is drawn
     # edge-on (EDGE below): nib turned into the stroke direction, or its corner.

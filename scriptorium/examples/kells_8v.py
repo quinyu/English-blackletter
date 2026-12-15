@@ -1,7 +1,9 @@
-"""Kells main hand (8v, 9r) from the fitted skeletons. Run: python examples/kells_8v.py
+"""Kells Hand A (8v, 9r, 9v) from the fitted skeletons. Run: python examples/kells_8v.py
 
 Writes kells_8v.svg (and kells_8v.png if Pillow is present): every fitted letter form,
-then the TEST words of the fit composed from the skeletons and the measured spacing.
+the TEST words of the fit composed from the skeletons and the measured spacing, then
+five lines of 8v set as the scribe wrote them (his word grouping, line pitch, variant
+choices and pen).
 """
 import pathlib
 import sys
@@ -45,9 +47,34 @@ for w in words:
     x += width + 6 * U
     if x > 760:
         x, y = 30.0, y + 110
-labels.append((30, y + 90, f"Kells 8v main hand: nib {ang:g} deg, body {d['body_nibs']} nib widths; "
+labels.append((30, y + 90, f"Kells Hand A: nib {ang:g} deg, body {d['body_nibs']} nib widths; "
                            "skeletons fitted on the upper lines of 8v, 9r and 9v; words above are from their lower lines, composed"))
-H = y + 110
+
+# Five lines of 8v (1, 2, 4, 5, 8) with the scribe's word groups. Line pitch 134.5 px =
+# 14.75 nib widths; gap between word groups 3.5 nib widths (8v-9v gaps run 25-40 px).
+# Left out: coloured initials (drawn as plain letters), the Et ligature, the bars over
+# nomina sacra, and the ornament that fills the line ends.
+PAGE_LINES = [
+    (1, "ihu exegipto innazareth baptisma"),
+    (2, "de babptismo iohannis iniordane"),   # the scribe spells babptismo
+    (4, "xl diebus ubi iohannes traditusest"),
+    (5, "secessit ihs incafarnaum ubi petrum"),   # f, not ph
+    (8, "cipulossuos loquitur qon nouenit ihs so"),   # as written: Q-o-n n-o-u-e-n-i-t (the user's reading)
+]
+U2, PITCH, GAP = 4.6, 14.75, 3.5   # the written lines span x 350-2180 px = 200 nib widths
+tool2 = RigidNib(U2)
+y = y + 190
+labels.append((30, y - 40, "8v, lines 1, 2, 4, 5, 8, as the scribe grouped the words (initials, Et, "
+                           "nomina-sacra bars and line fillers not modelled)"))
+for n, text in PAGE_LINES:
+    x = 30.0
+    for w in text.split():
+        for s in insular.word(w, unit=U2, origin=(x, y)):
+            shapes += nib.render(sample(s, ang, 0.4), tool2)
+        x += (sum(d["glyphs"][k]["measured_advance"] for k in insular.keys_for(w)) + GAP) * U2
+    labels.append((x + 4, y + 20, str(n)))
+    y += PITCH * U2
+H = y + 20
 root = pathlib.Path(__file__).resolve().parents[1]
 (root / "kells_8v.svg").write_text(to_svg(shapes, 960, H, labels))
 try:

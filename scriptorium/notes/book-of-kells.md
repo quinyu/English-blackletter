@@ -753,8 +753,10 @@ Kells text hand. Records: `data/kells/f008v_nib.json`, `data/kells/f008v_variant
     probably real. Lines 11–15 run lowest (11.5–13.5°).
   - The main hand of 1r measured 18°, W 8.5 px: consistent with one hand.
 - **Proportions:** body (half-max ink band) 41 px = **4.5 nib widths**; line pitch 134.5 px
-  = 3.3 bodies. From the fitted skeletons (centre-lines): ascenders rise about 3.6 nib
-  widths above the body, descenders drop about 2.6–3 below the baseline.
+  = 3.3 bodies. Ascenders: see the correction after 9v. The figure
+  of 3.6 nib widths first given here came from my starting skeletons, not from the page.
+  Measured, they rise about 2. Descenders drop about 2.6–3 below the baseline (from the
+  fitted skeletons).
 - **Variant forms** (counts in `f008v_variants.json`):
   - **d has two forms.** Before *a*, *e*, *o* the round-backed uncial *d* is used 5 of 5
     times. Elsewhere the upright *d* is used 9 of 14 times; four of the five exceptions
@@ -922,3 +924,62 @@ By the user's division this is still Hand A (1r–19v).
   is a round bowl with a short leftward hook at the top-left, not a tall stroke.
 - **Still weak:** g (5 training instances) and h (7); z (1). *Et*, the nomina-sacra
   strokes and the line-end extensions are not modelled.
+
+### Correction after 9v: ascenders and the round d (the user's report)
+
+The user found two faults in the specimen: the tops of b, l and upright d were
+disconnected strokes that floated, and the round d had no ascender at all and read as
+an o. Both were mine, and the user chose the fix: redraw the starting shapes from
+measurements, then refit.
+
+- **What the page shows** (fitted letters overlaid on crops of every training
+  instance; topmost ink above the body line in nib widths, `W` = 9.12 px):
+  - l: median 2.0 (13 instances). Upright d: 2.0 (9). b: 1.5–2.1 (5). h: placements too
+    uncertain to measure, so taken as 2. My starting skeletons had 3.6.
+  - The ascender head is a wedge leaning up-left, made by the stem's own stroke: the pen
+    enters from the left and turns down. I had drawn it as a separate dash. The fit
+    shortened b's and l's stems to about the right height and left the dash in the air.
+  - Upright d kept a stem far too tall because of my own guard against vanishing strokes
+    (`MIN_LEN`: no stroke below 70% of its starting length). The true stem is about 58%
+    of the starting one.
+  - **Round d:** the ink above the body line is small (median 0.4 nib widths, 18
+    instances), but the ascender is real. The back rises on the right, runs flat over the
+    top of the bowl along the body line, and ends in a point beyond the bowl's left edge.
+    It often reaches over the letter before it. My fitted stroke had folded back inside
+    the bowl. In my 9v report I wrongly called that shape correct.
+- **Fix** (`insular_init.py`): `ASC` = 2.0 and `HEAD(x)`, so the wedge is the start of
+  the stem stroke for l, b, h and D. The round d's back runs out to a point at x = −0.7.
+  Refit on 8v+9r+9v, 3 rounds, same split as before.
+- **Results** (test IoU, means):
+
+  | | 8v | 9r | 9v |
+  |---|---|---|---|
+  | old start, unfitted, placed / composed | 0.565 / 0.470 | 0.553 / 0.438 | 0.553 / 0.449 |
+  | new start, unfitted, placed / composed | 0.576 / 0.484 | 0.564 / 0.451 | 0.566 / 0.461 |
+  | old fit, placed / composed | 0.680 / 0.535 | 0.685 / 0.525 | 0.655 / 0.524 |
+  | new fit, placed / composed | 0.672 / 0.534 | 0.686 / 0.533 | 0.665 / 0.529 |
+
+  - The measured shapes match the ink better before any fitting.
+  - After fitting, they are as good or better on every page but one score (8v placed,
+    −0.008). The overlap score had barely noticed the floating dashes; the eye notices at
+    once. IoU alone does not guard letter structure, which is now the second case after
+    the N crossbar.
+  - Fitted shapes: l and upright d heads at −1.7 and −2.0. The round d's ascender runs
+    out to x = −1.2. h's wedge has shrunk to almost nothing; it has only 7 instances.
+  - Angle check: composed IoU still varies by under 0.01 from 6° to 26°. The best is at
+    16° on 8v and 9v and at 21° on 9r (0.534 against 0.5335 at 16°).
+- **Specimen:** five lines of 8v (1, 2, 4, 5, 8) are added, set as the scribe wrote them:
+  his word groups, his line pitch (14.75 nib widths), the variant choices from the
+  counts, and the measured pen. Gaps between word groups are set at 3.5 nib widths:
+  gaps on 8v–9v run 25–40 px, a range that includes some splits inside words, so this
+  is an estimate. Initials are drawn as plain letters. *Et*, the nomina-sacra bars and
+  the line-end fillers are left out.
+- **Readings corrected while setting the lines:**
+  - Line 2 is *De babptismo* (the user caught my *babtismo*).
+  - Line 5 is *incafarnaum*, with an f.
+  - Line 8 after the green initial reads, as written, **Q·o·n n·o·u·e·n·i·t** (*Qon
+    nouenit*, the user's reading).
+  - The text expected here is Matthew 5:17, *non ueni soluere legem*. In the *Breves
+    causae* that would read *Non uenit ihs soluere*. So the Q may be a misdrawn N
+    initial, and *no* a doubling like the dittography on 7r. This is a hypothesis, not
+    checked against an edition.
