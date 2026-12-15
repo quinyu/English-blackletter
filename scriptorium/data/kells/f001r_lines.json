@@ -1,0 +1,6 @@
+{"leaf": "0001", "folio": "1r", "image_px": [2550, 3301],
+ "text_column_crop_xyxy": [591, 600, 1205, 2470],
+ "method": "luminance < 0.6 x 80th-percentile paper, row projection, 9-px smoothing, threshold 0.25 x max; checked by overlay",
+ "line_bands_y": [[635,724],[795,835],[919,985],[1052,1099],[1187,1227],[1322,1359],[1427,1510],[1582,1627],[1714,1758],[1827,1898],[1976,2021],[2084,2157],[2245,2290],[2377,2421]],
+ "note": "band 12 merged by hand: the projection split it at the long stroke of the Z in Zacchaeus",
+ "lines": 14, "pitch_px_median": 131.5, "pitch_px_range": [123.5, 137.0], "plain_line_body_px": [37, 47]}
