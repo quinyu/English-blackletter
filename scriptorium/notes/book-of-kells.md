@@ -1191,3 +1191,45 @@ words scored as `%`), so the comparison is rough. Angle check: 16° best or with
 **Open:** on the fit10 overlay the Et sign's t has become a near-straight diagonal
 with a small kink. The page's Et has a straight diagonal t-stroke, not the c-curved t
 the skeleton was drawn from; this is the next thing to clarify in the Et's shape.
+
+### The Et sign redrawn: clear strokes (the user's request)
+
+The user: "We want clear strokes in place of fuzzy, untraceable guesses." Traced at 5x on
+10r lines 3, 6 and 8 (ink mask and a nib-width grid), the Et is three strokes:
+
+1. **Bowl:** from the head, just right of the headline (x ≈ 4.7), up and left over the
+   top (≈1.2 nib widths above the body), down the left side, round the bottom and into the
+   lower part of the diagonal.
+2. **t-stem:** a straight, thick diagonal from inside the top arc down to the right,
+   reaching the baseline at x ≈ 5.5, ending in a short downward tick (line 6). It is the
+   right wall of the bowl's counter: the "6 + α" look.
+3. **Crossbar:** a hairline just under the headline, from the end of the head to the right;
+   its length varies with the space before the next word (to x ≈ 10.5 on line 6).
+
+The long base strokes running right on lines 3 and 8 are joins into the next letter (S, D),
+not part of the sign. Three refits on the way, each checked by overlay *and* by rendering:
+
+| fit | change | test composed (8v/9r/9v/10r) | what the rendering showed |
+|---|---|---|---|
+| fit10 | old Et (c-curved t) | 0.550/0.548/0.545/0.536 | t straightened into a kinked diagonal |
+| fit11 | traced three strokes | 0.547/0.545/0.544/0.535 | diagonal floated below the arc: read as a Q |
+| fit12 | diagonal starts inside the arc | 0.544/0.543/0.542/0.534 | counter open at the bottom |
+| fit13 | bowl runs into the diagonal, installed | 0.548/0.545/0.547/0.539 | closed counter, three clear strokes |
+
+IoU scores the four alike (within run-to-run noise). Twice the defect was where the ink was
+already covered by another stroke, so the fit had nothing to gain by closing it: the
+starting skeleton must state such joins.
+
+**The scribe's variation, measured** (`calibration/kells/et_instances.py` →
+`data/kells/et_instances.json`): the Et refitted on each of its 12 instances on 10r
+(8 train, 4 test), the rest of each word held fixed. Each instance's own shape covers its
+ink better than the shared one by 0.005–0.032 IoU; the median spread of a skeleton point
+is 0.12 nib widths (about 1 px on the page). The scribe repeats this sign very closely.
+`examples/kells_et.py` draws sixteen Ets sampled from that spread (principal components of
+the 12 shapes, normal scores at the measured variances) and the 12 measured shapes.
+
+**Still wrong in the rendering:** (1) the bowl's bottom and top are hairlines, while on the
+page they are 0.6–0.8 nib widths thick: a fixed 16° pen cannot make them, so either the pen
+turns through the bowl or the bowl is more tilted than drawn; (2) the sampled diagonals
+wave, where the page's is straight: the per-point spread includes fitting noise, and a
+straight stroke should be stated as straight (two or three points), not left to the fit.
