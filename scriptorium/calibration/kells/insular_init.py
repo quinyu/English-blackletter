@@ -77,14 +77,16 @@ INIT = {
                 [(2.4, 0.3), (6.8, 0.0)],
                 [(4.6, 0.1), (3.7, 1.3), (3.6, 3.1), (4.4, 4.4), (6.2, 4.0)]]),
     # e joined to t inside a word (key "%"), seen 13 of 16 times on 8v-10r (petrum, petri,
-    # petram, petunt, nazareth, bethsaida, ...; plain in rete, cauete, profetae): an
-    # ordinary body-height e whose back rises a little above the headline and runs on
-    # into the t's crossbar. Narrower than the Et sign, and its head turns right, into
-    # the bar, where the Et sign's head curls back to the left.
-    "%": (6.6, [[(2.2, -0.8), (1.0, -0.3), (0.3, 1.6), (0.6, 3.6), (1.8, 4.5), (3.2, 4.1)],
-                [(0.6, 1.9), (2.2, 1.6), (2.7, 0.6), (2.2, -0.8)],
-                [(2.2, -0.8), (3.4, -0.2), (6.4, 0.0)],
-                [(4.3, 0.1), (3.4, 1.3), (3.3, 3.1), (4.1, 4.4), (5.9, 4.0)]]),
+    # petram, petunt, nazareth, bethsaida, ...; plain in rete, cauete, profetae). Not the
+    # Et sign: a tall e, its back rising about 2 nib widths above the headline (1.6-2.7
+    # on the overlays), its top arching over to the right and down into the t's
+    # crossbar; its eye is a hairline at the headline that runs on as the crossbar. A
+    # first version rose only 0.8 above the body with a diagonal tongue and no top arch;
+    # the overlay showed the tongue in empty parchment and the arch's ink uncovered.
+    "%": (6.8, [[(3.8, 0.0), (3.4, -1.4), (2.3, -2.1), (1.1, -1.8), (0.4, -0.4), (0.3, 1.6),
+                 (0.8, 3.6), (2.0, 4.3), (3.3, 3.7)],
+                [(0.9, -0.4), (3.8, -0.2), (6.6, 0.0)],
+                [(4.3, 0.0), (3.6, 1.4), (3.6, 3.1), (4.5, 4.3), (6.2, 4.0)]]),
     "f": (4.3, [WEDGE(0.8, 0.0), [(0.8, 0.0), (0.8, 7.2)], [(0.8, 0.6), (1.8, -0.3), (3.6, 0.0)],
                 [(0.8, 2.4), (3.2, 2.4)]]),
 }
