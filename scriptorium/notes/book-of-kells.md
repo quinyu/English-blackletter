@@ -1115,3 +1115,23 @@ file is now fitted on 8v, 9r, 9v and 10r.
     is the best or within 0.001 of it.
 - **Specimen:** 8v lines 1–8 in order, no line skipped; *Et* and the e+t and st
   ligatures now drawn.
+
+#### Specimen after 10r: lines from four pages
+
+`examples/kells_8v.py` now sets four blocks of text in the fitted hand: 8v
+lines 1–8, 9r lines 6–9, 9v lines 13–16 and 10r lines 15–19. The words are
+grouped as the scribe grouped them, the line-end breaks are the page's
+("et a / lio", "dormi", "haecasa / pientibus", "in"), and the initials are
+drawn plain. The letter forms are the engine's choices from the pooled counts,
+not copies of the page, so in some places they differ from the manuscript:
+
+- magister (9r L8): the page has round s standing apart from the t, but the
+  engine joins every s+t into the st ligature. The rule ("a long s always
+  joins the t; s and t apart means round s") is a fact about the page; which
+  one a given word takes is not yet modelled.
+- et defermento (10r L18): the page has the upright d, as in 5 of 6 cases
+  of "de" after Et; the engine draws the uncial, since it knows only "d before
+  a, e, o" (16/28 uncial) and not the Et context. (et depiscopatu, L19, is the
+  one uncial case of the six, so there the engine agrees with the page.)
+- The line-end m sign (caeloru(m), demoniu(m), cu(m), misa(m)) and the
+  subfixed i are not drawn; the words are spelled out in full.
