@@ -289,5 +289,52 @@ reference's sources disagree in a few places themselves.
 - **The yellow dots explained:** in faded rows a small yellow dot often survives at the
   left edge. It is the yellow fill of the numeral's initial *c*, which outlasts the ink
   outline; the gold blobs on 2v are the same.
-- **Open:** rows 103–111 are not on 3r. At viewing resolution, 3v's top block looks like
-  rows 106–110 (to be read properly on 3v). If so, rows 103–105 and 111 need finding.
+- **Open, resolved on 3v:** rows 103–111 are not on 3r. A low-resolution look suggested
+  3v starts at row 106; the full-resolution reading shows it starts at row 103.
+
+### 3v (leaf 0007)
+
+- **Content:** the end of Canon II, a rubric, then Canon III (Mt Lk Jn), in three columns
+  under a triple arch. Readings: `data/kells/f003v_canon2end_canon3_readings.json`.
+  - The symbols stand in the arches: man, eagle, lion.
+  - "Mattheus" is written in red at the top left beside the cross. Small headings sit at
+    the head of each column; the third reads *lucas*.
+- **Canon II ends at reference row 107.**
+  - The top block is five red rows in each column, exactly rows 103–107: Mt *CCCxxii …
+    cccxlii*, Mk *CCii … ccxxii*, Lk *CCCuiiii … cccxxiii*.
+  - Then come red points and a yellow line-filler flourish in each column.
+- **Finding: rows 108–111 are absent.** These are the veil torn, the centurion, the angel
+  at the tomb, and the women leaving (Mt 27:51, 27:54, 28:5–7, 28:8, with Mk and Lk).
+  - Channel enhancement shows no trace of them. The space they would take is filled by
+    the end points and flourishes, so the table looks deliberately ended here, not lost.
+  - These are direct parallels, so this is not the pattern of 1v/2r/2v, where only a
+    thematic second pairing went missing. It is a truncation.
+  - Whether it is Kells's own or its exemplar's, I can't tell without another early
+    Latin table. The reference is a modern reconstruction (NA26 order).
+- **Rubric, read across the page:** the text runs line by line across all three columns,
+  over the pillars, not down each column:
+  - *Explicit | canon | ii*
+  - *in quo iii | incipit | cano(n)*
+  - *iii in | quo | tres*
+  - *matth(eus)* (faint) *| lucas | Iohannes*
+
+  That is: *Explicit canon II in quo III; incipit canon III in quo tres: Mattheus, Lucas,
+  Iohannes.* It is the first prose since 1r. The red is the same red as the numerals;
+  the names are black, and Matthew's has faded to a ghost like the black blocks on 3r.
+- **Canon III:** 22 rows, as in the reference. The first ten rows and the last row agree
+  in every legible column.
+  - Mt: *i i i uii uii*, … *cxi cxi cxi cxii cxii* …
+  - Lk: *xiiii* ×3 *ui ui*, … *cxuiiii* ×11, *xcii*.
+  - Jn: … *cxui xxxuii cxuiii cxxxuiiii cu* … *xluii*.
+- **Finding: the frame is too short again, worse this time.** From about row 16, the Lk
+  and Jn numerals run down beside and past the column bases into the lower margin, under
+  the base roundels.
+  - This is the third case, after 2v's wrapped numeral and 3r's overflow line under the
+    arcade.
+  - The arcade was evidently drawn to a fixed design, and the scribe made the numbers fit
+    afterwards.
+- **Scribal detail:** in Luke's red block the five *cxuiiii* are written *cxu iiii*, with
+  the *iiii* set off as an aligned sub-column. It is tabular layout inside the numeral.
+- **Uncertain:** in John's rows 11–21, where Mt and Lk only repeat (*cxi* ×3, *cxii* ×8 /
+  *cxuiiii* ×11), the John numbers appear to be the reference's set in a different order.
+  Readings there are weak, so this is not established.

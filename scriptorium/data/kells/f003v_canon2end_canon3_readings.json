@@ -1,0 +1,24 @@
+{"leaf": "0007", "folio": "3v",
+ "table": "end of Canon II (Mt Mk Lk), then Canon III (Mt Lk Jn), in three columns",
+ "reference": "yekesys/eusebian_canons (CC BY-SA 4.0), comparison only",
+ "canon_II_end": {
+  "Mt": "red: CCCxxii (decorated) cccxxxuiii cccxxxuiiii cccxl cccxlii, then red points and a yellow line-filler flourish",
+  "Mk": "red: CCii (decorated) ccxuiii ccxuiiii ccxx ccxxii, then flourish",
+  "Lk": "red: CCCuiiii (decorated) cccxxii cccxxu cccxxuii cccxxiii",
+  "rows": "reference rows 103-107, exactly; 3r ended at row 102",
+  "absent": "reference rows 108-111 (Mt 344 346 353 354 / Mk 224 225 232 233 / Lk 328 330 337 338): no trace under channel enhancement, and the space is taken by points and flourishes"
+ },
+ "rubric": "written across the three columns, line by line, over the pillars: 'Explicit | canon | ii' / 'in quo iii | incipit | cano(n)' / 'iii in | quo | tres' / 'matth(eus) (faint) | lucas | Iohannes' = Explicit canon II in quo III; incipit canon III in quo tres: Mattheus, Lucas, Iohannes",
+ "canon_III": {
+  "Mt": "1-5 red: i i i uii uii; 6-10 black, ghost (lxiiii xc xc partly read); 11-15 red: cxi cxi cxi cxii cxii; 16-20 not seen (behind or under the column base); 21-22 below the base roundels, faint: cxii? cxlui?",
+  "Lk": "1-5 red: xiiii xiiii xiiii ui ui; 6-10 black, ghost; 11-15 red: cxu iiii x5, the iiii set off as an aligned sub-column; 16-20 black: cxuiiii x5, running down beside and past the column base; 21-22: cxuiiii xcii, below the base",
+  "Jn": "1-5 red: (i) iii u ii xxu; 6-10 black: cxui xxxuii cxuiii cxxxuiiii cu; 11-15 red: c(x)luiii? xxx cxiiii lxxxuii? xliiii?; 16-20 black and 21-22, past the base into the lower margin: xc? uiii cxlii? ... lxi? cliiii? xluii",
+  "rows": "22 rows as in the reference; first 10 and last row agree in all legible columns"
+ },
+ "findings": [
+  "Canon II ends at reference row 107. Rows 108-111 are absent: the veil torn, the centurion, the angel at the tomb, the women leaving (Mt 27:51, 27:54, 28:5-7, 28:8 with Mk and Lk). These are direct parallels, not thematic pairings, so this is a truncation, not the pattern of 1v/2r/2v. The space after row 107 holds red points and flourishes, so the end looks deliberate, not lost.",
+  "The rubric between the canons is read across the page, line by line, over the pillars, not down each column.",
+  "Canon III's numerals overrun the arcade: from about row 16 the Lk and Jn columns run down beside and below the column bases into the lower margin. Third case of the frame being too short (after 3r's overflow line and 2v's wrapped numeral).",
+  "In Jn rows 11-21, where Mt and Lk only repeat (cxi x3, cxii x8 / cxuiiii x11), the Jn numbers appear to be the reference's set in a different order. The readings there are weak; not established."
+ ]
+}
