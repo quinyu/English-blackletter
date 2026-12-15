@@ -1132,3 +1132,62 @@ not copies of the page, so in some places they differ from the manuscript:
   one uncial case of the six, so there the engine agrees with the page.)
 - The line-end m sign (caeloru(m), demoniu(m), cu(m), misa(m)) and the
   subfixed i are not drawn; the words are spelled out in full.
+
+### Correction after 10r: the Et sign is the word et only (the user's note)
+
+The user: the Et ligature "is only used in the meaning of the word 'and', not as a
+general 'et' ligature. So writing p&& (as to mean 'petet') is entirely incorrect."
+
+Looked at again, the page agrees, and it shows what I had merged. *Et petrum*
+(10r line 10) has both side by side:
+
+- **The Et sign** (`&`): a broad, flat-bottomed E like a 6, its head curling back to
+  the left, its bowl closed; a hairline at the headline runs from inside the bowl into
+  the t's crossbar, and the t's stem is a straight diagonal stroke down to the right.
+  13 of 13 for the word *et* on 10r; used for nothing else.
+- **e joined to t inside a word** (`%`): an ordinary e made tall. Its back rises about
+  2 nib widths above the headline (1.6–2.7 on the overlays), its top arches over to
+  the right and comes down into the t's crossbar, and its eye is a hairline at the
+  headline that runs on as the bar. A letter join, like the st ligature, not a word
+  sign: it even crosses a word boundary in *de te(loneo)* (9r line 13).
+
+**Survey of every line of 8v–10r** for e+t inside a word (or run together): joined 13 of
+16. Joined: *nazareth*, *petrum*, *caetera* (8v); *superpetram*, *petri*,
+*de te(loneo)* (9r); *bethsaida*, *petunt* (9v); *petram*, *petrum*, *petunt*,
+*petri*, *superpetram* (10r). Plain e t: *cauete* (8v), *profetae* (9v), *rete*
+(10r). My earlier "6 of 7, a letter-pair ligature" counted only already-boxed words
+and took the joined e for the Et sign.
+
+**Changes:**
+- `keys_for`: `&` only for *et* at the start of a written group (`ET_WORD` 13/13);
+  inside a word e+t → `%` by `ET_JOINED_IN_WORD` 13/16. *petet* → p % %. A word that
+  only begins with et (*etiam*, *etenim*) would be taken for the conjunction; none is
+  seen in this hand yet.
+- New word boxes from the survey, chosen because they hold the form, not by score:
+  8v line 5 *petrum* (train), 9r line 3 *superpetram* and line 7 *petri* (train), 10r
+  line 19 *superpetram* (test). The three *-am*/*-um* boxes run into the line filler
+  and are trimmed by hand at the m's last minim (8v 2030, 9r 1918, 10r 1738). Left
+  out: *caetera* (8v line 7: the decorated, coloured Et initial is fused into its
+  box) and *de te(loneo)* (9r line 13: the box tool splits it oddly).
+- The `&` glyph was partly trained on the in-word joins; refit without them.
+
+**The first `%` skeleton was wrong, and only the overlay showed it** (fit9: test
+scores within ±0.01 of fit8). It rose 0.8 nib widths, had a diagonal tongue and no
+top arch; the overlay put the tongue in empty parchment and left the arch's ink
+uncovered. Redrawn from the overlays (tall back, top arch into the bar, headline eye
+running on as the bar) and refit (fit10, installed):
+
+| fit | placed (8v/9r/9v/10r) | composed (8v/9r/9v/10r) |
+|---|---|---|
+| fit8 (& for all e+t) | 0.681/0.695/0.672/0.676 | 0.549/0.548/0.531/0.534 |
+| fit9 (% first draft) | 0.685/0.694/0.671/0.671 | 0.545/0.544/0.541/0.538 |
+| fit10 (% redrawn), installed | 0.683/0.693/0.676/0.673 | 0.550/0.548/0.545/0.536 |
+
+The test sets differ slightly between fit8 and fit9/10 (10r gains *superpetram*; e+t
+words scored as `%`), so the comparison is rough. Angle check: 16° best or within
+0.001 on every page except 8v (11°: 0.5498 vs 0.5496). Unfitted: placed
+0.566/0.564/0.570/0.547.
+
+**Open:** on the fit10 overlay the Et sign's t has become a near-straight diagonal
+with a small kink. The page's Et has a straight diagonal t-stroke, not the c-curved t
+the skeleton was drawn from; this is the next thing to clarify in the Et's shape.
