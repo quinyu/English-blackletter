@@ -235,6 +235,8 @@ reference's sources disagree in a few places themselves.
     woman) and Lk 177 (14:5–6, the ox in the pit). Row 33 has already given the direct
     parallel, Lk 42 (6:6–11).
   - **Not proven:** positions 34–35 are unread in every column.
+  - **Resolved on 4v:** the two rows are not dropped. They stand in Kells's Canon V as
+    Mt–Lk pairs, Mt 116 with Lk 165 and Mt 116 with Lk 177. See 4v.
   - If confirmed, this is the third case of the same kind: one gospel's section is paired
     with a second, thematic section of another gospel, and Kells has only the direct
     pairing. The others are 1v rows 11–12 and 2r row 74. Duplicated rows that give a
@@ -374,3 +376,46 @@ reference's sources disagree in a few places themselves.
   hidden behind the base roundels. I can make out *Expl(icit)*, *canon*, *in quo iii*,
   *quo*. That is consistent with an explicit for Canon IV and an incipit for Canon V, but
   it is not fully read.
+
+### 4v (leaf 0009)
+
+- **Content:** Canon V (Mt Lk) in four columns, Mt | Lk | Mt | Lk. The headings *MATTHE(US)
+  LUCAS MATTHE(US) LUCAS* are in red above the frame.
+  - The arcade has two arches with a bird head at each pillar top.
+  - Readings: `data/kells/f004v_canon5_readings.json`.
+- **Finding: Canon V has 84 rows, two more than the reference's 82.** The two extra rows
+  come right after reference row 42 (Mt *cx* / Lk *cxuiii*):
+  - Mt *cx(u)i* with Lk *clxu*: Mt 116 with Lk 165 (Mt 12:9–13 against Lk 13:14–16);
+  - Mt *cx(u)i* with Lk *clxxuii*: Mt 116 with Lk 177 (against Lk 14:5–6).
+
+  These are exactly the two rows missing from Canon II on 2v. The reference has them as
+  three-gospel rows with Mk 25 (reference rows 34–35).
+  - So they were not lost; they were classified differently. Kells, or its exemplar,
+    pairs Mark 2:27–3:5 only with its direct parallel Lk 6:6–11 (Canon II row 33). It
+    counts the two later Lucan sabbath healings as Matthew–Luke parallels only, so they
+    go to Canon V.
+  - The shift is exact in both columns. Every row from reference 43 onward stands two
+    positions lower, and Mt and Lk stay level. The black block at the foot of the first
+    pair confirms it: Mt reads *cxxu cxxuii cxx uiii cxx uiiii cxxxii*, Lk reads *lx ii,
+    cxx uiii, cxxx ii, cxxx, lxxx i*. Those are reference rows 44–48 in both.
+  - The second pair holds reference rows 49–82 complete, ending with Mt *cclxx(ii)* / Lk
+    *ccxxxi*.
+  - The *u* in Mt *cx(u)i* is not certain at this resolution, but Lk *clxu* and
+    *clxxuii* read clearly.
+- **Method lesson:** rows "absent" from one canon need checking against the other canons
+  before they count as omissions.
+  - The 1v gap (Mt 10:17–18 paired with Mk 13:9 / Lk 21:12–13 / Jn 15:21, 16:2–4) is
+    still open.
+  - So are the 2r and 3v gaps: Jn 20:11–12 with the women at the tomb, and Canon II rows
+    108–111.
+  - Each should be looked for in the canons that follow.
+- **Colour by position, not by content.** The five-row blocks run on through the insert
+  unbroken, so the two extra rows took the colour of their positions.
+- **The frame is too short again:** the first pair's rows 46–50 run down past the column
+  bases into the margin.
+- **Rubric:** *Explicit / canon u in / quo duo / incipit* in column 3 and *Canon / ui / in
+  quo / ii* in column 4, followed by rows of red points as filler. That is: "Here ends
+  Canon V, in which two; here begins Canon VI, in which two."
+- **Later inscription:** inside the lunette are several lines in an early-modern English
+  secretary hand, in brown ink. The first line reads *This work doth passe all men[s]
+  co[n]ning*; the rest is not read.

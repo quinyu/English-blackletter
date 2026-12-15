@@ -1,0 +1,20 @@
+{"leaf": "0009", "folio": "4v", "table": "Canon V (Mt Lk), in four columns Mt | Lk | Mt | Lk; headings MATTHE(US) LUCAS MATTHE(US) LUCAS in red above the frame",
+ "reference": "yekesys/eusebian_canons (CC BY-SA 4.0), comparison only",
+ "kells_rows": 84,
+ "reference_rows": 82,
+ "readings": {
+  "col1 Mt": "Kells rows 1-50 = reference 1-42, two extra rows, then 43-48. 1-5 red: iii x xii xui xxu; 6-10 black: xxuii xxuiii xxx xxxiiii xxxui; 11-15 red: xxxuiii xl xli xliii xlui; ... 39-42: cu cuii (black) cuiii cx (red); extra 43-44 red: cx(u)i cx(u)i; 45 red: cxuiiii; 46-50 black, below the base: cxxu cxxuii cxx uiii cxx uiiii cxxxii",
+  "col2 Lk": "1-5 red: ii uiii xi xui xlui; 6-10 black: xluiii xluii xluiiii cxciiii clxii; 11-15 red: liii lii lu cxxiii cliii; ... 39-40 black: cxciii lxxiii; 41-42 red: cxu cxuiii; extra 43-44 red: clxu clxxuii; 45 red: cxx ui; 46-50 black, below the base: lx ii, cxx uiii, cxxx ii, cxxx, lxxx i",
+  "col3 Mt": "reference 49-82: cxxxiiii cxxxuiii clui cluiii clxii | clxxu clxxxii clxxxii clxxxiii clxxxuii | cxcuii ccxiii ccxxi ccxxuiii ccxxxi | ccxxxi ccxxxii ccxxxiiii ccxxxui ccxxxuii | ccxxxuiii ccxl ccxli cclu cclui | ccluii cclxi cclxii cclxu cclxui | cclxui cclxuii cclxx cclxx(ii)",
+  "col4 Lk": "reference 49-82: Cxx clxuiii luii ccxxui clxi | cc clxxxuii clxxxuiiii cxcu iii cxcu iiii | cclxxii ccxxxu clxxxi cxxxuiiii clxxuiiii | ccxu cxlii cxxxui cxxxu cxxxuiii | cxl cxli clxxu ccii ccu | ccxiii ccuii ccxii clu ii clu | cluii cluiii ccxxuiiii ccxxxi"
+ },
+ "rubric": "col3: Explicit / canon u in / quo duo / incipit; col4: Canon / ui / in quo / ii, then rows of red points as filler",
+ "later_inscription": "inside the lunette, several lines in an early-modern English secretary hand, brown ink; first line read as 'This work doth passe all men[s] co[n]ning'; rest not read",
+ "findings": [
+  "Kells's Canon V has two rows the reference lacks, inserted after reference row 42: Mt 116 with Lk 165, and Mt 116 with Lk 177 (Mt 12:9-13 against Lk 13:14-16 and Lk 14:5-6). These are exactly the two rows absent from Kells's Canon II on 2v (reference rows 34-35: Mt 116 / Mk 25 / Lk 165 and 177).",
+  "So the 2v rows were not dropped but classified differently: Kells, or its exemplar, counts the two later Lucan sabbath healings as Mt-Lk parallels (Canon V), not as three-gospel parallels with Mark (Canon II). Mark 2:27-3:5 is paired only with the direct parallel Lk 6:6-11.",
+  "The insert is exact in both columns: Mt and Lk stay level, and every row from reference 43 to 82 stands two positions lower than in the reference.",
+  "Colour blocks of five continue through the insert unbroken: the two extra rows are coloured by position, not by content.",
+  "First two columns again overrun the column bases into the margin (rows 46-50)."
+ ]
+}
