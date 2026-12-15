@@ -584,7 +584,6 @@ reference's sources disagree in a few places themselves.
   - The black Latin note in 6r's right margin is O'Donovan's title *Carta de balli Uidrin
     cum molendino …*. He puts it in a hand probably of the 16th century. I had it down as
     "unread"; it reads as his title.
-  - On 5v I read the first word of this text as *Nuimir*. It is *Muinter*.
 - **6v upper block, hand A (Charter II):** the grant of Disert Choluim Chille in Kells,
   with its kitchen garden, to God and pious pilgrims.
   - The grantors are the king of Tara, Maelsechnaill mac Conchobair ua Maelsechnaill; the
