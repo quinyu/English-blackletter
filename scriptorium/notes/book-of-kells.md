@@ -571,3 +571,47 @@ reference's sources disagree in a few places themselves.
   - Their nib is roughly 0.75–0.8 of the 1r nib, before correcting for the small-W bias.
   - The angle does not separate hands A and B. They differ in size and density, which
     this instrument does not measure.
+
+#### 6v identified (after the user pasted O'Donovan 1846, charters I–III)
+
+- **Edition:** J. O'Donovan, "The Irish charters in the Book of Kells", *Miscellany of
+  the Irish Archaeological Society* I (1846), item X. The user pasted charters I–III; the
+  rest are kept for later.
+- **6r foot (Charter I):** *Muinter Cenannsa …*. The family of Kells grant Baile Ui
+  Uidhrin and Baile Ui Chomhgain, with their mills, for the support of pilgrims.
+  - The sentence *Disiurt Cenannsa do deoradaib craibdechaib do gres …* follows in the
+    same hand.
+  - The black Latin note in 6r's right margin is O'Donovan's title *Carta de balli Uidrin
+    cum molendino …*. He puts it in a hand probably of the 16th century. I had it down as
+    "unread"; it reads as his title.
+  - On 5v I read the first word of this text as *Nuimir*. It is *Muinter*.
+- **6v upper block, hand A (Charter II):** the grant of Disert Choluim Chille in Kells,
+  with its kitchen garden, to God and pious pilgrims.
+  - The grantors are the king of Tara, Maelsechnaill mac Conchobair ua Maelsechnaill; the
+    comarba Domnall mac Robartaig with the clergy of Kells; and the vice-erenagh Cormac
+    mac Rechtogain.
+  - Sureties: the king of Mide; Donnchad mac Airt ua Ruairc, king of Connacht and Galeng;
+    and the Garbanach ua Corran. It was made in the presence of the king of Cashel,
+    Donnchad mac Carthaig ua Cellachain.
+  - Then come the blessing and curse clauses, and finally ***Oraid do mac Maras Trógh ro
+    scrib …***, "a prayer for Mac Maras Trógh, who wrote the freedom and confirmation".
+    **The scribe of block A names himself.**
+- **6v lower block, hand B:** the start of Charter III, *Ferann do ruacell sacart
+  Cenannsa cona braithrib .i. Ua Breslen …*.
+  - It records land bought by the priest of Kells and his kinsmen, the Ua Breslen, for
+    eighteen ounces, with a long list of sureties. It runs on past this page.
+- **Check of my earlier reading against the edition:**
+  - Every fragment I read before the paste falls in Charter II, at the matching place
+    and line.
+  - One misreading: *Conchobair*, which I had as *C(obthaig)*.
+  - The words I took for *Ocus Domnall mc magi…* are *Oraid do mac Maras Trógh*.
+  - The mark I wrote as *.r.* is the insular abbreviation for *id est*.
+  - The line breaks I saw are the manuscript's. The edition runs the text on, so the
+    manuscript's lines are a usable reference grid for the later charters.
+- **Pen by hand:**
+  - Charter II (Mac Maras Trógh): 44° and 49.5°, both valid.
+  - Charter III: 46°, valid.
+  - Charter I (6r foot), lines 1–3: 30.5°. This passes the gate, but only just (rms
+    0.084 W, 2338 samples). Lines 4–6 fail; the sewn tear runs through them.
+  - So the hand that O'Donovan separates from Charter II's reads about 15° flatter.
+    That is one region close to the gate: suggestive, not established.

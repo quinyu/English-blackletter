@@ -82,5 +82,23 @@
   "First valid pen measurement since 1r: both blocks read about 46 deg (44.0, 49.5, 46.0), against 18 deg for the main text hand on 1r. The charter scribes hold the nib far steeper, as is usual for a minuscule beside a majuscule.",
   "The fitted nib (W 6.3-7.0 px) is about 0.75-0.8 of the 1r text nib (8.5 px), before allowing for the small-W bias.",
   "The pen angle does not separate blocks A and B; their difference is in size and density, which this instrument does not measure."
- ]
+ ],
+ "identified_with": {
+  "edition": "J. O'Donovan, 'The Irish charters in the Book of Kells', Miscellany of the Irish Archaeological Society vol. I (1846), item X, charters I-III (pages pasted by the user)",
+  "upper_block_hand_A": "Charter II: grant of Disert Choluim Chille in Kells, with its kitchen garden, to God and pious pilgrims, by the king of Tara Maelsechnaill mac Conchobair ua Maelsechnaill, the comarba Domnall mac Robartaig and the clergy of Kells, and the vice-erenagh Cormac mac Rechtogain; sureties the king of Mide, Donnchad mac Airt ua Ruairc king of Connacht and Galeng, the Garbanach ua Corran; in the presence of the king of Cashel Donnchad mac Carthaig ua Cellachain; blessing and curse clauses; closing 'Oraid do mac Maras Trógh ro scrib ...': a prayer for Mac Maras Trógh, who wrote it",
+  "lower_block_hand_B": "start of Charter III: 'Ferann do ruacell sacart Cenannsa cona braithrib .i. Ua Breslen ...': land bought by the priest of Kells and his kinsmen (Achad Muine Choscain etc.) for eighteen ounces; continues past this page",
+  "6r_foot": "Charter I (Baile Ui Uidhrin and Baile Ui Chomhgain with their mills, for pilgrims) and the sentence 'Disiurt Cenannsa do deoradaib craibdechaib do gres...'; the black Latin note in 6r's right margin is O'Donovan's 'Carta de balli Uidrin cum molendino ...', which he puts in a hand probably of the 16th century"
+ },
+ "check_against_edition": [
+  "Every fragment read independently before the paste falls in Charter II at the matching place: 'Ro edbair ri Temrach .i. Maelsechnaill mac Conchobair hui' (line 1; I had misread Conchobair as C(obthaig)), 'commarbba Coluim Cille .i. Domnall mac Robartaig' (line 2), 'disiurt Choluim Chille hi Cenunnus' (line 6), 'Ri Mide .i. Maelsechnaill' (line 10), 'Mide archena. Donnchad mac' (line 11), 'Galeng, in Garbanach hua Corran' (line 12), 'rig Caisil' (line 13), 'hui Chellachain' (line 14), Bennacht and Mallacht (lines 16-18).",
+  "The printed line content matches the manuscript line by line wherever checked; the line breaks are the manuscript's, not the edition's (the edition runs on).",
+  "The fragment I read as 'Ocus Domnall mc magi...' at the end of block A is 'Oraid do mac Maras Trógh ro scrib': the scribe's own name.",
+  "What I took for the mark '.r.' is the insular abbreviation for id est, which the edition prints as '.i.' in Charter I and with a special sort in Charter II."
+ ],
+ "pen_by_hand": {
+  "Charter II, Mac Maras Trogh (6v block A)": "44.0 and 49.5 deg, valid",
+  "Charter III (6v block B)": "46.0 deg, valid",
+  "Charter I (6r foot), lines 1-3": "30.5 deg, valid but near the gate (rms 0.084 W, 2338 samples); lines 4-6 fail the gate (the sewn tear runs through them)",
+  "reading": "suggestive only: Charter I, which O'Donovan treats as a different hand from II, reads about 15 deg flatter; one region, near the gate, so not a measurement to build on"
+ }
 }
