@@ -171,3 +171,37 @@ The gap is the same in three columns, so it belongs to the list Kells copied, or
 deliberate omission. It is **not** one column slipping out of step. John is unreadable
 at that point. Whether other Latin canon tables also lack this row I do not know; the
 reference's sources disagree in a few places themselves.
+
+### 2r (leaf 0003; leaf 0004 is the same file)
+
+- **Content:** Canon I continued, four columns under one arch.
+  - The four symbols are again in the lunette, and the pillars have inhabited panels.
+  - Pencil foliation "2" sits at the lower left.
+  - The gutter edge is stitched into a repair.
+- **Start:** the page picks up at reference row 43, so 1v held rows 1–42, less rows
+  11–12. Readings: `data/kells/f002r_canon1_readings.json`.
+- **Colour checkerboard:** rows run in blocks of five, alternating black and red, and
+  adjacent columns are out of phase. Mt rows 48–52 are red where Mk rows 48–52 are black,
+  and vice versa. The rows stay level across the columns. The red has faded far more than
+  the black, which is why the columns look gappy from a distance.
+- **1v question resolved:** rows 30–31 (Mt 24:9 with Mk 13:9, Lk 21:12–13,
+  Jn 15:21/16:2–4) are on 1v.
+  - Mt reads *ccxliiii* ×2, Mk *cxxxuiiii* ×2, Jn *cxli* / *cxl(ui)*; Lk is faded there.
+  - So Kells lists the persecution parallel **once**, against Mt 24:9. What it lacks is
+    the reference's second pairing of the same sections with Mt 10:17–18.
+- **Finding: the last row is absent.** The reference ends with two rows that share
+  Mt 352, Mk 231 and Lk 336 (the women at the tomb) and differ only in John: 209
+  (Jn 20:1), then 211 (Jn 20:11–12, Mary sees two angels).
+  - Kells writes *ccclii*, *ccxxxi* and *cccxxxui* once each, and John ends at
+    *ccuiiii* (209).
+  - Every column ends in a painted beast with nothing after it.
+  - So the pairing with Jn 20:11–12 is absent, in all four columns at once.
+- **Pattern so far:** twice, the reference lists the same three-gospel sections paired
+  with two different sections of the fourth gospel, and Kells has only one of the two
+  rows. Elsewhere Kells keeps duplicated rows (rows 2–5: Mk *iiii* ×4, Lk *x* ×4), so it
+  is not a blanket rule.
+- **Possible slip:** around reference rows 58–63, Mark reads *cc* once, then *cciiii,
+  ccu, ccu, ccui*. The reference has *cc* twice. Faint neighbouring red rows make this
+  uncertain.
+- **Reading reliability:** the black numerals read well. The faded red rows mostly do
+  not, at this resolution, so the checks rest on the black blocks.

@@ -1,0 +1,14 @@
+{"leaf": "0003 (= 0004)", "folio": "2r", "table": "Canon I, continued",
+ "reference": "yekesys/eusebian_canons (CC BY-SA 4.0), comparison only",
+ "start_row": 43,
+ "readings": {
+  "Mt": "rows 43-47 black: ccxc(iiii) ccxcu ccxcu ccc ccc; 48-52 red, faded; 53-57 black: cccxiii cccxiiii cccxiiii cccxu cccxuiii; 58-62 red, faded; 63-67 black: cccxxuiii cccxxxi cccxxx?ii cccxxxu cccxxxui (middle and last uncertain); 68-72 red, faded; last: ccclii once, in the closing ornament",
+  "Mk": "43-47 red, faded; 48-52 black: clxxxiii clxxxiiii clxxxuii clxxxuii cxci (exact); 53-57 red, faded; then black: cc cciiii ccu ccu ccui (reference has cc twice: one cc missing, or misread); red, faded; then black: ccxu ccxxiii ccxxuii ccxxuiii ccxxxi; ccxxxi once",
+  "Lk": "top black: cclxxu? cclxxuiiii cclxxxi cclxxxii cclxxxii; red, faded; black: ccxc(u)ii ccxci ccxci ccxcii ccc; red, faded; black: ccc(x)ii? cccxiiii cccxui? cccxuii cccxuiii?; red, faded; last: cccxxxui once",
+  "Jn": "top red, faded; black: clx clxx clxii clxxiiii lxuiiii; red, faded; black: clxxuiii clxxx clxxxiiii clxxxuiii cxciiii?; red, faded; black: cciiii ccui ccu?ii ccuiii ccuiiii; ends at 209"
+ },
+ "findings": [
+  "1v rows 30-31 (Mt 244 = Mt 24:9 with Mk 139 / Lk 250 / Jn 141, 146) are present: Mt ccxliiii x2, Mk cxxxuiiii x2, Jn cxli / cxl(ui). The persecution parallel is listed once, against Mt 24:9; the reference's second pairing with Mt 10:17-18 (rows 11-12) is the one absent.",
+  "The reference's last row 74 (Mt 352 / Mk 231 / Lk 336 / Jn 211 = Mt 28:1-4, Mk 16:2-5, Lk 24:1-4 with Jn 20:11-12) is absent: Mt, Mk and Lk each show their number once, and Jn ends at ccuiiii (209 = Jn 20:1).",
+  "Colour checkerboard: rows run in blocks of 5, alternating black and red, with adjacent columns out of phase (Mt 43-47 black while Mk 43-47 red, and so on). Rows stay level across the columns."
+]}
