@@ -72,6 +72,27 @@ rms residual of at most 0.09 W.
 **Limit.** There is no real round-hand page with a known nib, so the round-hand
 validation is synthetic only. On a real page the gate and the residual are the only checks.
 
+## Hands (information from the user, given at 9v)
+
+The user's account of the scribes, as given; not yet checked here:
+
+- **Hand A:** 1r–19v, again 276r–279r, and 307r to the end. The 8v–9v model
+  (`data/hands/kells_8v_majuscule.json`) is Hand A.
+- **Hand B:** 19r–26v and 124r–128r. More abbreviations, more colourful lettering,
+  minuscule forms.
+- **Hand C:** the rest of the book.
+- **Hand D:** proposed by some researchers for 104r alone.
+- A and B, as given, overlap at 19r–19v. The pages there should show which hand
+  writes which part.
+- **Folio 36 is numbered twice:** 36r, 36v, then another 36r, 36v, then 37r. The user
+  calls the second pair **36'r and 36'v**; these notes use those names. The leaf map
+  already has this leaf (leaves 0074–0075, labelled "36*R" and "36V*" on the scan's
+  label strips) and keeps its key `36*` for now.
+
+Plan: test the Hand A model on Hand B's pages, word for word as was done from 8v to
+9r and 9v. That will show how far the two hands differ in pen, letter shapes and
+variant use.
+
 ## Pages
 
 ### 1r (leaf 0001)
@@ -830,3 +851,74 @@ which reproduces the 8v boxes exactly.
     letters again.
 - **Still weak:** g and h look doubtful in the specimen; *Et*, the nomina-sacra strokes
   and the line-end extensions are not modelled.
+
+### 9v (leaf 0019): the same hand with a broader pen; the fit on three pages
+
+Records: `data/kells/f009v_lines.json`, `f009v_nib.json`, `f009v_variants.json`; the hand
+file `data/hands/kells_8v_majuscule.json` is now fitted on 8v, 9r and 9v together.
+By the user's division this is still Hand A (1r–19v).
+
+- **Content:** *Breves causae* of Matthew continued, 19 lines. Starts mid-entry
+  (*demonium eicit*). Then: the apostles given *potestatem curandi*; John sending
+  *de carcere*; Jesus reproaching the cities (*inproperat … ciuitatibus*); *reuelasti
+  paruulis*; the disciples; the withered hand (*aridam*); a man freed *a demonio*.
+- **Pen:**
+  - 16 of 19 lines valid; lines 8, 10 and 13 fail the gate.
+  - Angles 12.0–21.5° (mean 15.3°, sd 2.6°). Pooled: 13.5°, W 10.60 px.
+  - The angle is the same as on 8v and 9r within the line-to-line spread. **The width is
+    not:** 10.6 px against 9.12 and 9.24.
+  - Independent check: the letters are the same size (body 42 px; 8v and 9r 41 px),
+    but the strokes are heavier. Median stroke width is 9 px against 7 and 7.25, and the
+    ink area is 7% larger. The hairline floor is unchanged at about 1.8 px. Ink spread
+    or a wetter pen would thicken the hairlines too; a broader nib does not. Reading: a
+    broader nib, or a re-cut one, with the letter size kept.
+  - **The glyph fit cannot confirm the nib width.** Composed IoU rises with a wider
+    rendering nib on every page, so IoU prefers more ink whatever the truth:
+
+    | page | 9.12 px | 10.6 px | 12.0 px |
+    |---|---|---|---|
+    | 8v | 0.530 | 0.552 | 0.552 |
+    | 9r | 0.528 | 0.547 | 0.553 |
+    | 9v | 0.496 | 0.525 | 0.544 |
+
+    9v gains about twice as much from 9.12 to 12 (+0.048 against +0.022 and +0.025).
+    That agrees with the broader nib, but only weakly. Nib width therefore comes from the
+    broad-nib instrument alone, and the fit uses each page's measured width
+    (`nib_px_by_page`).
+- **Variants (counts, not rules):**
+  - d before a, e, o: uncial 4 of 6.
+  - The word *ad*: uncial d 3 of 3. Over three pages, 5 of 5. This is the one context
+    with no exception so far, so the engine treats *ad* on its own.
+  - d elsewhere: upright 4 of 9, counting the three *ad*.
+  - Long s before t: 5 of 5 (*apostolis*, *potestatem*, *apostolorum*, *est*,
+    *reuelasti*). On 9r it was 0 of 2.
+  - Pooled over 8v, 9r and 9v: uncial d before a/e/o 13 of 18; upright d elsewhere, *ad*
+    left out, 17 of 29; long s before t 9 of 12. `insular.py` now carries these counts.
+  - n and r: N and R throughout.
+- **Transfer check:** the 8v+9r glyphs, unchanged, on 9v's lines 11–19 scored placed
+  0.647 and composed 0.525. That is the same as on the pages they were fitted on.
+- **Combined fit** (train: lines 1–9 of 8v, 1–10 of 9r, 1–10 of 9v, 3 rounds; test: the
+  lower lines of each page, 60 words):
+
+  | test IoU, mean | 8v | 9r | 9v |
+  |---|---|---|---|
+  | unfitted, placed | 0.565 | 0.553 | 0.553 |
+  | unfitted, composed | 0.470 | 0.438 | 0.449 |
+  | fitted, placed | 0.680 | 0.685 | 0.655 |
+  | fitted, composed | 0.535 | 0.525 | 0.524 |
+
+  - With 9v added, placed IoU rose by about 0.02 on 8v and 9r (8v+9r fit: 0.661 and
+    0.668).
+  - **Composed IoU did not move** (8v +0.005, 9r −0.003, 9v −0.002 against the
+    transfer). The letter shapes have stopped limiting composed words. The limit now is
+    the spacing model, which is one fixed advance per letter with no kerning, no joins
+    and no context.
+  - Angle check: composed IoU is highest at 16° on all three pages. It falls by at most
+    0.008 at 6° or 26°. This is weak evidence for the measured angle, not proof.
+- **Uncial d, corrected by the data:** my starting skeleton gave the uncial d a tall
+  ascender leaning back. The fit pulled it down to a short hook curling left, barely
+  above the body line. I took that for another collapsed stroke and checked the 8v
+  crops (*dominis*, *demarg*, *iordane*): the fit is right. In this hand the uncial d
+  is a round bowl with a short leftward hook at the top-left, not a tall stroke.
+- **Still weak:** g (5 training instances) and h (7); z (1). *Et*, the nomina-sacra
+  strokes and the line-end extensions are not modelled.

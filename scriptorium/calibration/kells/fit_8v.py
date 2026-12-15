@@ -100,7 +100,11 @@ class Word:
 
 
 def strokes_of(glyph, x, dy, word):
-    """Glyph strokes in fit-raster px for an instance at nib-unit x in a word."""
+    """Glyph strokes in fit-raster px for an instance at unit x in a word.
+
+    One unit is W_PX page pixels (the 8v nib): the letter SIZE is set by it on every
+    page (the body is 41-42 px on 8v, 9r, 9v). The nib WIDTH can differ per page
+    (Word.nib_px) and only changes the tool."""
     u = W_PX * SCALE
     oy = (word.top - word.y0) * SCALE + dy * u
     return [[(px * u + x * u, py * u + oy) for px, py in st] for st in glyph["strokes"]]
@@ -113,10 +117,10 @@ def edge_angle(pts):
     return math.degrees(math.atan2(-(y1 - y0), x1 - x0))
 
 
-def raster(strokes, shape, edges=()):
+def raster(strokes, shape, edges=(), nib_px=None):
     img = Image.new("L", (shape[1], shape[0]), 0)
     d = ImageDraw.Draw(img)
-    tool = RigidNib(W_PX * SCALE)
+    tool = RigidNib((nib_px or W_PX) * SCALE)
     for k, pts in enumerate(strokes):
         a = edge_angle(pts) if k in edges else ANGLE
         st = Stroke(pts, angle=[(0, a), (1, a)], smooth=len(pts) > 2)
@@ -136,7 +140,8 @@ class Model:
     def letter_mask(self, word, i, glyph=None):
         k = word.keys[i]
         g = glyph or self.g[k]
-        return raster(strokes_of(g, word.xs[i], word.dy, word), word.shape, g.get("edge", ()))
+        return raster(strokes_of(g, word.xs[i], word.dy, word), word.shape, g.get("edge", ()),
+                      getattr(word, "nib_px", None))
 
     def masks(self, word):
         return [self.letter_mask(word, i) for i in range(len(word.keys))]

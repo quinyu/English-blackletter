@@ -49,21 +49,46 @@ TEST_9R = [
     (18, 618, 922, "amoRte"), (18, 982, 1428, "SuScitatuR"), (19, 567, 828, "caeciS"),
     (19, 855, 1123, "oculoS"), (19, 1142, 1390, "apeRuit"),
 ]
+TRAIN_9V = [
+    (1, 438, 841, "demoNium"), (1, 867, 1092, "eicit"), (1, 1843, 2180, "apostoliS"),
+    (2, 907, 1059, "dem"), (2, 1080, 1335, "multa"), (2, 1355, 1656, "opeRaRi"),
+    (2, 1684, 1926, "autem"), (3, 454, 898, "potestatem"), (3, 930, 1256, "cuRaNDi"),
+    (3, 1771, 1958, "omNi"), (3, 1996, 2144, "Doc"), (4, 835, 1352, "apostoloRum"),
+    (4, 1380, 1597, "dicit"), (4, 1619, 2024, "quoSmiSit"), (5, 722, 934, "Siuos"),
+    (5, 948, 1527, "peRSequuNtuR"), (5, 1563, 1880, "iNuNam"), (6, 1891, 2036, "est"),
+    (7, 955, 1286, "patRem"), (7, 1307, 1805, "autmatRem"), (7, 1826, 2180, "SupeRme"),
+    (8, 800, 1061, "digNuS"), (8, 1469, 1690, "iohaNNe"), (8, 1715, 2094, "adtuRbaS"),
+    (9, 565, 820, "haNNiS"), (9, 1120, 1532, "decaRceRe"), (9, 1572, 1799, "miSit"),
+    (10, 459, 812, "loquituR"), (10, 837, 962, "lex"), (10, 1735, 2180, "adiohaNNem"),
+]
+TEST_9V = [
+    (11, 652, 1143, "iNpRopeRat"), (11, 1228, 1511, "choRoS"), (12, 457, 875, "ciuitatibuS"),
+    (13, 459, 649, "caeli"), (13, 1796, 2160, "haecaSa"), (14, 462, 843, "pieNtibuS"),
+    (14, 1220, 1314, "ea"), (14, 1365, 1747, "paRuuliS"), (15, 653, 989, "DiScipuli"),
+    (15, 1014, 1272, "SpicaS"), (15, 1313, 1677, "uelluNt"), (15, 1697, 2059, "SabbatiS"),
+    (16, 667, 981, "maNum"), (16, 1010, 1316, "aRiDam"), (16, 1341, 1665, "SaNauit"),
+    (17, 467, 835, "ademoNio"), (17, 864, 1098, "caecum"), (17, 1555, 1927, "cuRauit"),
+    (18, 683, 992, "ScRibae"), (18, 1514, 1811, "SigNum"), (18, 1835, 2137, "petuNt"),
+    (19, 1877, 2180, "DicuNt"),
+]
+# page: (leaf image, line centres, train words, test words, nib width px from broadnib)
 PAGES = {
-    "8v": ("p0017.jpg", "data/kells/f008v_lines.json", F.TRAIN, F.TEST),
-    "9r": ("p0018.jpg", "data/kells/f009r_lines.json", TRAIN_9R, TEST_9R),
+    "8v": ("p0017.jpg", "data/kells/f008v_lines.json", F.TRAIN, F.TEST, 9.12),
+    "9r": ("p0018.jpg", "data/kells/f009r_lines.json", TRAIN_9R, TEST_9R, 9.24),
+    "9v": ("p0019.jpg", "data/kells/f009v_lines.json", TRAIN_9V, TEST_9V, 10.60),
 }
 
 
 def load_words(pages, which):
     out = []
     for name in pages:
-        img, lines, train, test = PAGES[name]
+        img, lines, train, test, nib_px = PAGES[name]
         page = np.asarray(Image.open(FULL / img).convert("RGB"))
         ln = json.load(open(ROOT / lines))
         for w in (train if which == "train" else test):
             wd = F.Word(page, ln, *w)
             wd.page = name
+            wd.nib_px = nib_px
             out.append(wd)
     return out
 
@@ -109,7 +134,7 @@ def summary(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
-    ap.add_argument("--pages", default="8v,9r")
+    ap.add_argument("--pages", default="8v,9r,9v")
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--eval-only")
     a = ap.parse_args()
@@ -163,7 +188,10 @@ def main():
         "source": "Book of Kells main hand, fols " + ", ".join(pages) + " (archive.org leaves)",
         "units": "nib widths; y down; body y=0..%s" % F.BODY,
         "nib": {"angle_deg": F.ANGLE, "width_px": F.W_PX,
-                "source": "broadnib: 8v pooled 16.0 deg / 9.12 px, 9r pooled 16.5 deg / 9.24 px"},
+                "source": "broadnib pooled: 8v 16.0 deg / 9.12 px, 9r 16.5 / 9.24, 9v 13.5 / 10.60 "
+                          "(9v line mean 15.3); width_px is the unit of letter size, each page "
+                          "is fitted with its own nib width",
+                "nib_px_by_page": {p: PAGES[p][4] for p in pages}},
         "body_nibs": F.BODY,
         "glyphs": {k: {"advance": v["advance"], "measured_advance": round(adv[k], 3),
                        "advance_instances": n_adv[k], "train_instances": n_inst[k],

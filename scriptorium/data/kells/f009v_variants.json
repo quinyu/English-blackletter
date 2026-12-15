@@ -1,0 +1,143 @@
+{
+ "leaf": "0019",
+ "folio": "9v",
+ "d": {
+  "columns": [
+   "word",
+   "line",
+   "next letter (# = word end)",
+   "form"
+  ],
+  "instances": [
+   [
+    "demonium",
+    1,
+    "e",
+    "d"
+   ],
+   [
+    "(qui)dem",
+    2,
+    "e",
+    "d"
+   ],
+   [
+    "decarcere",
+    9,
+    "e",
+    "d"
+   ],
+   [
+    "(a) demonio",
+    17,
+    "e",
+    "d"
+   ],
+   [
+    "doc(ens)",
+    3,
+    "o",
+    "D"
+   ],
+   [
+    "aridam",
+    16,
+    "a",
+    "D"
+   ],
+   [
+    "curandi",
+    3,
+    "i",
+    "D"
+   ],
+   [
+    "discipuli",
+    15,
+    "i",
+    "D"
+   ],
+   [
+    "dicunt",
+    19,
+    "i",
+    "D"
+   ],
+   [
+    "abscondisti",
+    13,
+    "i",
+    "D"
+   ],
+   [
+    "dicit",
+    4,
+    "i",
+    "d"
+   ],
+   [
+    "dignus",
+    8,
+    "i",
+    "d"
+   ],
+   [
+    "ad (turbas)",
+    8,
+    "#",
+    "d"
+   ],
+   [
+    "ad (iohannem)",
+    10,
+    "#",
+    "d"
+   ],
+   [
+    "ad (ihm)",
+    9,
+    "#",
+    "d"
+   ]
+  ],
+  "reading": "before a, e, o: uncial 4 of 6. Elsewhere: upright 4 of 9; the three uncial-d 'ad' are part of that. The word ad has the uncial d every time on 8v, 9r and 9v (5 of 5).",
+  "pooled_8v_9r_9v": "before a, e, o: uncial 13 of 18. The word ad: uncial 5 of 5. Elsewhere, ad left out: upright 17 of 29."
+ },
+ "s": {
+  "instances": [
+   [
+    "apostolis",
+    1,
+    "t",
+    "s"
+   ],
+   [
+    "potestatem",
+    3,
+    "t",
+    "s"
+   ],
+   [
+    "apostolorum",
+    4,
+    "t",
+    "s"
+   ],
+   [
+    "est",
+    6,
+    "t",
+    "s"
+   ],
+   [
+    "reuelasti",
+    14,
+    "t",
+    "s"
+   ]
+  ],
+  "reading": "before t: long s 5 of 5. Pooled over 8v, 9r, 9v: 9 of 12. abscondisti (line 13) not counted: the end of the word is not clear."
+ },
+ "n_r": "N and R throughout, as on 8v and 9r",
+ "pen": "the strokes are heavier than on 8v/9r at the same letter size: body 42 px (41, 41), median stroke width 9 px (7, 7.25), ink area +7%, hairline floor unchanged (about 1.8 px). The instrument's W is 10.6 px against 9.1-9.2. A broader nib, not ink spread, which would thicken the hairlines too."
+}

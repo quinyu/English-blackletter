@@ -1,11 +1,11 @@
-"""Insular majuscule after the main hand of the Book of Kells, fols 8v and 9r.
+"""Insular majuscule after the main hand of the Book of Kells, fols 8v, 9r and 9v.
 
 Skeletons are fitted to whole words of those pages (calibration/kells/fit_kells.py) and
 stored in data/hands/kells_8v_majuscule.json. Units are nib widths, y down, the body
 running from y=0 to y=body_nibs; the nib angle is the one measured on the pages.
 
 Letter forms vary freely in this hand. The choice of d and s forms follows the counts
-observed on 8v and 9r (data/kells/f008v_variants.json, f009r_variants.json): a tendency,
+observed on 8v, 9r and 9v (data/kells/f00*_variants.json): a tendency,
 not a rule. mode="majority" takes the more frequent form in each context, mode="sample"
 draws forms with the observed frequencies (seeded), mode="none" gives one form per letter.
 
@@ -23,10 +23,11 @@ from ..skeleton import Stroke
 DATA = pathlib.Path(__file__).resolve().parents[2] / "data" / "hands" / "kells_8v_majuscule.json"
 ROUND = set("aeo")
 
-# Observed counts, 8v + 9r: (uses of the first form, instances).
-D_UNCIAL_BEFORE_ROUND = (9, 12)    # uncial d before a, e, o (8v 5/5, 9r 4/7)
-D_UNCIAL_ELSEWHERE = (12, 25)      # uncial d before other letters or at word end (8v 5/14, 9r 7/11)
-LONG_S_BEFORE_T = (4, 7)           # long s before t (8v 4/5, 9r 0/2); round S elsewhere
+# Observed counts, 8v + 9r + 9v: (uses of the first form, instances).
+D_UNCIAL_BEFORE_ROUND = (13, 18)   # uncial d before a, e, o (8v 5/5, 9r 4/7, 9v 4/6)
+D_UNCIAL_IN_AD = (5, 5)            # the word "ad" (8v 1, 9r 1, 9v 3): always uncial
+D_UNCIAL_ELSEWHERE = (12, 29)      # other contexts, "ad" left out (upright 17 of 29)
+LONG_S_BEFORE_T = (9, 12)          # long s before t (8v 4/5, 9r 0/2, 9v 5/5); round S elsewhere
 
 
 def load() -> dict:
@@ -52,7 +53,8 @@ def keys_for(text: str, mode: str = "majority", seed: int = 0) -> list[str]:
         elif ch == "s":
             out.append("s" if nxt == "t" and pick(LONG_S_BEFORE_T) else "S")
         elif ch == "d":
-            c = D_UNCIAL_BEFORE_ROUND if nxt in ROUND else D_UNCIAL_ELSEWHERE
+            c = (D_UNCIAL_IN_AD if t == "ad" else
+                 D_UNCIAL_BEFORE_ROUND if nxt in ROUND else D_UNCIAL_ELSEWHERE)
             out.append("d" if (mode == "none" or pick(c)) else "D")
         else:
             out.append(ch)

@@ -1,0 +1,189 @@
+{
+ "leaf": "0019",
+ "folio": "9v",
+ "content": "Breves causae of Matthew continued, main hand",
+ "instrument": "calibration/broadnib.py, one band per line (line centre +-55 px, x 579-2097 px)",
+ "per_line": [
+  {
+   "valid": true,
+   "angle_deg": 14.5,
+   "W_px": 9.834,
+   "floor_px": 2.292,
+   "rms_rel": 0.072,
+   "bins": 36,
+   "samples": 1257
+  },
+  {
+   "valid": true,
+   "angle_deg": 19.0,
+   "W_px": 9.62,
+   "floor_px": 1.965,
+   "rms_rel": 0.055,
+   "bins": 36,
+   "samples": 1537
+  },
+  {
+   "valid": true,
+   "angle_deg": 16.5,
+   "W_px": 10.695,
+   "floor_px": 1.73,
+   "rms_rel": 0.063,
+   "bins": 34,
+   "samples": 1276
+  },
+  {
+   "valid": true,
+   "angle_deg": 14.5,
+   "W_px": 9.832,
+   "floor_px": 1.79,
+   "rms_rel": 0.069,
+   "bins": 36,
+   "samples": 1674
+  },
+  {
+   "valid": true,
+   "angle_deg": 18.5,
+   "W_px": 10.123,
+   "floor_px": 1.647,
+   "rms_rel": 0.068,
+   "bins": 36,
+   "samples": 1465
+  },
+  {
+   "valid": true,
+   "angle_deg": 21.5,
+   "W_px": 9.658,
+   "floor_px": 2.982,
+   "rms_rel": 0.064,
+   "bins": 32,
+   "samples": 1217
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.0,
+   "W_px": 9.97,
+   "floor_px": 1.887,
+   "rms_rel": 0.077,
+   "bins": 33,
+   "samples": 1531
+  },
+  {
+   "valid": false,
+   "angle_deg": 16.0,
+   "W_px": 10.81,
+   "floor_px": 0.0,
+   "rms_rel": 0.1,
+   "bins": 36,
+   "samples": 1581
+  },
+  {
+   "valid": true,
+   "angle_deg": 12.0,
+   "W_px": 10.706,
+   "floor_px": 1.458,
+   "rms_rel": 0.086,
+   "bins": 36,
+   "samples": 1656
+  },
+  {
+   "valid": false,
+   "angle_deg": 16.0,
+   "W_px": 10.899,
+   "floor_px": 0.0,
+   "rms_rel": 0.096,
+   "bins": 36,
+   "samples": 1513
+  },
+  {
+   "valid": true,
+   "angle_deg": 14.0,
+   "W_px": 10.417,
+   "floor_px": 1.924,
+   "rms_rel": 0.079,
+   "bins": 36,
+   "samples": 1566
+  },
+  {
+   "valid": true,
+   "angle_deg": 12.5,
+   "W_px": 10.797,
+   "floor_px": 1.847,
+   "rms_rel": 0.069,
+   "bins": 36,
+   "samples": 1574
+  },
+  {
+   "valid": false,
+   "angle_deg": 12.0,
+   "W_px": 10.433,
+   "floor_px": 1.257,
+   "rms_rel": 0.092,
+   "bins": 36,
+   "samples": 1513
+  },
+  {
+   "valid": true,
+   "angle_deg": 13.5,
+   "W_px": 10.59,
+   "floor_px": 1.738,
+   "rms_rel": 0.069,
+   "bins": 35,
+   "samples": 1318
+  },
+  {
+   "valid": true,
+   "angle_deg": 17.0,
+   "W_px": 10.974,
+   "floor_px": 0.0,
+   "rms_rel": 0.079,
+   "bins": 36,
+   "samples": 1682
+  },
+  {
+   "valid": true,
+   "angle_deg": 13.5,
+   "W_px": 10.656,
+   "floor_px": 2.047,
+   "rms_rel": 0.087,
+   "bins": 33,
+   "samples": 1458
+  },
+  {
+   "valid": true,
+   "angle_deg": 16.0,
+   "W_px": 9.784,
+   "floor_px": 2.318,
+   "rms_rel": 0.05,
+   "bins": 36,
+   "samples": 1367
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.0,
+   "W_px": 10.777,
+   "floor_px": 1.735,
+   "rms_rel": 0.08,
+   "bins": 36,
+   "samples": 1469
+  },
+  {
+   "valid": true,
+   "angle_deg": 12.5,
+   "W_px": 10.708,
+   "floor_px": 2.246,
+   "rms_rel": 0.068,
+   "bins": 36,
+   "samples": 1452
+  }
+ ],
+ "pooled": {
+  "valid": true,
+  "angle_deg": 13.5,
+  "W_px": 10.596,
+  "floor_px": 1.422,
+  "rms_rel": 0.075,
+  "bins": 36,
+  "samples": 28433
+ },
+ "reading": "16 of 19 lines valid; angles 12.0-21.5 deg, mean 15.3, sd 2.6; pooled 13.5 deg, W 10.60 px"
+}

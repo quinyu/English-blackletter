@@ -46,7 +46,7 @@ for w in words:
     if x > 760:
         x, y = 30.0, y + 110
 labels.append((30, y + 90, f"Kells 8v main hand: nib {ang:g} deg, body {d['body_nibs']} nib widths; "
-                           "skeletons fitted on the upper lines of 8v and 9r; words above are from their lower lines, composed"))
+                           "skeletons fitted on the upper lines of 8v, 9r and 9v; words above are from their lower lines, composed"))
 H = y + 110
 root = pathlib.Path(__file__).resolve().parents[1]
 (root / "kells_8v.svg").write_text(to_svg(shapes, 960, H, labels))
