@@ -1,0 +1,10 @@
+{"leaf": "0002", "folio": "1v", "table": "Canon I",
+ "reference": "yekesys/eusebian_canons eusebian_canons.csv (CC BY-SA 4.0; Nestle-Aland 26 order, cross-checked with K.P. Edgecomb's public-domain list). Used for comparison only, not copied here.",
+ "method": "read by eye on full-resolution column strips, contrast x1.8, enlarged x2; V is written u",
+ "readings": {
+  "Mk": {"rows_1_10": ["ii","iiii","iiii","iiii","iiii","u","xxuii","xxuii","xxuii","xx"], "then": "6 x xcui (=96, rows 13-18), xxxuii (=37, row 19), l, li, lxiiii (rows 20-22)"},
+  "Lk": {"rows_1_10": ["uii","x","x","x","x","xiii","xuii","xxxiiii","xlu","xxxuii"], "then": "6 x cxui (=116, rows 13-18), lxxuii (=77, row 19)"},
+  "Mt": {"rows_1_10": ["uiii?","xi","xi","xi","xi?","xiiii","xxiii","xxiii","xxiii","lxx"], "then": "about 6 x xcuiii (=98, rows 13-18), then cxxxiii?/cxli/cxlii/cxluii (rows 19-22)", "note": "rows 1-5 partly faded"},
+  "Jn": {"rows_6_10": ["xu","xlui","xlui","xlui","xxxuiii"], "then": "faded where rows 11-18 would be; resumes cuiiii (=109, row 19), luiiii, xxxu, xluiiii", "note": "rows 1-5 faded"}
+ },
+ "finding": "Rows 11-12 of the reference (Mt 87 / Mk 139 / Lk 250 / Jn 141 and Jn 146 = Mt 10:17-18, Mk 13:9, Lk 21:12-13, Jn 15:21 + 16:2-4) are absent in the Mt, Mk and Lk columns; Jn is unreadable there. Same gap in three columns, so it is in the list as copied, not one column slipping."}

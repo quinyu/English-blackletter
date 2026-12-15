@@ -146,3 +146,28 @@ validation is synthetic only. On a real page the gate and the residual are the o
   (about 0.58 of the leaf width from the outer edge, 0.58 of the height on both sides).
   Same hole, same leaf.
 - **Physical state:** the same inlaid, stitched mount as 1r.
+
+#### 1v, Canon I read against a reference list (added after the user pasted the canon structure)
+
+**Reference.** `yekesys/eusebian_canons` (GitHub; CC BY-SA 4.0). It follows the
+Nestle-Aland 26 order and was cross-checked with K. P. Edgecomb's public-domain list.
+It was used for comparison only and is not copied here. Readings are in
+`data/kells/f001v_canon1_readings.json`.
+
+**First rows.** The reference's Canon I row 1 is 8 / 2 / 7 / 10, as recalled.
+- The Mark and Luke columns match rows 1–10 entry for entry.
+- Matthew matches as far as it can be read.
+- John's rows 6–10 match; its rows 1–5 are faded.
+- So Kells's Canon I begins in the same order as the reference.
+
+**Finding: rows 11–12 are absent.** After row 10, Matthew, Mark and Luke all go straight
+to row 13: Matthew to six *xcuiii*, Mark to six *xcui*, Luke to six *cxui*. The rows they
+skip are Mt 87 / Mk 139 / Lk 250 / Jn 141 and 146, that is:
+- Mt 10:17–18, Mk 13:9, Lk 21:12–13, Jn 15:21 and 16:2–4;
+- the prophecy of being delivered up to councils and brought before governors and
+  kings.
+
+The gap is the same in three columns, so it belongs to the list Kells copied, or to a
+deliberate omission. It is **not** one column slipping out of step. John is unreadable
+at that point. Whether other Latin canon tables also lack this row I do not know; the
+reference's sources disagree in a few places themselves.
