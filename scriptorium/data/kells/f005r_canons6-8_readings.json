@@ -1,0 +1,23 @@
+{"leaf": "0010", "folio": "5r",
+ "table": "Canon VI (Mt Mk) in columns 1-2; Canon VII (Mt Jn) and Canon VIII (Mk Lk) in columns 3-4, with rubrics between",
+ "reference": "yekesys/eusebian_canons (CC BY-SA 4.0), comparison only",
+ "canon_VI": {
+  "kells_rows": 48, "reference_rows": 47,
+  "Mt": "1-5 red: Uiiii xuii xx xxii xliiii; 6-10 black: lxxuii lxxxuii c cxxxuiiii cxlu; 11-15 red: cxlu iii clii cliiii cluii cluiiii; ... foot: ccxcii ccxcuiii cccu cccuiiii cccxi cccxxx cccxxxuii, then 'cccxli :. cccxluii :.' on one line, then 'cccl ...'",
+  "Mk": "1-5 black: iii uii uiiii xi cxxui; 6-10 red: lxiii cxxxuiiii xcuiii xlu lx; 11-15 black: lxu lxu iii lxx i lxxii lxxiii; ... foot: clxxiii clxxuiiii clxxxu cxc cxcii ccuiii ccxuii, then 'ccxxi :. ccxxui :.' on one line, then 'ccxxuiiii :.'",
+  "extra_row": "Kells row 7 = Mt lxxxuii / Mk cxxxuiiii (Mt 87 = Mt 10:17-18, Mk 139 = Mk 13:9), not in the reference's Canon VI"
+ },
+ "canon_VII": {"Mt": "U xuiiii xuiiii xuiiii cxx clxxxu ccuii", "Jn": "Lxxxiii xuiiii xxxii xxxiiii lxxx ii ccxu ci", "rows": "7, as the reference"},
+ "canon_VIII": {"Mk": "Xii xiiii xui xxuiii xuii | xluiii lui lxi lxxu xcuii | cxxxui ccxui ccxxx", "Lk": "Xxiii xxu xxuii xxuii xxuiii | (black, faint) ... ciii | ccxluii cclxxuii cccxxxu", "rows": "13, as the reference, same order (including Mk 28 before Mk 17)"},
+ "rubrics": [
+  "col3 | col4, read across: 'Expli- | -cit canon' / 'ui in quo | ii . Incipit' / 'canon | uii in' / 'quo | duo .' = Explicit canon VI in quo II; incipit canon VII in quo duo (the word Explicit is split across the pillar)",
+  "'Explicit | canon' / 'uii in | quo duo' / 'Incipit | canon' / 'uiii in | quo duo' / 'marcus | lucas' = Explicit canon VII in quo duo; incipit canon VIII in quo duo: Marcus, Lucas",
+  "'Explicit | canon' / 'uiii | in quo duo', then dotted rules and flourishes"
+ ],
+ "findings": [
+  "Canon VI has one row more than the reference: Mt 87 / Mk 139 (Mt 10:17-18 with Mk 13:9), after reference row 6. This is the Mt-Mk part of the Canon I rows absent on 1v (reference rows 11-12: Mt 87 / Mk 139 / Lk 250 / Jn 141, 146). As with the 2v rows found on 4v, the pairing is reclassified, not lost: Kells links Mt 10:17-18 with Mark only; Lk 21:12-13 and the John sections stay in Canon I against Mt 24:9.",
+  "Mt-Lk and Mt-Jn pairings of Mt 87 are not in Kells's Canon V (4v) or Canon VII (here), so those two links are absent, not moved.",
+  "New overflow device: at the foot of Canon VI the scribe wrote two rows on one line, Mt 'cccxli :. cccxluii :.' and Mk 'ccxxi :. ccxxui :.', with points as separators, and the last row below. Columns 3-4, which have room, end with dotted rules and flourishes instead.",
+  "Rubrics continue to run across columns line by line; here a word (Expli-cit) is split across a pillar."
+ ]
+}

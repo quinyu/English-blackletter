@@ -419,3 +419,37 @@ reference's sources disagree in a few places themselves.
 - **Later inscription:** inside the lunette are several lines in an early-modern English
   secretary hand, in brown ink. The first line reads *This work doth passe all men[s]
   co[n]ning*; the rest is not read.
+
+### 5r (leaf 0010)
+
+- **Content:** Canon VI (Mt Mk) fills columns 1–2. Canon VII (Mt Jn) and Canon VIII
+  (Mk Lk) share columns 3–4, with three rubrics between them. Readings:
+  `data/kells/f005r_canons6-8_readings.json`.
+  - The arch holds beasts and two bird heads. The man and the eagle stand at the upper
+    corners.
+- **Finding: the 1v gap is partly accounted for.** Canon VI has 48 rows against the
+  reference's 47. Kells row 7 is Mt *lxxxuii* / Mk *cxxxuiiii*: Mt 87 with Mk 139
+  (Mt 10:17–18 with Mk 13:9). The reference has no such row in Canon VI.
+  - This is the Mt–Mk part of the Canon I rows missing on 1v (reference rows 11–12:
+    Mt 87 / Mk 139 / Lk 250 / Jn 141, 146).
+  - The reference links Mt 10:17–18 with all three other gospels. Kells links it with
+    Mark only. Lk 21:12–13 and the John sections stay in Canon I, against Mt 24:9.
+  - Mt 87 is in neither Kells's Canon V (Mt–Lk, 4v) nor Canon VII (Mt–Jn, here). So the
+    Mt–Lk and Mt–Jn links are absent, not moved.
+  - This is the same kind of thing as on 2v/4v: Kells classes a pairing differently from
+    the modern reconstruction. Two of the four "gaps" are now explained this way.
+- **Canon VII** (7 rows) and **Canon VIII** (13 rows) match the reference row for row.
+  This includes VIII's odd order, Mk 28 before Mk 17.
+- **New overflow device:** at the foot of Canon VI the scribe ran out of room and wrote
+  two rows on one line, with points between them: Mt *cccxli :. cccxluii :.* and Mk
+  *ccxxi :. ccxxui :.*. The last row went on the line below. Columns 3–4, which had room
+  to spare, end in dotted rules and flourishes instead. That makes four ways so far of
+  fitting numerals into a fixed frame:
+  - wrapping minims to the next line (2v);
+  - a line under the arcade (3r);
+  - running into the margin (3v, 4v);
+  - doubling up on one line (here).
+- **Rubrics** run across the columns, line by line. Here one word is split across a
+  pillar: *Expli- | -cit canon / ui in quo | ii · Incipit / canon | uii in / quo | duo ·*.
+- **Still open:** 2r's row 74 (the women at the tomb with Jn 20:11–12) and 3v's Canon II
+  rows 108–111. Canon IX (Lk–Jn) on 5v is the next place to look for the first.
