@@ -691,3 +691,27 @@ reference's sources disagree in a few places themselves.
   without stops or capitals and with contractions extended. The edition does not show
   interlinear placement either, so the interlinear names in Charter IV on 7r could only be
   seen on the page itself.
+
+### 8r (leaf 0016)
+
+- **Content:** the display opening of Matthew's *Breves causae*, the chapter summaries. Six
+  lines of painted capitals in a frame, with a large insular *N*. Record:
+  `data/kells/f008r_breves_causae_display.json`.
+  - Text: *Nativitas Christi in Bethlem Iudeae, magi munera offerunt et infantes
+    interficiuntur, regressio*.
+  - I took the text from the later hand at the foot and checked it against the display
+    words I can see. I didn't read the display letter by letter. Line 3 has a small added
+    letter at the top right, not read.
+- **Foot hand:** a later cursive in brown ink writes the same text out in two lines. It
+  stops at *interficiuntur* and leaves out *regressio*.
+- **Pen:** the foot hand fails the gate on both regions tried. The floor is as wide as W,
+  so there is no thick-thin contrast to fit. That fits a fine or pointed pen, but the
+  instrument doesn't show it. The display capitals are painted, not written with a nib, so
+  I didn't measure them.
+- **Observed:**
+  - A seated man holding a small two-panelled book sits in the crook of the initial.
+  - A head with knotwork comes out of the top of the frame, and a small standing figure
+    sits at the end of line 5.
+  - The six heads on 7v face this page.
+  - A stack of painted marks stands in the left margin: a hooked shape, a cross of four
+    squares, and a thin staff ending in a black block. Not explained.
