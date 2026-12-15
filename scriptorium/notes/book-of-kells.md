@@ -205,3 +205,57 @@ reference's sources disagree in a few places themselves.
   uncertain.
 - **Reading reliability:** the black numerals read well. The faded red rows mostly do
   not, at this resolution, so the checks rest on the black blocks.
+
+### 2v (leaf 0005)
+
+- **Content:** Canon II (Mt Mk Lk), first part. Readings:
+  `data/kells/f002v_canon2_readings.json`.
+  - One arch on four pillars; the four symbols in the lunette; above the arch a haloed,
+    bearded head holding two beasts.
+  - The gutter is on the right, with the stitched repair visible along it.
+- **Layout, new on this page:** three gospels, but six numeral columns. Each gospel is
+  split into two sub-columns of 25 row positions (1–25, then 26–50), side by side between
+  the same pair of pillars.
+  - Rows are level across all six sub-columns.
+  - The red/black checkerboard of five-row blocks continues. Mt and Mk run in phase with
+    each other here, and each gospel's second sub-column is out of phase with its first.
+- **Extent:** the page holds reference rows 1–52, less two, so **3r should open at
+  reference row 53** (Mt *clxxiiii*, Mk *xci*, Lk *xcuiiii*). This is a prediction to test
+  on 3r.
+- **Finding: two rows absent, between reference rows 33 and 38.**
+  - Mt positions 31–33 read *ciii cxiiii cxui*, which are reference rows 31–33.
+  - The Mk black block at positions 36–40 reads *xxxiiii xxxu xxxui xxxuiii xliiii*.
+    Those are reference rows 38–42, not 36–40.
+  - The bottom blocks agree. Mt reads *clxiiii clxuiii clxuiii clxx clxxii* and Mk reads
+    *lxxuiiii lxxxiii lxxxiii lxxxu lxxxuii*, which are rows 48–52 in both.
+  - The most economical candidates are rows 34–35. They repeat Mt 116 / Mk 25 (Mt 12:9–13,
+    Mk 2:27–3:5, the man with the withered hand) against Lk 165 (13:14–16, the crippled
+    woman) and Lk 177 (14:5–6, the ox in the pit). Row 33 has already given the direct
+    parallel, Lk 42 (6:6–11).
+  - **Not proven:** positions 34–35 are unread in every column.
+  - If confirmed, this is the third case of the same kind: one gospel's section is paired
+    with a second, thematic section of another gospel, and Kells has only the direct
+    pairing. The others are 1v rows 11–12 and 2r row 74. Duplicated rows that give a
+    direct parallel are kept throughout (rows 4–5, 7–8, 13–14, 26–27, 49–50 here).
+- **Finding: Luke is nearly empty.** Of fifty positions, only 26–30 are legible
+  (*cxluiii ccli lxxx xcuii cxlui*), plus traces of the decorated initial at position 1.
+  - On the same rows, the black blocks are crisp in Mt and Mk and show nothing in Lk,
+    even under channel and contrast enhancement. Uniform fading would not do that.
+  - A few short dark diagonals in Lk's second sub-column could be the tails of x.
+  - Whether the column was left unfinished or later lost cannot be told from this image.
+  - Matthew's second sub-column is also empty at positions 34–45, including the black
+    block that is crisp in Mark beside it. One numeral there looks yellow, near position
+    38; it reads *cxx(x)i*.
+- **Scribal detail:** Mark's last entry, *lxxxuii*, ran out of width. The scribe wrote
+  *lxxxu* and put the last two minims on the line below, rather than compressing the
+  numeral.
+- **Pen: not measured.** The broad-nib instrument (`calibration/kells/f002v_nib.py`) was
+  run on the ten black blocks, singly and pooled. Every case fails the validity gate, so
+  there is no measurement; the record is `data/kells/f002v_nib_rejected.json`.
+  - Pooled: 36 bins, rms 0.17 W against a gate of 0.09. The fitted floor (3.8 px) is close
+    to the fitted W (5.0 px), so the strokes show almost no thick-thin contrast at this
+    scale.
+  - Single blocks: at most 23 bins.
+  - The numerals are about 5 px nib at this resolution, below the 6–7.5 px where the bench
+    still holds. Tuning the crops until the gate passes would be fitting to the answer, so
+    I stopped.

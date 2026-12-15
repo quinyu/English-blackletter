@@ -1,0 +1,16 @@
+{"leaf": "0005", "folio": "2v", "table": "Canon II (Mt Mk Lk), first part",
+ "reference": "yekesys/eusebian_canons (CC BY-SA 4.0), comparison only",
+ "layout": "three gospel columns under one arch, each split into two sub-columns of 25 row positions (positions 1-25 | 26-50); rows level across all six sub-columns; blocks of five rows alternate red and black, sub-columns out of phase",
+ "positions_to_reference_rows": "positions 1-33 = reference rows 1-33; positions 36-50 = reference rows 38-52; two of reference rows 34-37 are absent (positions 34-35 unread in every column)",
+ "readings": {
+  "Mt": "1-5 red: XU (decorated initial) xxi xxxi xxxii xxxii; 6-10 black: l lxii lxii lxiii lxuii; 11-15 red: lxuiiii lxxi lxxii lxxii lxxiii; 16-20 black: lxxiiii lxxui lxxuiiii lxxx lxxxii; 21-25 red: lxxxii lxxxiii lxxxiii lxxxu lxxxu (last faint) | 26-30 black: lxxxuiii lxxxuiii xcii xciiii xciiii; 31-33 red: ciii cxiiii cxui; 34-45 blank or nearly (one numeral in yellow near position 38, read cxx(x)i); 46-50 black: clxiiii clxuiii clxuiii clxx clxxii (= reference rows 48-52)",
+  "Mk": "1 decorated initial (ui); 2-5 red, faded; 6-10 black: xli xiii xiii xuiii xu; 11-15 red, faded; 16-20 black: xluiiii lii xxuiiii xxx liii; 21-25 red, faded | 26-30 black: cxli cxli xl lxxxui lxxxui; 31-35 red, unread; 36-40 black: xxxiiii xxxu xxxui xxxuiii xliiii (= reference rows 38-42); 41-45 red, unread; 46-50 black: lxxuiiii lxxxiii lxxxiii lxxxu lxxxu|ii (the last two minims written on the line below)",
+  "Lk": "position 1: traces of a decorated initial; otherwise sub-column 1 blank even under enhancement | 26-30 black: cxluiii ccli lxxx xcuii cxlui; 31-50 blank, a few dark diagonal strokes that may be x-tails"
+ },
+ "findings": [
+  "Page holds Canon II reference rows 1-52 less two; 3r should therefore open at reference row 53 (Mt clxxiiii, Mk xci, Lk xcuiiii).",
+  "Two rows absent between reference rows 33 and 38. Most economical candidates: rows 34-35, which repeat Mt 116 / Mk 25 (Mt 12:9-13, Mk 2:27-3:5, the withered hand) against Lk 165 (13:14-16) and Lk 177 (14:5-6), after row 33 gives the direct parallel Lk 42 (6:6-11). Not proven: positions 34-35 are unread in every column.",
+  "Luke is nearly empty: of fifty positions only 26-30 are legible, and the black blocks that are crisp in Mt and Mk on the same rows show nothing in Lk. Uniform fading would not do that; unfinished or removed cannot be told from this image.",
+  "Matthew's second sub-column is empty at positions 34-45, including the black block 36-40 that is crisp in Mark on the same rows."
+ ]
+}
