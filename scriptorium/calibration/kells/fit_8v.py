@@ -32,7 +32,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from calibration import broadnib                      # noqa: E402
 from calibration.fit_textura import nelder_mead       # noqa: E402
-from calibration.kells.insular_init import INIT, BODY  # noqa: E402
+from calibration.kells.insular_init import INIT, BODY, EDGE  # noqa: E402
 from scriptorium.backends import nib                  # noqa: E402
 from scriptorium.skeleton import Stroke, sample       # noqa: E402
 from scriptorium.tools import RigidNib                # noqa: E402
@@ -41,6 +41,8 @@ ANGLE = 16.0      # pooled measurement, 8v lines (calibration/broadnib.py)
 W_PX = 9.12       # pooled nib width, px
 SCALE = 0.5       # fit resolution
 UP, DOWN = 60, 60  # crop above body top / below baseline, px
+MIN_LEN = 0.7      # a stroke keeps at least this share of its starting length
+SHRINK_PENALTY = 5.0
 
 # (line, x0, x1, glyph keys). Keys: lower-case = that letter; N R S = majuscule forms;
 # D = upright d, d = uncial (round-backed) d; s = long s.
@@ -104,13 +106,21 @@ def strokes_of(glyph, x, dy, word):
     return [[(px * u + x * u, py * u + oy) for px, py in st] for st in glyph["strokes"]]
 
 
-def raster(strokes, shape, smooth_flags=None):
+def edge_angle(pts):
+    """Page-convention angle (deg) of a stroke's chord: an edge-on nib follows it."""
+    import math
+    (x0, y0), (x1, y1) = pts[0], pts[-1]
+    return math.degrees(math.atan2(-(y1 - y0), x1 - x0))
+
+
+def raster(strokes, shape, edges=()):
     img = Image.new("L", (shape[1], shape[0]), 0)
     d = ImageDraw.Draw(img)
     tool = RigidNib(W_PX * SCALE)
     for k, pts in enumerate(strokes):
-        st = Stroke(pts, angle=[(0, ANGLE), (1, ANGLE)], smooth=len(pts) > 2)
-        for sh in nib.render(sample(st, ANGLE, 1.0), tool):
+        a = edge_angle(pts) if k in edges else ANGLE
+        st = Stroke(pts, angle=[(0, a), (1, a)], smooth=len(pts) > 2)
+        for sh in nib.render(sample(st, a, 1.0), tool):
             d.polygon(sh["points"], fill=255)
     return np.asarray(img) > 127
 
@@ -125,7 +135,8 @@ class Model:
 
     def letter_mask(self, word, i, glyph=None):
         k = word.keys[i]
-        return raster(strokes_of(glyph or self.g[k], word.xs[i], word.dy, word), word.shape)
+        g = glyph or self.g[k]
+        return raster(strokes_of(g, word.xs[i], word.dy, word), word.shape, g.get("edge", ()))
 
     def masks(self, word):
         return [self.letter_mask(word, i) for i in range(len(word.keys))]
@@ -179,11 +190,19 @@ class Model:
             out, k = [], 0
             for n in lens:
                 out.append([(v[k + 2 * j], v[k + 2 * j + 1]) for j in range(n)]); k += 2 * n
-            return {"advance": g0["advance"], "strokes": out}
+            return {"advance": g0["advance"], "strokes": out, "edge": g0.get("edge", [])}
+
+        def slen(st):
+            return sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5 for a, b in zip(st, st[1:]))
+
+        len0 = [slen(st) for st in g0["strokes"]]
 
         def loss(v):
             g = unflat(v)
-            tot = 0.0
+            # A stroke may not shrink away: the stroke structure is the model's claim, and a
+            # stroke folded into its neighbours is a deleted stroke (seen on N and uncial d).
+            tot = sum(SHRINK_PENALTY * max(0.0, MIN_LEN - slen(st) / l0)
+                      for st, l0 in zip(g["strokes"], len0) if l0 > 0)
             for w in {id(w): w for w, _ in inst}.values():
                 ms = list(cache[id(w)])
                 for j, k in enumerate(w.keys):
@@ -198,7 +217,8 @@ class Model:
 
 
 def to_glyphs(init):
-    return {k: {"advance": a, "strokes": [list(map(tuple, s)) for s in st]} for k, (a, st) in init.items()}
+    return {k: {"advance": a, "strokes": [list(map(tuple, s)) for s in st], "edge": EDGE.get(k, [])}
+            for k, (a, st) in init.items()}
 
 
 def main():

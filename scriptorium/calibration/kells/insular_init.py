@@ -24,7 +24,10 @@ INIT = {
                 [(0.8, 1.3), (2.4, 0.0), (3.6, 1.0), (3.6, 3.8), (4.4, 4.5)]]),
     "d": (4.9, [L_BOWL, [(2.5, 4.5), (3.7, 3.8), (4.2, 2.2), (3.8, 0.0), (2.8, -2.2), (1.2, -3.2)]]),
     "D": (4.9, [L_BOWL, [(3.8, 0.0), (3.8, 3.9), (4.5, 4.5)], WEDGE(3.8, -3.6), [(3.8, -3.6), (3.8, 0.2)]]),
-    "N": (4.6, [WEDGE(0.7, 0.0), [(0.7, 0.0), (0.7, 4.5)], [(0.8, 1.2), (3.6, 3.4)],
+    # N: the crossbar is a hairline from about 2/3 down the first stem to the foot of the
+    # second (8v, 9r). A 16 deg nib cannot make a hairline on that slope, so it is drawn
+    # edge-on (EDGE below): nib turned into the stroke direction, or its corner.
+    "N": (4.6, [WEDGE(0.7, 0.0), [(0.7, 0.0), (0.7, 4.5)], [(0.9, 2.9), (3.5, 4.1)],
                 WEDGE(3.7, 0.0), [(3.7, 0.0), (3.7, 4.5)]]),
     "m": (7.4, [WEDGE(0.7, 0.0), [(0.7, 0.0), (0.7, 4.5)],
                 [(0.7, 1.3), (2.0, 0.0), (3.4, 0.8), (3.5, 4.5)],
@@ -48,3 +51,7 @@ INIT = {
     "f": (4.3, [WEDGE(0.8, 0.0), [(0.8, 0.0), (0.8, 7.2)], [(0.8, 0.6), (1.8, -0.3), (3.6, 0.0)],
                 [(0.8, 2.4), (3.2, 2.4)]]),
 }
+
+# Strokes drawn edge-on (nib angle = the stroke's own direction, leaving a hairline):
+# glyph key -> stroke indices.
+EDGE = {"N": [2]}

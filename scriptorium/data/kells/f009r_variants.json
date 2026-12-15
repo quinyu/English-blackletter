@@ -1,0 +1,147 @@
+{
+ "leaf": "0018",
+ "folio": "9r",
+ "d": {
+  "columns": [
+   "word",
+   "line",
+   "next letter (# = word end)",
+   "form"
+  ],
+  "instances": [
+   [
+    "de (domo)",
+    3,
+    "e",
+    "d"
+   ],
+   [
+    "domo",
+    3,
+    "o",
+    "d"
+   ],
+   [
+    "dormi",
+    9,
+    "o",
+    "d"
+   ],
+   [
+    "demonum",
+    11,
+    "e",
+    "d"
+   ],
+   [
+    "escendens",
+    5,
+    "e",
+    "D"
+   ],
+   [
+    "(qui)dam",
+    8,
+    "a",
+    "D"
+   ],
+   [
+    "de (teloneo)",
+    13,
+    "e",
+    "D"
+   ],
+   [
+    "(qui) dicit",
+    2,
+    "i",
+    "D"
+   ],
+   [
+    "aedificata",
+    3,
+    "i",
+    "D"
+   ],
+   [
+    "medicum",
+    14,
+    "i",
+    "D"
+   ],
+   [
+    "sed (male)",
+    14,
+    "m",
+    "D"
+   ],
+   [
+    "dixit",
+    4,
+    "i",
+    "d"
+   ],
+   [
+    "dixit",
+    8,
+    "i",
+    "d"
+   ],
+   [
+    "dixit",
+    9,
+    "i",
+    "d"
+   ],
+   [
+    "quamdiu",
+    15,
+    "i",
+    "d"
+   ],
+   [
+    "surdum",
+    19,
+    "u",
+    "d"
+   ],
+   [
+    "ad (discipulis)",
+    10,
+    "d",
+    "d"
+   ],
+   [
+    "(ad) discipulis",
+    10,
+    "i",
+    "d"
+   ]
+  ],
+  "reading": "before a, e, o: uncial 4 of 7 (8v: 5 of 5). Elsewhere: upright 4 of 11 (8v: 9 of 14). The 8v pattern does not hold here. dixit has the uncial d all three times; ad dis- is written with two uncial d on both pages. Not counted: the abbreviated dne dne (line 2).",
+  "pooled_8v_9r": "before a, e, o: uncial 9 of 12; elsewhere: upright 13 of 25"
+ },
+ "s": {
+  "instances": [
+   [
+    "magister",
+    8,
+    "t",
+    "S"
+   ],
+   [
+    "est",
+    16,
+    "t",
+    "S"
+   ]
+  ],
+  "reading": "before t: round S 2 of 2 (8v: long s 4 of 5). Pooled: long s 4 of 7.",
+  "other": "iussit is spelled iusit, with one round S (line 12)"
+ },
+ "n_r": "every n and r in the words read is N and R, as on 8v",
+ "other": [
+  "two holes in the parchment (line 2 above dne; left of lines 11-12) are written around",
+  "the left margin strip in the scan is the edge of the facing page 8v"
+ ]
+}

@@ -1,0 +1,189 @@
+"""Fit the Kells main-hand skeletons on several text pages at once.
+
+Same model and honesty rules as fit_8v.py (whose Word/Model this reuses): nib fixed at
+the instrument's measurement, skeletons fitted on TRAIN words, TEST words only placed.
+Pages and their word lists are in PAGES; each page's TRAIN is its upper lines and its
+TEST its lower lines, so the test words are never seen by the shape fit.
+
+    python calibration/kells/fit_kells.py OUT.json [--rounds 3] [--start FIT.json]
+           [--eval-only FIT.json]
+
+--eval-only scores a saved fit on every page's TEST words (placements only, and composed
+from measured advances) without refitting: used to ask whether a fit on one page
+transfers to another.
+"""
+from __future__ import annotations
+import argparse
+import json
+import pathlib
+import sys
+import time
+
+import numpy as np
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from calibration.kells import fit_8v as F   # noqa: E402
+from calibration.kells import eval_8v as E  # noqa: E402
+
+FULL = pathlib.Path("/home/user/kells/full")   # archive.org leaves, not in the repo
+
+TRAIN_9R = [
+    (1, 470, 768, "afalSiS"), (1, 1416, 1796, "iNRegNum"), (2, 849, 1330, "quiDicitmihi"),
+    (3, 878, 1323, "aeDificata"), (4, 1814, 2122, "dixit"), (5, 488, 887, "eSceNDeNS"),
+    (5, 1469, 1872, "lepRoSum"), (6, 562, 894, "pueRum"), (6, 925, 1390, "ceNtoRioNiS"),
+    (6, 1930, 2137, "fecit"), (7, 575, 880, "SocRum"), (7, 1128, 1536, "afebRibuS"),
+    (8, 698, 836, "Dam"), (8, 908, 1162, "dixit"), (8, 1175, 1564, "magiSteR"),
+    (9, 462, 679, "dixit"), (9, 865, 1284, "SequeReme"), (9, 1883, 2124, "doRmi"),
+    (10, 614, 969, "excitatuR"), (10, 999, 1471, "addiScipuliS"),
+]
+TEST_9R = [
+    (11, 834, 1370, "geRaSeNoRum"), (11, 1405, 1733, "legioNem"), (12, 679, 1178, "paRaliticum"),
+    (12, 1206, 1401, "iuSit"), (12, 1598, 1959, "cumlecto"), (12, 1982, 2109, "Suo"),
+    (14, 799, 975, "SaNi"), (14, 988, 1346, "meDicum"), (14, 1374, 1730, "SeDmale"),
+    (14, 1817, 2104, "habeNteS"), (15, 954, 1108, "filii"), (15, 1138, 1403, "SpoNSi"),
+    (15, 1429, 1807, "quamdiu"), (15, 1839, 2118, "cumilliS"), (16, 444, 596, "eSt"),
+    (16, 612, 963, "SpoNSuS"), (17, 574, 827, "mulieR"), (17, 854, 1270, "apRofluuio"),
+    (17, 1299, 1692, "SaNguiNiS"), (17, 1716, 2047, "cuRatuR"), (18, 439, 587, "peS"),
+    (18, 618, 922, "amoRte"), (18, 982, 1428, "SuScitatuR"), (19, 567, 828, "caeciS"),
+    (19, 855, 1123, "oculoS"), (19, 1142, 1390, "apeRuit"),
+]
+PAGES = {
+    "8v": ("p0017.jpg", "data/kells/f008v_lines.json", F.TRAIN, F.TEST),
+    "9r": ("p0018.jpg", "data/kells/f009r_lines.json", TRAIN_9R, TEST_9R),
+}
+
+
+def load_words(pages, which):
+    out = []
+    for name in pages:
+        img, lines, train, test = PAGES[name]
+        page = np.asarray(Image.open(FULL / img).convert("RGB"))
+        ln = json.load(open(ROOT / lines))
+        for w in (train if which == "train" else test):
+            wd = F.Word(page, ln, *w)
+            wd.page = name
+            out.append(wd)
+    return out
+
+
+def key(w):
+    return f"{w.page}:{w.line}:{w.keys}"
+
+
+def glyphs_of(fit):
+    return {k: {"advance": v["advance"], "strokes": [list(map(tuple, s)) for s in v["strokes"]],
+                "edge": v.get("edge", v.get("edge_strokes", []))} for k, v in fit["glyphs"].items()}
+
+
+def advances(placements, glyphs):
+    from collections import defaultdict
+    gaps = defaultdict(list)
+    for k, pl in placements.items():
+        keys = k.split(":")[-1]
+        for i in range(len(keys) - 1):
+            gaps[keys[i]].append(pl["xs"][i + 1] - pl["xs"][i])
+    return ({g: float(np.median(gaps[g])) if gaps[g] else glyphs[g]["advance"] for g in glyphs},
+            {g: len(gaps[g]) for g in glyphs})
+
+
+def score_test(m, test, adv):
+    placed, composed = {}, {}
+    for w in test:
+        if any(k not in m.g for k in w.keys):
+            continue
+        w.init_x(m.g); w.dy = 0.0
+        placed[key(w)] = round(m.fit_placement(w), 4)
+        composed[key(w)] = round(E.composed_iou(m, w, adv), 4)
+    return placed, composed
+
+
+def summary(d):
+    by = {}
+    for k, v in d.items():
+        by.setdefault(k.split(":")[0], []).append(v)
+    return {p: round(float(np.mean(v)), 4) for p, v in by.items()}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out")
+    ap.add_argument("--pages", default="8v,9r")
+    ap.add_argument("--rounds", type=int, default=3)
+    ap.add_argument("--eval-only")
+    a = ap.parse_args()
+    pages = a.pages.split(",")
+    test = load_words(pages, "test")
+    t0 = time.time()
+    if a.eval_only:
+        fit = json.load(open(a.eval_only))
+        g = glyphs_of(fit)
+        adv = {k: v.get("measured_advance", v["advance"]) for k, v in fit["glyphs"].items()}
+        m = F.Model(g)
+        placed, composed = score_test(m, test, adv)
+        res = {"fit": a.eval_only, "placed": placed, "composed": composed,
+               "placed_mean": summary(placed), "composed_mean": summary(composed)}
+        print(json.dumps({k: res[k] for k in ("placed_mean", "composed_mean")}))
+        json.dump(res, open(a.out, "w"), indent=1)
+        return
+    train = load_words(pages, "train")
+    base = F.Model(F.to_glyphs(F.INIT))
+    for w in train:
+        w.init_x(base.g); w.dy = 0.0
+        base.fit_placement(w)
+    adv0, _ = advances({key(w): {"xs": w.xs} for w in train}, base.g)
+    b_placed, b_comp = score_test(base, test, adv0)
+    print("unfitted test placed", summary(b_placed), "composed", summary(b_comp), f"{time.time()-t0:.0f}s", flush=True)
+    m = F.Model(F.to_glyphs(F.INIT))
+    for w in train:
+        w.init_x(m.g); w.dy = 0.0
+        m.fit_placement(w)
+    keys = sorted({k for w in train for k in w.keys})
+    for r in range(a.rounds):
+        for k in keys:
+            m.fit_glyph(k, train, iters=250, step=0.3 * 0.6 ** r)
+        tr = [m.fit_placement(w, passes=2) for w in train]
+        print(f"round {r}: train IoU {np.mean(tr):.4f} {time.time()-t0:.0f}s", flush=True)
+    tr_scores = {key(w): round(m.score(w), 4) for w in train}
+    pl_train = {key(w): {"x0": w.x0, "xs": [round(x, 2) for x in w.xs], "dy": round(w.dy, 2)} for w in train}
+    adv, n_adv = advances(pl_train, m.g)
+    placed, composed = score_test(m, test, adv)
+    print("fitted test placed", summary(placed), "composed", summary(composed), flush=True)
+    angle_check = {}
+    for ang in [6.0, 11.0, 16.0, 21.0, 26.0]:
+        F.ANGLE = ang
+        mm = F.Model(m.g)
+        angle_check[str(ang)] = summary({key(w): E.composed_iou(mm, w, adv) for w in test
+                                         if all(k in mm.g for k in w.keys)})
+        print("angle", ang, angle_check[str(ang)], flush=True)
+    F.ANGLE = 16.0
+    n_inst = {k: sum(w.keys.count(k) for w in train) for k in m.g}
+    out = {
+        "source": "Book of Kells main hand, fols " + ", ".join(pages) + " (archive.org leaves)",
+        "units": "nib widths; y down; body y=0..%s" % F.BODY,
+        "nib": {"angle_deg": F.ANGLE, "width_px": F.W_PX,
+                "source": "broadnib: 8v pooled 16.0 deg / 9.12 px, 9r pooled 16.5 deg / 9.24 px"},
+        "body_nibs": F.BODY,
+        "glyphs": {k: {"advance": v["advance"], "measured_advance": round(adv[k], 3),
+                       "advance_instances": n_adv[k], "train_instances": n_inst[k],
+                       "edge_strokes": v.get("edge", []),
+                       "strokes": [[[round(x, 3), round(y, 3)] for x, y in s] for s in v["strokes"]]}
+                   for k, v in m.g.items()},
+        "checks": {
+            "pages": pages,
+            "train_words": {p: PAGES[p][2] for p in pages}, "test_words": {p: PAGES[p][3] for p in pages},
+            "iou_train": tr_scores,
+            "iou_test_unfitted_placed": b_placed, "iou_test_unfitted_composed": b_comp,
+            "iou_test_placed": placed, "iou_test_composed": composed,
+            "means": {"unfitted_placed": summary(b_placed), "unfitted_composed": summary(b_comp),
+                      "placed": summary(placed), "composed": summary(composed)},
+            "composed_mean_by_angle": angle_check,
+            "placements_train": pl_train,
+        },
+    }
+    json.dump(out, open(a.out, "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()

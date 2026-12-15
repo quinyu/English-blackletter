@@ -776,3 +776,57 @@ Kells text hand. Records: `data/kells/f008v_nib.json`, `data/kells/f008v_variant
 - **In the engine:** `scriptorium.glyphs.insular` (variant rules in `keys_for`), hand
   `latin_insular_majuscule`, specimen `examples/kells_8v.py` → `kells_8v.svg/png` (engine
   output only, no manuscript pixels), tests `tests/test_kells_8v.py`.
+
+### 9r (leaf 0018): the same hand, the variant rules revised, the glyph fit extended
+
+Records: `data/kells/f009r_nib.json`, `data/kells/f009r_variants.json`; the hand file
+`data/hands/kells_8v_majuscule.json` is now fitted on 8v and 9r together
+(`calibration/kells/fit_kells.py`); word boxes from `calibration/kells/word_boxes.py`,
+which reproduces the 8v boxes exactly.
+
+- **Content:** *Breves causae* continued, 19 lines, from *a falsis profetis … in regnum
+  caelorum* to *Ubi caecis oculos aperuit et surdum*. Two holes in the parchment are
+  written around. The strip in the left margin of the scan is the edge of 8v: it reads
+  *pi*, *ihs*, *&*, the line ends of 8v lines 2–4.
+- **Pen:** 19 of 19 lines valid, 12.0–20.0° (mean 16.0°, sd 2.1°); pooled 16.5°, W 9.24
+  px. 8v pooled 16.0°, W 9.12 px. Same pen setting.
+- **The 8v variant pattern does not hold here:**
+  - d before a, e, o: uncial 4 of 7 (8v: 5 of 5). *escendens* and *de (teloneo)* have the
+    upright d before e, *(qui)dam* before a.
+  - d elsewhere: upright 4 of 11 (8v: 9 of 14). *dixit* has the uncial d all three times.
+    *ad dis-* is written with two uncial d on both pages.
+  - Long s before t: 0 of 2 (*magister*, *est*); 8v: 4 of 5.
+  - Pooled over both pages: uncial d before a/e/o 9 of 12, upright elsewhere 13 of 25,
+    long s before t 4 of 7. These are tendencies with free variation, not rules. The
+    engine (`insular.keys_for`) now picks by these frequencies: `majority` (default) or
+    `sample` (seeded draws), replacing the 8v-only rules.
+  - n and r: always N and R, as on 8v. *iussit* is spelled *iusit*.
+- **Transfer check:** the 8v-only glyphs, unchanged, on 9r's lines 11–19: placed IoU
+  0.650, composed 0.493 (on 8v's own held-out lines: 0.644 / 0.511). The model is not
+  tied to one page.
+- **Combined fit** (train: 8v lines 1–9 + 9r lines 1–10; test: 8v lines 10–19 + 9r lines
+  11–19, 38 words):
+
+  | test IoU, mean | 8v | 9r |
+  |---|---|---|
+  | unfitted, placed | 0.565 | 0.551 |
+  | unfitted, composed | 0.470 | 0.446 |
+  | fitted, placed | 0.661 | 0.668 |
+  | fitted, composed | 0.530 | 0.528 |
+
+  - 8v's composed score rose from 0.511 (8v-only fit) to 0.530 with 9r's words added.
+  - Training instances now: f, g, h, b 4 each; x 6; q 3; z and long s 1 each.
+  - Angle check still flat: composed IoU varies by at most 0.009 from 6° to 26°.
+- **A defect found and fixed: strokes collapsing.** The first combined fit scored well
+  but drew N as two minims and the uncial d without its ascender: IoU alone lets a stroke
+  hide inside its neighbours, which deletes it. Two changes:
+  - A stroke may not shrink below 70% of its starting length (`MIN_LEN`).
+  - **The N crossbar is a hairline,** from about two-thirds down the first stem to the
+    foot of the second, faint enough in some N to vanish in the scan. A 16° nib cannot
+    make a hairline on that slope, so it is drawn edge-on: the nib turned into the stroke,
+    or its corner. My starting skeleton had a thick diagonal higher up, which is wrong.
+    The engine now has edge-on strokes (`edge_strokes` in the hand file).
+  - The constrained fit costs 0.01 placed and nothing composed, and the letters are
+    letters again.
+- **Still weak:** g and h look doubtful in the specimen; *Et*, the nomina-sacra strokes
+  and the line-end extensions are not modelled.

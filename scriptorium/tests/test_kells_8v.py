@@ -14,19 +14,29 @@ if not insular.DATA.exists():
     pytest.skip("hand file not fitted yet", allow_module_level=True)
 
 
-def test_variant_rules():
+def test_variant_choice():
     assert insular.keys_for("dominis") == ["d", "o", "m", "i", "N", "i", "S"]
-    assert insular.keys_for("diebus") == ["D", "i", "e", "b", "u", "S"]
-    assert insular.keys_for("potest") == ["p", "o", "t", "e", "s", "t"]
-    assert insular.keys_for("seruire", rules=False) == ["S", "e", "R", "u", "i", "R", "e"]
+    assert insular.keys_for("diebus") == ["D", "i", "e", "b", "u", "S"]      # 12/25 < half
+    assert insular.keys_for("potest") == ["p", "o", "t", "e", "s", "t"]      # 4/7 > half
+    assert insular.keys_for("seruire", mode="none") == ["S", "e", "R", "u", "i", "R", "e"]
+    draws = [insular.keys_for("de", mode="sample", seed=s)[0] for s in range(400)]
+    assert 0.6 < draws.count("d") / 400 < 0.9                                # 9/12 = 0.75
 
 
 def test_fit_carries_over_to_held_out_words():
-    c = insular.load()["checks"]
-    assert c["iou_test_mean"] > c["iou_test_unfitted_mean"]
-    # the measured nib angle should not be beaten by a clearly different one
-    by = {float(k): v for k, v in c["iou_test_composed_mean_by_angle"].items()}
-    assert max(by.values()) - by[16.0] < 0.01
+    m = insular.load()["checks"]["means"]
+    for page in m["placed"]:
+        assert m["placed"][page] > m["unfitted_placed"][page]
+        assert m["composed"][page] > m["unfitted_composed"][page]
+
+
+def test_angle_check_is_recorded_as_flat():
+    # The composed IoU barely moves with the nib angle: the angle comes from the
+    # instrument, not from this fit. Guard that the record says so.
+    by = insular.load()["checks"]["composed_mean_by_angle"]
+    for page in by["16.0"]:
+        vals = [v[page] for v in by.values()]
+        assert max(vals) - by["16.0"][page] < 0.01
 
 
 def test_every_glyph_renders():

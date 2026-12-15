@@ -1,4 +1,4 @@
-"""Kells 8v main hand from the fitted skeletons. Run: python examples/kells_8v.py
+"""Kells main hand (8v, 9r) from the fitted skeletons. Run: python examples/kells_8v.py
 
 Writes kells_8v.svg (and kells_8v.png if Pillow is present): every fitted letter form,
 then the TEST words of the fit composed from the skeletons and the measured spacing.
@@ -10,7 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from scriptorium.backends import nib
 from scriptorium.glyphs import insular
-from scriptorium.skeleton import sample
+from scriptorium.skeleton import Stroke, sample
 from scriptorium.svg import to_svg
 from scriptorium.tools import RigidNib
 
@@ -26,10 +26,10 @@ for k in order:
     if k not in d["glyphs"]:
         continue
     g = d["glyphs"][k]
-    for st in g["strokes"]:
+    for i, st in enumerate(g["strokes"]):
         pts = [(x + px * U, y + py * U) for px, py in st]
-        from scriptorium.skeleton import Stroke
-        shapes += nib.render(sample(Stroke(pts, angle=[(0, ang)] * 2, smooth=len(pts) > 2), ang, 0.4), tool)
+        a = insular.edge_angle(pts) if i in g.get("edge_strokes", []) else ang
+        shapes += nib.render(sample(Stroke(pts, angle=[(0, a)] * 2, smooth=len(pts) > 2), a, 0.4), tool)
     labels.append((x, y + 11 * U, k))
     x += (g["measured_advance"] + 3.0) * U
     if x > 860:
@@ -46,7 +46,7 @@ for w in words:
     if x > 760:
         x, y = 30.0, y + 110
 labels.append((30, y + 90, f"Kells 8v main hand: nib {ang:g} deg, body {d['body_nibs']} nib widths; "
-                           "skeletons fitted on lines 1-9, words above composed for lines 10-19"))
+                           "skeletons fitted on the upper lines of 8v and 9r; words above are from their lower lines, composed"))
 H = y + 110
 root = pathlib.Path(__file__).resolve().parents[1]
 (root / "kells_8v.svg").write_text(to_svg(shapes, 960, H, labels))
