@@ -1233,3 +1233,57 @@ page they are 0.6–0.8 nib widths thick: a fixed 16° pen cannot make them, so 
 turns through the bowl or the bowl is more tilted than drawn; (2) the sampled diagonals
 wave, where the page's is straight: the per-point spread includes fitting noise, and a
 straight stroke should be stated as straight (two or three points), not left to the fit.
+
+### The Et's weight: measured, not a pen turn (follow-up to the two faults above)
+
+**Is the thick bowl a turned pen?** `calibration/kells/weight_map.py` takes each letter's
+page skeleton, reads the ink width at every skeleton pixel, and subtracts the width the
+page's pooled pen (angle, W, floor from the broad-nib instrument) would make in that
+direction. The ownership mask that decides which pixels belong to the letter is drawn with
+the page pen and the floor, never with the glyph's own weight. Medians of the residual, in
+nib widths, on the training words of the four pages:
+
+| glyph | instances | residual median | share ≥ 0.15 heavier |
+|---|---|---|---|
+| & | 8 | +0.150 | 50% |
+| o | 39 | −0.007 | 15% |
+| e | 77 | +0.014 | 24% |
+| a | 67 | +0.006 | 21% |
+| c | 23 | +0.011 | 22% |
+
+The plain bowls (o, c, e, a) match the pen; half the Et's skeleton is 0.15 nib widths or
+more heavier than the pen predicts. Fitted to the Et's own pixels, the instrument's
+one-angle model (a fixed pen, no turn) passes its gate (36 direction bins, rms 7% of W) and
+gives, in page nib widths:
+
+| glyph | angle | W | floor | rms / W |
+|---|---|---|---|---|
+| & | 12.0° | 1.19 | 0.33 | 0.072 |
+| o | 12.5° | 0.99 | 0.10 | 0.076 |
+| e | 13.5° | 1.03 | 0.14 | 0.078 |
+| a | 12.5° | 1.01 | 0.19 | 0.061 |
+
+(Rerun with the floor-pen ownership mask; the first run, with the bare pen, gave the Et
+11.5°, 1.19, 0.34, the values stored. Every glyph alike reads 2.5–4° flatter than the page
+pool of 16°; I have not traced why.) The Et
+has the same pen angle as the round letters; what differs is a mark about a fifth wider
+and a floor twice to three times as heavy. A fixed pen with more weight explains the thick
+top and bottom of the bowl, and it fits as well as o does, so a turned pen is not needed.
+Pressure or a fuller pen-load would both do it; the ink cannot tell which. The weight is
+stored per glyph (`WEIGHT` in `calibration/kells/insular_init.py`) and used by the fitter
+and the renderers. It is measured, not fitted.
+
+**The hairline floor.** The instrument's model is w(h) = √((W sin(h−a))² + f²). The
+renderer's rigid pen had no floor, so every hand-wide hairline came out too thin. The pen
+is now a segment of W−f, swelled by a disc of diameter f (`RigidNib(..., flex=f)`). Its
+width (W−f)|sin| + f stays within 0.1 W of the instrument's curve
+(`tests/test_pen_floor.py`). Floors per page: 8v 1.777 px, 9r 1.806, 9v 1.422,
+10r 1.976 (0.15–0.21 W). On the fit13 shapes, the floor alone lifts test composed IoU from
+0.548/0.545/0.547/0.539 to 0.553/0.549/0.558/0.541 (8v/9r/9v/10r).
+
+**The waving diagonal.** The t-stem is now three points (entry bend, then straight). The
+per-instance refits give a middle-point deviation from the chord of ≤ 0.15 nib widths, and
+an entry bend of 0.34 (sd 0.11). `et_instances.py` now refits each instance twice from
+starts perturbed by 0.15 nib widths. The spread between those refits is the fitting noise.
+The scribe's variation is the measured covariance minus that noise (eigenvalues clipped at
+zero), and the sixteen sample Ets are drawn from that.

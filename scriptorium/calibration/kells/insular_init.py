@@ -111,8 +111,10 @@ INIT = {
 
 # Measured weight of a sign written heavier than the text (calibration/kells/weight_map.py:
 # the broadnib instrument fitted on the sign's own skeleton pixels, in page nib widths). The
-# Et on 10r (8 instances, 1783 px): angle 11.5, nib 1.19, floor 0.34; the text's round
-# letters at the same time: o 0.99 / 0.10, e 1.03 / 0.13, a 1.01 / 0.19 (angles 12.5-13).
+# Et in the training words (8 instances, 1783 px): angle 11.5, nib 1.19, floor 0.34; the text's
+# round letters at the same time: o 0.99 / 0.10, e 1.03 / 0.13, a 1.01 / 0.19 (angles
+# 12.5-13). Rerun with the floor pen as ownership mask: & 12.0 / 1.19 / 0.33, o 12.5 / 0.99
+# / 0.10; all four pass the instrument's gate (36 bins, rms 6-8% of W).
 # Same angle, broader mark: more ink or pressure on the same pen, not a turned pen. Fixed
 # from the measurement, like the nib angle; not fitted.
 WEIGHT = {"&": {"width_nibs": 1.19, "floor_nibs": 0.34}}
