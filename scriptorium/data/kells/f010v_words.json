@@ -1,7 +1,7 @@
 {
 "leaf_image": "p0021.jpg",
 "folio": "10v",
-"about": "Word boxes for the glyph fit (calibration/kells/fit_kells.py): ink-gap segments of each line's body band (calibration/kells/word_boxes.py), read with the text. keys: lower case = that letter; N R S majuscule forms; n the minuscule n (new on 10v, beside N); D upright d, d uncial d; & the Et sign (the word et only); % e joined to t; $ the st ligature. train = upper lines (the shape fit), test = lower lines (never seen by it). A note marks a box trimmed by hand. Left out: coloured initials and the Et initials, boxes with the ihs abbreviation bar, tolla(t) with its subscript t, moyse (no y glyph), boxes merged with rosettes or fillers, words whose letters are not read with confidence (&oculo, erratica, the n of nouissimi on line 16).",
+"about": "Word boxes for the glyph fit (calibration/kells/fit_kells.py): ink-gap segments of each line's body band (calibration/kells/word_boxes.py), read with the text. keys: lower case = that letter; N R S majuscule forms; n the minuscule n (new on 10v, beside N); D upright d, d uncial d; & the Et sign (the word et, and word-final -et on 10v: appar&, seder&); % e joined to t; $ the st ligature. train = upper lines (the shape fit), test = lower lines (never seen by it). A note marks a box trimmed by hand. Left out: coloured initials and the Et initials, boxes with the ihs abbreviation bar, tolla(t) with its subscript t, moyse (no y glyph), boxes merged with rosettes or fillers, words whose letters are not read with confidence (the turn-in &ciculo, erratica, the n of nouissimi on line 16).",
 "train": [
 {
 "line": 1,
@@ -56,9 +56,9 @@
 {
 "line": 3,
 "x0": 1817,
-"x1": 2140,
-"keys": "appaRe",
-"note": "x1 trimmed by hand 2165->2140: the long word-end tongue or tail"
+"x1": 2165,
+"keys": "appaR&",
+"note": "appar&: the word ends in the Et sign (the user's reading); x1 left at the ink gap, the run-out is the Et's crossbar"
 },
 {
 "line": 4,
@@ -226,7 +226,8 @@
 "line": 13,
 "x0": 1298,
 "x1": 1559,
-"keys": "Dimitta"
+"keys": "Dimita",
+"note": "dimita (the user's reading; first read dimitta, the a's first lobe taken for a t)"
 },
 {
 "line": 13,
@@ -305,9 +306,9 @@
 {
 "line": 19,
 "x0": 779,
-"x1": 1040,
-"keys": "SeDeRe",
-"note": "x1 trimmed by hand 1124->1040: the long word-end tongue or tail"
+"x1": 1124,
+"keys": "SeDeR&",
+"note": "seder&: the word ends in the Et sign (the user's reading); x1 left at the ink gap, the run-out is the Et's crossbar"
 },
 {
 "line": 19,

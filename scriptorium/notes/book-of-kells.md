@@ -1369,7 +1369,7 @@ Records: `data/kells/f010v_lines.json` (`page_lines.py`), `f010v_nib.json`,
     I do not call which pen this is. (On 8v–10r they agreed in direction.)
 - **Turn-ins (the overflow carried up):** five short lines end with a coloured spray and
   :· followed by the end of the line *below*: line 5's *qui fuit in ore* follows line
-  6's *de statere* (line 7 then begins *piscis*); line 7's *de et oculo eruendo*
+  6's *de statere* (line 7 then begins *piscis*); line 7's *de et ciculo eruendo* (the user's reading)
   completes line 8's *pe-*; line 9's *ter alteri* completes line 10's *al-*; line 12's
   *bus* completes line 13's *spadoni-*; line 16's *e* completes line 17's *caen-*. This
   looks like the device Irish scribes call "turn in the path" (text carried up into the
@@ -1396,24 +1396,22 @@ Records: `data/kells/f010v_lines.json` (`page_lines.py`), `f010v_nib.json`,
 - **st:** the ligature in *post* and *statere* (pooled 11 of 15). Every other s is round,
   including both s of *nouissimi* and *assinae*.
 - **The word et is the Et sign 15 of 15** (10r and 10v together 28 of 28). In-word e+t: *petro*,
-  joined (`%`).
-- **The long e-tongue at word end** is a habit throughout: *uenire, me, appare-, ore,
-  reddere, statere, humilitate, correptione, debere, sedere, assinae*.
+  joined (`%`). **Word-final -et is the Et sign too:** *appar&* (line 3) and *seder&* (line
+  19), the user's reading. See "10v readings corrected" below.
+- **The long e-tongue at word end** is a habit throughout: *uenire, me, ore, reddere,
+  statere, humilitate, correptione, debere, assinae*. (~~*appare-, sedere-*~~ end in the
+  Et sign.)
 - **Readings** (letters as written):
   - line 3 *moyse* with the insular y;
   - line 9 *Et de oue erratica*;
   - line 14 *De dite quod deficele intrabit in regnum*: *dite* from *dis, ditis*, the contracted
     *diues*, so nothing is missing; *deficele* for *difficile*;
-  - line 17 *De filus zebedei et primis ac cubitas caen|e*: *filus* for *filiis*,
+  - line 17 *De filis zebedei et primis ac cubitas caen|e* (*filis*: the user's reading; I
+    had *filus*),
     *accubitas* for *accubitis*, *caene* for *cenae*;
   - line 19 *assinae*, double s.
-  - **Open:**
-    - Line 3 *appare-* and line 19 *sedere-* end in a long-tongued e where *apparet* and
-      *sederet* are expected. Either the t was dropped, or the drawn-out tongue stands
-      for it.
-    - Line 13 *dimitta*: *dimitti* is expected.
-    - Line 7: the letter after the Et looks like an insular a (*aculo*); I read *oculo*
-      from the sense.
+  - ~~Open~~ settled by the user (below): line 3 *appar&*, line 19 *seder&*, line 13
+    *dimita*, line 7 *ciculo*.
 
 #### fit17: 10v in the fit, the minuscule n modelled
 
@@ -1493,3 +1491,29 @@ dryness (flying white, 飛白), entry press and exit lift all record which way t
 and so do overlaps. There, stroke order and direction become measurable from the page. The
 shared skeleton already keeps points in writing order. The brush renderer will need a
 reservoir that depletes along the path.
+
+#### 10v readings corrected (the user's readings)
+
+The user read the four open passages; each checked on 3× crops of the leaf.
+
+- **Line 3 *appar&*, line 19 *seder&*.** The last letter is the Et sign: the 6-shaped bowl,
+  the diagonal stem, and the crossbar running out to the right. I had read the crossbar as
+  a long e-tongue, and the sign as an e.
+  - So on 10v the Et sign also writes **word-final -et**, not only the word *et*.
+  - Inside a word, e+t stays the joined e (*petro*), as before.
+  - This narrows the rule from 10r ("the word et only"): the sign does not stand for e+t
+    inside a word, but it does at the end of these two.
+- **Line 13 *dimita*** (I had *dimitta*), and **line 7 *ciculo*** (I had *aculo*, then
+  guessed *oculo*). The user derives *ciculo* from *cieo, ciere* or *cio, cire*, "to move,
+  set in motion". Both are the same confusion, in opposite directions: the insular a, two
+  c-like lobes, against t+a in one place and c+i in the other. **Rule for later pages:** at
+  every a, check for a separate i or t stem before reading it.
+- **Line 17 *filis*** (I had *filus*): the l and i run together.
+- **Records changed:**
+  - `f010v_variants.json`: the readings, a `word_final_et` list, the e-tongue list, d
+    instance *dimita*.
+  - `f010v_words.json`: *appar&* (train) and *seder&* (test), both with x1 back at the
+    ink gap, because the run-out is the Et's crossbar and not a tongue to trim. *Dimita*
+    (test).
+- **Refit:** *appar&* is a training word, so fit17 learned from one wrong key. It is
+  refitted as fit18.

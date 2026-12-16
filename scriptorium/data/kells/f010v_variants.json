@@ -112,7 +112,7 @@
     "d"
    ],
    [
-    "dimitta",
+    "dimita",
     13,
     "i",
     "D"
@@ -209,6 +209,19 @@
      "%"
     ]
    ]
+  },
+  "word_final_et": {
+   "instances": [
+    [
+     3,
+     "appar&"
+    ],
+    [
+     19,
+     "seder&"
+    ]
+   ],
+   "reading": "apparet and sederet end in the Et sign (the user's reading, confirmed on 3x crops: the 6-shaped bowl, the diagonal stem, and the crossbar running out to the right). I had read the crossbar as a long e-tongue. Inside words e+t is the joined e (%), as in petro; at the end of these two words it is the Et sign."
   }
  },
  "n_r": {
@@ -320,9 +333,9 @@
  "y": {
   "line 3": "moyse with the insular y (its first stroke curved)."
  },
- "e_tongue": "A long hairline e-tongue drawn out into the space after a word is a habit at word end: uenire (1), me (2), appare- (3), ore (5), reddere, statere (6), humilitate (8), correptione (10), debere (13), sedere (19), assinae (19).",
+ "e_tongue": "A long hairline e-tongue drawn out into the space after a word is a habit at word end: uenire (1), me (2), ore (5), reddere, statere (6), humilitate (8), correptione (10), debere (13), assinae (19). (appar& and seder&, first listed here, end in the Et sign.)",
  "turn_ins": {
-  "reading": "Five short lines carry the overflow of the line below, after a coloured spray and :· (the text then reads on from the line below). Each completes the next line: line 5's qui fuit in ore follows line 6's de statere (and line 7 begins piscis); line 7's de et oculo eruendo completes line 8's pe-; line 9's ter alteri completes line 10's al-; line 12's bus completes line 13's spadoni-; line 16's e completes line 17's caen-. The rest of each short line is filled with rosettes, sprays or a coloured filler (lines 2, 5, 7, 9, 12, 15, 16).",
+  "reading": "Five short lines carry the overflow of the line below, after a coloured spray and :· (the text then reads on from the line below). Each completes the next line: line 5's qui fuit in ore follows line 6's de statere (and line 7 begins piscis); line 7's de et ciculo eruendo completes line 8's pe-; line 9's ter alteri completes line 10's al-; line 12's bus completes line 13's spadoni-; line 16's e completes line 17's caen-. The rest of each short line is filled with rosettes, sprays or a coloured filler (lines 2, 5, 7, 9, 12, 15, 16).",
   "instances": [
    [
     5,
@@ -332,7 +345,7 @@
    [
     7,
     8,
-    "de et oculo eruendo"
+    "de et ciculo eruendo"
    ],
    [
     9,
@@ -353,12 +366,13 @@
  },
  "readings": {
   "line 1": "Ubi dicit ihs siquis uult post me uenire tolla(t), t subscript",
-  "line 3": "appare- with a long e-tongue at line end where apparet is expected; line 2 does not continue it. Open: the user's reading asked.",
-  "line 7": "turn-in de et oculo eruendo: the letter after the Et sign looks like an insular a (aculo); read oculo from sense (de manu et pede et oculo eruendo, Mt 18:8-9).",
+  "line 3": "appar& (the user's reading): apparet with word-final -et as the Et sign. First read appare- with a long e-tongue.",
+  "line 7": "turn-in de & ciculo eruendo (the user's reading: ciculo, from cieo/ciere or cio/cire, to move, set in motion). I had read the ci as an insular a (aculo) and then guessed oculo from Mt 18:9.",
   "line 9": "Et de oue erratica",
-  "line 13": "dimitta, where dimitti or dimittere is expected; open.",
+  "line 13": "dimita (the user's reading), where dimitti or dimittere is expected. I had read dimitta: the insular a's first lobe taken for a second t.",
   "line 14": "De dite quod deficele intrabit in regnum: dite from dis, ditis, the contracted form of diues; deficele for difficile.",
-  "line 17": "De filus zebedei et primis ac cubitas caen|e: filus for filiis, accubitas for accubitis, caene (turn-in e on line 16) for cenae.",
-  "line 19": "et cum ihs sedere- super pullum assinae: sedere with a long e-tongue where sederet is expected; assinae with ss for asinae."
+  "line 17": "De filis zebedei et primis ac cubitas caen|e (filis: the user's reading; I had read filus, the l and i run together); accubitas for accubitis, caene (turn-in e on line 16) for cenae.",
+  "line 19": "et cum ihs seder& super pullum assinae: seder& (the user's reading) with word-final -et as the Et sign; assinae with ss for asinae.",
+  "a_ci_confusion": "Two of my misreadings are one confusion in opposite directions: the insular a (two c-like lobes) read as t+a in dimita, and c+i read as a in ciculo."
  }
 }
