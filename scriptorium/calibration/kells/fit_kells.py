@@ -109,6 +109,9 @@ PAGES = {
     "9v": ("p0019.jpg", "data/kells/f009v_lines.json", TRAIN_9V, TEST_9V, 10.60),
     "10r": ("p0020.jpg", "data/kells/f010r_lines.json", TRAIN_10R, TEST_10R, 9.33),
 }
+# Hairline floor px per page, from the same broadnib pooled measurement as the nib width
+# (data/kells/f0*_nib.json): 0.195, 0.195, 0.134 and 0.212 of the nib width.
+FLOOR_PX = {"8v": 1.777, "9r": 1.806, "9v": 1.422, "10r": 1.976}
 
 
 def load_words(pages, which):
@@ -121,6 +124,7 @@ def load_words(pages, which):
             wd = F.Word(page, ln, *w)
             wd.page = name
             wd.nib_px = nib_px
+            wd.floor_px = FLOOR_PX[name]
             out.append(wd)
     return out
 
@@ -131,7 +135,8 @@ def key(w):
 
 def glyphs_of(fit):
     return {k: {"advance": v["advance"], "strokes": [list(map(tuple, s)) for s in v["strokes"]],
-                "edge": v.get("edge", v.get("edge_strokes", []))} for k, v in fit["glyphs"].items()}
+                "edge": v.get("edge", v.get("edge_strokes", [])), "weight": v.get("weight")}
+            for k, v in fit["glyphs"].items()}
 
 
 def advances(placements, glyphs):
@@ -169,7 +174,10 @@ def main():
     ap.add_argument("--pages", default="8v,9r,9v,10r")
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--eval-only")
+    ap.add_argument("--no-floor", action="store_true",
+                    help="draw the pen without its hairline floor (the fits before fit14)")
     a = ap.parse_args()
+    F.FLOOR = not a.no_floor
     pages = a.pages.split(",")
     test = load_words(pages, "test")
     t0 = time.time()
@@ -227,11 +235,15 @@ def main():
                 "source": "broadnib pooled: 8v 16.0 deg / 9.12 px, 9r 16.5 / 9.24, 9v 13.5 / 10.60 "
                           "(9v line mean 15.3), 10r 15.5 / 9.33; width_px is the unit of letter size, each page "
                           "is fitted with its own nib width",
-                "nib_px_by_page": {p: PAGES[p][4] for p in pages}},
+                "nib_px_by_page": {p: PAGES[p][4] for p in pages},
+                "floor_px_by_page": {p: FLOOR_PX[p] for p in pages} if F.FLOOR else None,
+                "floor_nibs": round(float(np.median([FLOOR_PX[p] / PAGES[p][4] for p in pages])), 3)
+                if F.FLOOR else 0.0},
         "body_nibs": F.BODY,
         "glyphs": {k: {"advance": v["advance"], "measured_advance": round(adv[k], 3),
                        "advance_instances": n_adv[k], "train_instances": n_inst[k],
                        "edge_strokes": v.get("edge", []),
+                       **({"weight": v["weight"]} if v.get("weight") else {}),
                        "strokes": [[[round(x, 3), round(y, 3)] for x, y in s] for s in v["strokes"]]}
                    for k, v in m.g.items()},
         "checks": {

@@ -13,7 +13,13 @@ from ..geometry import Point, convex_hull
 from ..skeleton import PenState
 from ..tools import RigidNib
 
-_DISC = [(math.cos(k * math.pi / 6), math.sin(k * math.pi / 6)) for k in range(12)]
+_DISCS: dict[int, list[Point]] = {}
+
+
+def _disc(n: int) -> list[Point]:
+    if n not in _DISCS:
+        _DISCS[n] = [(math.cos(2 * k * math.pi / n), math.sin(2 * k * math.pi / n)) for k in range(n)]
+    return _DISCS[n]
 
 
 def footprint(s: PenState, nib: RigidNib) -> list[Point]:
@@ -23,7 +29,7 @@ def footprint(s: PenState, nib: RigidNib) -> list[Point]:
     if nib.flex <= 0:
         return ends
     r = nib.flex * max(s.pressure, 0.0) / 2       # segment (+) disc = swelled nib
-    return [(cx + r * u, cy + r * v) for cx, cy in ends for u, v in _DISC]
+    return [(cx + r * u, cy + r * v) for cx, cy in ends for u, v in _disc(nib.disc_points)]
 
 
 def analytic_width(s: PenState, nib: RigidNib) -> float:

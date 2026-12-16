@@ -32,7 +32,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from calibration import broadnib                      # noqa: E402
 from calibration.fit_textura import nelder_mead       # noqa: E402
-from calibration.kells.insular_init import INIT, BODY, EDGE  # noqa: E402
+from calibration.kells.insular_init import INIT, BODY, EDGE, WEIGHT  # noqa: E402
 from scriptorium.backends import nib                  # noqa: E402
 from scriptorium.skeleton import Stroke, sample       # noqa: E402
 from scriptorium.tools import RigidNib                # noqa: E402
@@ -116,10 +116,28 @@ def edge_angle(pts):
     return math.degrees(math.atan2(-(y1 - y0), x1 - x0))
 
 
-def raster(strokes, shape, edges=(), nib_px=None):
+# Hairline floor. The instrument's pen is w(h) = sqrt((W sin(h - a))^2 + f^2): even a stroke
+# along the nib edge leaves f px (ink spread, imaging blur). The engine's nib draws that as
+# a segment of length W - f swelled by a disc of diameter f (RigidNib flex): width
+# (W - f)|sin(h - a)| + f, equal to the instrument's at both ends and within 0.1 W between.
+# FLOOR False reproduces the earlier fits (a bare segment: hairlines 0 wide).
+FLOOR = True
+
+
+def pen(nib_px=None, floor_px=0.0, weight=None):
+    """The rigid nib for one letter: page nib width and floor, scaled by a glyph's measured
+    weight ({"width_nibs", "floor_nibs"} in page nib widths) when it has one."""
+    W = nib_px or W_PX
+    f = floor_px if FLOOR else 0.0
+    if weight:
+        W, f = W * weight["width_nibs"], W * weight["floor_nibs"] if FLOOR else 0.0
+    return RigidNib((W - f) * SCALE, flex=f * SCALE, disc_points=6)
+
+
+def raster(strokes, shape, edges=(), nib_px=None, floor_px=0.0, weight=None):
     img = Image.new("L", (shape[1], shape[0]), 0)
     d = ImageDraw.Draw(img)
-    tool = RigidNib((nib_px or W_PX) * SCALE)
+    tool = pen(nib_px, floor_px, weight)
     for k, pts in enumerate(strokes):
         a = edge_angle(pts) if k in edges else ANGLE
         st = Stroke(pts, angle=[(0, a), (1, a)], smooth=len(pts) > 2)
@@ -140,7 +158,7 @@ class Model:
         k = word.keys[i]
         g = glyph or self.g[k]
         return raster(strokes_of(g, word.xs[i], word.dy, word), word.shape, g.get("edge", ()),
-                      getattr(word, "nib_px", None))
+                      getattr(word, "nib_px", None), getattr(word, "floor_px", 0.0), g.get("weight"))
 
     def masks(self, word):
         return [self.letter_mask(word, i) for i in range(len(word.keys))]
@@ -221,7 +239,8 @@ class Model:
 
 
 def to_glyphs(init):
-    return {k: {"advance": a, "strokes": [list(map(tuple, s)) for s in st], "edge": EDGE.get(k, [])}
+    return {k: {"advance": a, "strokes": [list(map(tuple, s)) for s in st], "edge": EDGE.get(k, []),
+                "weight": WEIGHT.get(k)}
             for k, (a, st) in init.items()}
 
 

@@ -9,10 +9,12 @@ class RigidNib:
 
     width : edge length of the nib
     flex  : extra swell diameter at pressure=1 (0 for a hard broad edge; >0 approximates
-            flexible tines, e.g. pointed-pen hands)
+            flexible tines, e.g. pointed-pen hands, or the hairline floor of ink spread: a
+            segment of width - f swelled by a disc of f gives (width - f)|sin| + f)
     """
     width: float = 10.0
     flex: float = 0.0
+    disc_points: int = 12     # polygon resolution of the flex disc (6 is enough below ~2 px)
     kind: str = "rigid_nib"
 
 

@@ -85,11 +85,14 @@ INIT = {
     # arc, not below it, so the counter is closed; the bowl's bottom curves up into the
     # diagonal instead of ending flat; its end runs into the diagonal's lower part, as on
     # the page (fit12 left a gap there, since the ink is the diagonal's and the fit gains
-    # nothing by closing it). (The thin top and bottom of the rendered bowl are
+    # nothing by closing it). The diagonal is three points (after fit13): straight from where
+    # it leaves the arc to the tick (the fitted middle points lay within 0.15 nib widths of
+    # the chord, the fit noise), with the one consistent bend at its entry (0.34, sd 0.11
+    # over 12 instances); six points let the spline turn noise into waves. (The thin top and bottom of the rendered bowl are
     # the fixed 16-degree nib's, as in o; the page's Et is thicker there.)
     "&": (8.7, [[(4.7, -0.2), (3.8, -0.9), (2.2, -1.2), (0.7, -0.8), (-0.2, 0.8), (-0.3, 2.7),
                  (0.4, 4.1), (1.6, 4.85), (3.2, 4.9), (4.4, 4.7), (5.3, 4.4)],
-                [(3.0, -0.7), (3.6, 0.4), (4.4, 1.8), (5.0, 3.2), (5.5, 4.3), (5.7, 4.9)],
+                [(3.0, -0.9), (3.45, 0.6), (5.8, 4.9)],
                 [(4.8, 0.15), (6.6, 0.15), (8.4, 0.15)]]),
     # e joined to t inside a word (key "%"), seen 13 of 16 times on 8v-10r (petrum, petri,
     # petram, petunt, nazareth, bethsaida, ...; plain in rete, cauete, profetae). Not the
@@ -105,6 +108,14 @@ INIT = {
     "f": (4.3, [WEDGE(0.8, 0.0), [(0.8, 0.0), (0.8, 7.2)], [(0.8, 0.6), (1.8, -0.3), (3.6, 0.0)],
                 [(0.8, 2.4), (3.2, 2.4)]]),
 }
+
+# Measured weight of a sign written heavier than the text (calibration/kells/weight_map.py:
+# the broadnib instrument fitted on the sign's own skeleton pixels, in page nib widths). The
+# Et on 10r (8 instances, 1783 px): angle 11.5, nib 1.19, floor 0.34; the text's round
+# letters at the same time: o 0.99 / 0.10, e 1.03 / 0.13, a 1.01 / 0.19 (angles 12.5-13).
+# Same angle, broader mark: more ink or pressure on the same pen, not a turned pen. Fixed
+# from the measurement, like the nib angle; not fitted.
+WEIGHT = {"&": {"width_nibs": 1.19, "floor_nibs": 0.34}}
 
 # Strokes drawn edge-on (nib angle = the stroke's own direction, leaving a hairline):
 # glyph key -> stroke indices.
