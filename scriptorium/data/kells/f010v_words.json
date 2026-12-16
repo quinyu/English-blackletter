@@ -1,0 +1,326 @@
+{
+"leaf_image": "p0021.jpg",
+"folio": "10v",
+"about": "Word boxes for the glyph fit (calibration/kells/fit_kells.py): ink-gap segments of each line's body band (calibration/kells/word_boxes.py), read with the text. keys: lower case = that letter; N R S majuscule forms; n the minuscule n (new on 10v, beside N); D upright d, d uncial d; & the Et sign (the word et only); % e joined to t; $ the st ligature. train = upper lines (the shape fit), test = lower lines (never seen by it). A note marks a box trimmed by hand. Left out: coloured initials and the Et initials, boxes with the ihs abbreviation bar, tolla(t) with its subscript t, moyse (no y glyph), boxes merged with rosettes or fillers, words whose letters are not read with confidence (&oculo, erratica, the n of nouissimi on line 16).",
+"train": [
+{
+"line": 1,
+"x0": 520,
+"x1": 587,
+"keys": "bi"
+},
+{
+"line": 1,
+"x0": 951,
+"x1": 1958,
+"keys": "SiquiSuultpo$meueniRe",
+"note": "box ran on into tolla; x1 trimmed by hand 2081->1958: the long word-end tongue or tail"
+},
+{
+"line": 2,
+"x0": 429,
+"x1": 717,
+"keys": "cRucem"
+},
+{
+"line": 2,
+"x0": 728,
+"x1": 951,
+"keys": "Suam"
+},
+{
+"line": 2,
+"x0": 971,
+"x1": 1432,
+"keys": "&SequatuR"
+},
+{
+"line": 2,
+"x0": 1453,
+"x1": 1528,
+"keys": "me"
+},
+{
+"line": 3,
+"x0": 639,
+"x1": 966,
+"keys": "inmonte",
+"note": "x1 trimmed by hand 986->966: the long word-end tongue or tail"
+},
+{
+"line": 3,
+"x0": 1515,
+"x1": 1806,
+"keys": "&helia"
+},
+{
+"line": 3,
+"x0": 1817,
+"x1": 2140,
+"keys": "appaRe",
+"note": "x1 trimmed by hand 2165->2140: the long word-end tongue or tail"
+},
+{
+"line": 4,
+"x0": 870,
+"x1": 1310,
+"keys": "luNaticum"
+},
+{
+"line": 4,
+"x0": 1334,
+"x1": 1647,
+"keys": "Saluat"
+},
+{
+"line": 5,
+"x0": 421,
+"x1": 645,
+"keys": "dicit"
+},
+{
+"line": 5,
+"x0": 664,
+"x1": 1319,
+"keys": "SinapiSgRanum"
+},
+{
+"line": 6,
+"x0": 503,
+"x1": 918,
+"keys": "eDRagma",
+"note": "after the coloured initial D; x1 trimmed by hand 924->918: the long word-end tongue or tail"
+},
+{
+"line": 6,
+"x0": 985,
+"x1": 1425,
+"keys": "Dicitp%Ro"
+},
+{
+"line": 6,
+"x0": 1439,
+"x1": 2145,
+"keys": "ReDdeRede$tateRe",
+"note": "x1 trimmed by hand 2146->2145: the long word-end tongue or tail"
+},
+{
+"line": 7,
+"x0": 589,
+"x1": 792,
+"keys": "piSciS",
+"note": "x1 trimmed by hand 887->792: the long word-end tongue or tail"
+},
+{
+"line": 7,
+"x0": 1314,
+"x1": 1419,
+"keys": "de",
+"note": "turn-in; x1 trimmed by hand 1437->1419: the long word-end tongue or tail"
+},
+{
+"line": 7,
+"x0": 1813,
+"x1": 2140,
+"keys": "eRueNdo",
+"note": "turn-in"
+},
+{
+"line": 8,
+"x0": 1041,
+"x1": 1431,
+"keys": "SicutpueR"
+},
+{
+"line": 8,
+"x0": 1472,
+"x1": 1897,
+"keys": "&DemaNu"
+},
+{
+"line": 8,
+"x0": 1929,
+"x1": 2113,
+"keys": "&pe",
+"note": "x1 trimmed by hand 2137->2113: the long word-end tongue or tail"
+},
+{
+"line": 9,
+"x0": 432,
+"x1": 671,
+"keys": "&Deo"
+},
+{
+"line": 9,
+"x0": 1333,
+"x1": 1480,
+"keys": "teR",
+"note": "turn-in"
+},
+{
+"line": 9,
+"x0": 1522,
+"x1": 1758,
+"keys": "alteRi",
+"note": "turn-in"
+},
+{
+"line": 10,
+"x0": 1192,
+"x1": 1539,
+"keys": "fRatRum"
+},
+{
+"line": 10,
+"x0": 1572,
+"x1": 2007,
+"keys": "&indulgeRe",
+"note": "x1 trimmed by hand 2013->2007: the long word-end tongue or tail"
+},
+{
+"line": 10,
+"x0": 2041,
+"x1": 2134,
+"keys": "al"
+}
+],
+"test": [
+{
+"line": 11,
+"x0": 1042,
+"x1": 1257,
+"keys": "Suum"
+},
+{
+"line": 11,
+"x0": 1277,
+"x1": 2004,
+"keys": "pRopteRdeNaRioS"
+},
+{
+"line": 11,
+"x0": 2021,
+"x1": 2137,
+"keys": "ceN"
+},
+{
+"line": 12,
+"x0": 419,
+"x1": 605,
+"keys": "tum"
+},
+{
+"line": 12,
+"x0": 619,
+"x1": 1066,
+"keys": "Suffocat"
+},
+{
+"line": 13,
+"x0": 849,
+"x1": 1272,
+"keys": "nondebeRe",
+"note": "x1 trimmed by hand 1276->1272: the long word-end tongue or tail"
+},
+{
+"line": 13,
+"x0": 1298,
+"x1": 1559,
+"keys": "Dimitta"
+},
+{
+"line": 13,
+"x0": 1583,
+"x1": 2072,
+"keys": "&deSpadoni"
+},
+{
+"line": 14,
+"x0": 759,
+"x1": 1288,
+"keys": "quodDeficele",
+"note": "x1 trimmed by hand 1293->1288: the long word-end tongue or tail"
+},
+{
+"line": 14,
+"x0": 1313,
+"x1": 2109,
+"keys": "iNtRabitiNRegNum"
+},
+{
+"line": 15,
+"x0": 1735,
+"x1": 2180,
+"keys": "NouiSSimi"
+},
+{
+"line": 16,
+"x0": 922,
+"x1": 1155,
+"keys": "pRimi"
+},
+{
+"line": 17,
+"x0": 1120,
+"x1": 1476,
+"keys": "&pRimiS"
+},
+{
+"line": 17,
+"x0": 1492,
+"x1": 1603,
+"keys": "ac"
+},
+{
+"line": 17,
+"x0": 1629,
+"x1": 1905,
+"keys": "cubitaS"
+},
+{
+"line": 17,
+"x0": 1930,
+"x1": 2117,
+"keys": "caeN"
+},
+{
+"line": 18,
+"x0": 894,
+"x1": 1135,
+"keys": "caeciS"
+},
+{
+"line": 18,
+"x0": 1151,
+"x1": 1590,
+"keys": "SecuSuiam"
+},
+{
+"line": 18,
+"x0": 1614,
+"x1": 2062,
+"keys": "SeDeNtibuS",
+"note": "x1 trimmed by hand 2132->2062: the long word-end tongue or tail"
+},
+{
+"line": 19,
+"x0": 779,
+"x1": 1040,
+"keys": "SeDeRe",
+"note": "x1 trimmed by hand 1124->1040: the long word-end tongue or tail"
+},
+{
+"line": 19,
+"x0": 1135,
+"x1": 1677,
+"keys": "SupeRpullum"
+},
+{
+"line": 19,
+"x0": 1709,
+"x1": 2032,
+"keys": "aSSinae",
+"note": "x1 trimmed by hand 2042->2032: the long word-end tongue or tail"
+}
+]
+}

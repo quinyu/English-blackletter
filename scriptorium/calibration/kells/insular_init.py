@@ -40,6 +40,12 @@ INIT = {
     # edge-on (EDGE below): nib turned into the stroke direction, or its corner.
     "N": (4.6, [WEDGE(0.7, 0.0), [(0.7, 0.0), (0.7, 4.5)], [(0.9, 2.9), (3.5, 4.1)],
                 WEDGE(3.7, 0.0), [(3.7, 0.0), (3.7, 4.5)]]),
+    # Minuscule n (key "n"), first seen on 10v, where it stands beside the majuscule N (10
+    # to 14 on the page; 8v-10r: N only): the first minim with its wedge head, then a second
+    # stroke springing from the stem about a quarter down, arching over and down to the
+    # baseline. Drawn as the first two minims of m.
+    "n": (4.7, [WEDGE(0.7, 0.0), [(0.7, 0.0), (0.7, 4.5)],
+                [(0.7, 1.3), (2.0, 0.0), (3.4, 0.8), (3.5, 3.9), (4.2, 4.5)]]),
     "m": (7.4, [WEDGE(0.7, 0.0), [(0.7, 0.0), (0.7, 4.5)],
                 [(0.7, 1.3), (2.0, 0.0), (3.4, 0.8), (3.5, 4.5)],
                 [(3.5, 1.3), (4.8, 0.0), (6.2, 0.8), (6.3, 3.9), (7.0, 4.5)]]),

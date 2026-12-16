@@ -1353,7 +1353,7 @@ Records: `data/kells/f010v_lines.json` (`page_lines.py`), `f010v_nib.json`,
 `f010v_variants.json`.
 
 - **Content:** *Breves causae* of Matthew continued, 19 lines, from *Ubi dicit ihs siquis
-  uult post me uenire tollat* to *et cum ihs sederet super pullum asinae*. Chapter openings: the cross to be taken up; the
+  uult post me uenire tolla(t)* to *et cum ihs sedere(t) super pullum assinae*. Chapter openings: the cross to be taken up; the
   transfiguration with Moses and Elijah; the lunatic boy; faith as a mustard seed; the
   didrachma and the stater in the fish's mouth; humility as a child; hand, foot and eye;
   the lost sheep; correction of a brother; the unmerciful servant; divorce and eunuchs;
