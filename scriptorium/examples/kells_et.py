@@ -1,4 +1,4 @@
-"""Sixteen Et signs (&) of Kells Hand A, pen-executed. Run: python examples/kells_et.py
+"""Sixteen Et signs (&) of Kells Hand A, pen-executed. Run: python examples/kells_et.py [VARIATION.json OUT.svg]
 
 Each Et is drawn with the hand's pen at its measured weight (insular.pen: nib angle, hairline
 floor, and the Et's own heavier width and floor) from a skeleton sampled from the scribe's
@@ -22,7 +22,7 @@ from scriptorium.svg import to_svg
 U = 18.0                                   # sheet units per nib width
 d = insular.load()
 g0 = d["glyphs"]["&"]
-var = json.load(open(ROOT / "data" / "kells" / "et_instances.json"))
+var = json.load(open(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data" / "kells" / "et_instances.json"))
 lens = var["stroke_lengths"]
 mean = np.array(var["mean_centred"])
 ev = np.array(var["scribe_cov_eigenvalues"])
@@ -63,7 +63,7 @@ labels.append((30, top2 + 2 * row - 2 * U,
                f"The {len(var['instances'])} measured instances (each Et refitted on its own ink)"))
 H = top2 + 2 * row
 W = 30 + 8 * pitch
-out = ROOT / "kells_et.svg"
+out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "kells_et.svg"
 out.write_text(to_svg(shapes, W, H, labels))
 try:
     from PIL import Image, ImageDraw
@@ -73,7 +73,7 @@ try:
         dr.polygon(sh["points"], fill=(26, 22, 18))
     for x, y, t in labels:
         dr.text((x, y), t, fill=(110, 100, 90))
-    img.save(ROOT / "kells_et.png")
+    img.save(out.with_suffix(".png"))
 except ImportError:
     pass
 print("wrote", out)
