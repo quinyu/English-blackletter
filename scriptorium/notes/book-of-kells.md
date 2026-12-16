@@ -1346,3 +1346,71 @@ the 9v method; it reproduces the 8v, 9r and 9v line records to 1 px and the 9v a
 per-line pens exactly; 10r's line record differs by up to 9 px, made another way). Fits are
 2.5× faster (the rigid nib's swelled hull by edge-merge; not bit-identical on edge-on steps,
 which moved 5 of 192 baseline word scores by ≤ 0.003).
+
+### 10v (leaf 0021): turn-ins, a subscript t, and the minuscule n
+
+Records: `data/kells/f010v_lines.json` (`page_lines.py`), `f010v_nib.json`,
+`f010v_variants.json`.
+
+- **Content:** *Breves causae* of Matthew continued, 19 lines, from *Ubi dicit ihs siquis
+  uult post me uenire tollat* to *et cum ihs sederet super pullum asinae*. Chapter openings: the cross to be taken up; the
+  transfiguration with Moses and Elijah; the lunatic boy; faith as a mustard seed; the
+  didrachma and the stater in the fish's mouth; humility as a child; hand, foot and eye;
+  the lost sheep; correction of a brother; the unmerciful servant; divorce and eunuchs;
+  the rich man and the needle; first and last; the sons of Zebedee; the two blind men;
+  the entry on the ass. Four coloured Et initials, coloured initials U, D, Q; rosette rows,
+  sprays and one green filler on the short lines.
+- **Pen:**
+  - 12 of 19 lines valid; lines 7, 9, 10, 12, 13, 14 and 16 fail the gate (each carries
+    rosettes, sprays or a turn-in).
+  - Angles 11.0–17.5° (mean 14.6°, sd 1.8°); pooled 14.5°, W 10.69 px, floor 1.79 px.
+  - Stroke weight (the 8v–10r measure): 8.25 px, body 40 px. The instrument's W is 9v's
+    broad pen; the median stroke is 8v's and 10r's. **The two measures disagree here**, and
+    I do not call which pen this is. (On 8v–10r they agreed in direction.)
+- **Turn-ins (the overflow carried up):** five short lines end with a coloured spray and
+  :· followed by the end of the line *below*: line 5's *qui fuit in ore* follows line
+  6's *de statere* (line 7 then begins *piscis*); line 7's *de et oculo eruendo*
+  completes line 8's *pe-*; line 9's *ter alteri* completes line 10's *al-*; line 12's
+  *bus* completes line 13's *spadoni-*; line 16's *e* completes line 17's *caen-*. This
+  looks like the device Irish scribes call "turn in the path" (text carried up into the
+  line above, marked off). The reading has to follow it, or the text comes out in the
+  wrong order.
+- **Subscript t (pointed out by the user):** line 1 ends *tolla* with the t written under
+  the line. It is the second subfixed letter after 9r's i in *sinistra*. Both are at the
+  edge of the space: the scribe saves a letter's width at the margin.
+- **The minuscule n, new on this page.** On 8v–10r every n was the majuscule N (two stems,
+  a hairline diagonal). On 10v the arched minuscule n stands beside it: **10 minuscule**
+  (*uenire, in, monte, sinapis, granum, indulgere, non* ×2, *spadoni, assinae*) to **14
+  majuscule** (*lunaticum, eruendo, manu, correptione, conseruum, denarios, cen-,
+  intrabit, in, regnum, erunt, nouissimi, caen-, sedentibus*). Line 10 has both. Both
+  stand after e, o and i, so I see no rule from the neighbouring letter. The *in* of
+  line 3 is minuscule, the *in* of line 14 majuscule. R stays majuscule.
+- **The d:**
+  - Uncial before a, e, o: **7 of 17** (10r 3 of 10; 8v–9v 13 of 18; pooled over five
+    pages 23 of 45, now under half).
+  - *de* after the Et sign: upright 4 of 5 (10r 5 of 6).
+  - Elsewhere: upright 7 of 9.
+  - Word-final *quod*: uncial, like *ad*.
+  - *reddere* has both forms side by side, upright then uncial.
+  - The 10r shift holds: the upright d is now the main form.
+- **st:** the ligature in *post* and *statere* (pooled 11 of 15). Every other s is round,
+  including both s of *nouissimi* and *assinae*.
+- **The word et is the Et sign 15 of 15** (pooled 8v–10v 28 of 28). In-word e+t: *petro*,
+  joined (`%`).
+- **The long e-tongue at word end** is a habit throughout: *uenire, me, appare-, ore,
+  reddere, statere, humilitate, correptione, debere, sedere, assinae*.
+- **Readings** (letters as written):
+  - line 3 *moyse* with the insular y;
+  - line 9 *Et de oue erratica*;
+  - line 14 *De dite quod deficele intrabit in regnum*: *dite* from *dis, ditis*, the contracted
+    *diues*, so nothing is missing; *deficele* for *difficile*;
+  - line 17 *De filus zebedei et primis ac cubitas caen|e*: *filus* for *filiis*,
+    *accubitas* for *accubitis*, *caene* for *cenae*;
+  - line 19 *assinae*, double s.
+  - **Open:**
+    - Line 3 *appare-* and line 19 *sedere-* end in a long-tongued e where *apparet* and
+      *sederet* are expected. Either the t was dropped, or the drawn-out tongue stands
+      for it.
+    - Line 13 *dimitta*: *dimitti* is expected.
+    - Line 7: the letter after the Et looks like an insular a (*aculo*); I read *oculo*
+      from the sense.

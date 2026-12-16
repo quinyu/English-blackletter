@@ -1,0 +1,364 @@
+{
+ "leaf": "0021",
+ "folio": "10v",
+ "d": {
+  "columns": [
+   "word",
+   "line",
+   "next letter (# = word end)",
+   "form"
+  ],
+  "instances": [
+   [
+    "dicit",
+    1,
+    "i",
+    "D"
+   ],
+   [
+    "(et) de fide",
+    4,
+    "e",
+    "D"
+   ],
+   [
+    "fide",
+    4,
+    "e",
+    "D"
+   ],
+   [
+    "dicit",
+    5,
+    "i",
+    "d"
+   ],
+   [
+    "dragma",
+    6,
+    "r",
+    "D"
+   ],
+   [
+    "dicit",
+    6,
+    "i",
+    "D"
+   ],
+   [
+    "reddere (1st d)",
+    6,
+    "d",
+    "D"
+   ],
+   [
+    "reddere (2nd d)",
+    6,
+    "e",
+    "d"
+   ],
+   [
+    "de statere",
+    6,
+    "e",
+    "d"
+   ],
+   [
+    "(pe)de, turn-in",
+    7,
+    "e",
+    "d"
+   ],
+   [
+    "eruendo",
+    7,
+    "o",
+    "D"
+   ],
+   [
+    "(et) de manu",
+    8,
+    "e",
+    "D"
+   ],
+   [
+    "(et) de oue",
+    9,
+    "e",
+    "D"
+   ],
+   [
+    "(et) de correptione",
+    10,
+    "e",
+    "D"
+   ],
+   [
+    "indulgere",
+    10,
+    "u",
+    "d"
+   ],
+   [
+    "denarios",
+    11,
+    "e",
+    "d"
+   ],
+   [
+    "debere",
+    13,
+    "e",
+    "d"
+   ],
+   [
+    "dimitta",
+    13,
+    "i",
+    "D"
+   ],
+   [
+    "(et) de spadoni",
+    13,
+    "e",
+    "d"
+   ],
+   [
+    "spadoni",
+    13,
+    "o",
+    "d"
+   ],
+   [
+    "dite",
+    14,
+    "i",
+    "D"
+   ],
+   [
+    "quod",
+    14,
+    "#",
+    "d"
+   ],
+   [
+    "deficele",
+    14,
+    "e",
+    "D"
+   ],
+   [
+    "zebedei",
+    17,
+    "e",
+    "D"
+   ],
+   [
+    "duobus",
+    18,
+    "u",
+    "D"
+   ],
+   [
+    "sedentibus",
+    18,
+    "e",
+    "D"
+   ],
+   [
+    "sedere",
+    19,
+    "e",
+    "D"
+   ]
+  ],
+  "reading": "Before a, e, o: uncial 7 of 17. After the Et sign the word de has the upright d 4 of 5 (de spadoni is the exception), as on 10r (5 of 6). Elsewhere, word-final d left out: upright 7 of 9. Word-final d: quod is uncial, like ad (6 of 6 on 8v-10r). reddere has both forms side by side: upright, then uncial. Initial D (lines 6, 8, 14, 17, 18) not counted. Read from 2-3x crops of the leaf.",
+  "pooled_8v_to_10v": "before a, e, o: uncial 23 of 45."
+ },
+ "s": {
+  "instances": [
+   [
+    "post",
+    1,
+    "t",
+    "$"
+   ],
+   [
+    "statere",
+    6,
+    "t",
+    "$"
+   ]
+  ],
+  "reading": "Both st are the ligature (long s joined to the t's crossbar): pooled over 8v-10v 11 of 15. Every other s is round, including the double s of nouissimi (lines 15, 16) and assinae (line 19). No free-standing long s."
+ },
+ "et": {
+  "word": "the word et is always the Et sign (15 of 15): lines 2, 3, 4 (2), 7 (turn-in), 8 (2), 9, 10 (2), 13, 15, 16, 17, 19. Four are coloured initials at the start of a sense unit (line 4 twice, line 10, line 15); the rest are in text ink. Pooled 8v-10v: 28 of 28.",
+  "in_word_joined_e_t": {
+   "columns": [
+    "page",
+    "line",
+    "word",
+    "form (% = e joined to t, e t = plain)"
+   ],
+   "instances": [
+    [
+     "10v",
+     6,
+     "petro",
+     "%"
+    ]
+   ]
+  }
+ },
+ "n_r": {
+  "reading": "New on 10v: the minuscule n (two minims joined by an arch springing from the first stem) appears beside the majuscule N (two stems and a hairline diagonal), which was the only form on 8v-10r. Minuscule n 10: uenire (1), in, monte (3), sinapis, granum (5), indulgere (10), non x2, spadoni (13), assinae (19). Majuscule N 14: lunaticum (4), eruendo (7), manu (8), correptione (10), conseruum, denarios, cen- (11), intrabit, in, regnum (14), erunt, nouissimi (15), caen- (17), sedentibus (18). Not read: nouissimi (16, joined to the Et), in ore (5). Line 10 has both; no letter-context rule seen (both after e, o, i). R throughout, in every word looked at.",
+  "minuscule_n": [
+   [
+    "uenire",
+    1
+   ],
+   [
+    "in",
+    3
+   ],
+   [
+    "monte",
+    3
+   ],
+   [
+    "sinapis",
+    5
+   ],
+   [
+    "granum",
+    5
+   ],
+   [
+    "indulgere",
+    10
+   ],
+   [
+    "non",
+    13
+   ],
+   [
+    "non",
+    13
+   ],
+   [
+    "spadoni",
+    13
+   ],
+   [
+    "assinae",
+    19
+   ]
+  ],
+  "majuscule_N": [
+   [
+    "lunaticum",
+    4
+   ],
+   [
+    "eruendo",
+    7
+   ],
+   [
+    "manu",
+    8
+   ],
+   [
+    "correptione",
+    10
+   ],
+   [
+    "conseruum",
+    11
+   ],
+   [
+    "denarios",
+    11
+   ],
+   [
+    "cen-",
+    11
+   ],
+   [
+    "intrabit",
+    14
+   ],
+   [
+    "in",
+    14
+   ],
+   [
+    "regnum",
+    14
+   ],
+   [
+    "erunt",
+    15
+   ],
+   [
+    "nouissimi",
+    15
+   ],
+   [
+    "caen-",
+    17
+   ],
+   [
+    "sedentibus",
+    18
+   ]
+  ]
+ },
+ "subscript": {
+  "line 1": "tolla + t written below the line at the end of tollat (the user's reading): the second subfixed letter after 9r's i in sinistra."
+ },
+ "y": {
+  "line 3": "moyse with the insular y (its first stroke curved)."
+ },
+ "e_tongue": "A long hairline e-tongue drawn out into the space after a word is a habit at word end: uenire (1), me (2), appare- (3), ore (5), reddere, statere (6), humilitate (8), correptione (10), debere (13), sedere (19), assinae (19).",
+ "turn_ins": {
+  "reading": "Five short lines carry the overflow of the line below, after a coloured spray and :· (the text then reads on from the line below). Each completes the next line: line 5's qui fuit in ore follows line 6's de statere (and line 7 begins piscis); line 7's de et oculo eruendo completes line 8's pe-; line 9's ter alteri completes line 10's al-; line 12's bus completes line 13's spadoni-; line 16's e completes line 17's caen-. The rest of each short line is filled with rosettes, sprays or a coloured filler (lines 2, 5, 7, 9, 12, 15, 16).",
+  "instances": [
+   [
+    5,
+    6,
+    "qui fuit in ore"
+   ],
+   [
+    7,
+    8,
+    "de et oculo eruendo"
+   ],
+   [
+    9,
+    10,
+    "ter alteri"
+   ],
+   [
+    12,
+    13,
+    "bus"
+   ],
+   [
+    16,
+    17,
+    "e"
+   ]
+  ]
+ },
+ "readings": {
+  "line 1": "Ubi dicit ihs siquis uult post me uenire tolla(t), t subscript",
+  "line 3": "appare- with a long e-tongue at line end where apparet is expected; line 2 does not continue it. Open: the user's reading asked.",
+  "line 7": "turn-in de et oculo eruendo: the letter after the Et sign looks like an insular a (aculo); read oculo from sense (de manu et pede et oculo eruendo, Mt 18:8-9).",
+  "line 9": "Et de oue erratica",
+  "line 13": "dimitta, where dimitti or dimittere is expected; open.",
+  "line 14": "De dite quod deficele intrabit in regnum: dite from dis, ditis, the contracted form of diues; deficele for difficile.",
+  "line 17": "De filus zebedei et primis ac cubitas caen|e: filus for filiis, accubitas for accubitis, caene (turn-in e on line 16) for cenae.",
+  "line 19": "et cum ihs sedere- super pullum assinae: sedere with a long e-tongue where sederet is expected; assinae with ss for asinae."
+ }
+}
