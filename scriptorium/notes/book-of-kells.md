@@ -1308,11 +1308,20 @@ spread in directions the ink does not pin down is under-, not over-stated.
 | fit | change | placed | composed |
 |---|---|---|---|
 | fit13 | (installed before) | 0.680/0.697/0.675/0.677 | 0.548/0.545/0.547/0.539 |
-| fit14 | hairline floor in the fit; Et weight 1.19/0.34; 3-point t-stem | 0.684/0.699/0.686/0.683 | 0.551/0.556/0.554/0.542 |
+| fit14 | hairline floor in the fit; 3-point t-stem (Et weight meant, not applied: see below) | 0.684/0.699/0.686/0.683 | 0.551/0.556/0.554/0.542 |
+| fit15 | as fit14, Et weight 1.21/0.25 meant, not applied | 0.684/0.694/0.682/0.676 | 0.545/0.551/0.552/0.540 |
 
 fit14 is best on every page, train IoU 0.6917 (fit13 0.6868). Its angle check (composed,
 6°/11°/16°/21°: 0.552/0.553/0.551/0.543, 0.551/0.556/0.553/0.543, 0.551/0.556/0.554/0.542,
 0.548/0.556/0.555/0.540) is as flat as fit13's: the test words do not fix the angle; the
 instrument does. fit14 was stopped by the session's 2-hour limit during the 26° check,
-before it wrote its shapes. fit_kells now writes the fit before the angle check. fit15
-(the corrected Et weight 1.21/0.25) replaces it.
+before it wrote its shapes. fit_kells now writes the fit before the angle check.
+
+**A bug found by the near-equal scores of fit14 and fit15.** The two differ by up to 0.007,
+as much on 8v, 9r and 9v (no Et at all) as on 10r. So the difference was run-to-run noise,
+and the Et weight had made no difference. The reason: `fit_glyph` rebuilt each candidate
+glyph from advance, strokes and edge only. The Et's weight never reached the loss, and it
+was gone from the glyph after its first fit. eval_8v and the old 8v fitter had the same
+habit. All now use one reader and one writer (`glyphs_from_fit`, `glyph_record`), with
+regression tests. Neither fit14 nor fit15 is installed. fit16 is the first fit with the
+weight in the loss. The variation trial above was also run without the weight.
