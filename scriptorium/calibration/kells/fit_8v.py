@@ -167,11 +167,19 @@ class Model:
                     best, ms = s, m2
                 else:
                     word.dy = old
-            for i in range(len(word.keys)):
+            n = len(word.keys)
+            for i in range(n):
                 others = np.logical_or.reduce([m for j, m in enumerate(ms) if j != i]) if len(ms) > 1 else np.zeros(word.shape, bool)
                 bx, bm = word.xs[i], ms[i]
                 bs = iou(others | bm, word.target)
+                # Writing order: a letter's origin stays between its neighbours'. Letters may
+                # overlap (ligatures, the Et's bar), never change places. Without this, 9 of 132
+                # training words in fit18 had letters swapped (9r dixit, 10r iN, 10v appar&).
+                lo = word.xs[i - 1] if i > 0 else -np.inf
+                hi = word.xs[i + 1] if i < n - 1 else np.inf
                 for dx in np.arange(-4, 4.01, 1) * step:
+                    if not lo <= bx + dx <= hi:
+                        continue
                     word.xs[i] = bx + dx
                     m = self.letter_mask(word, i)
                     s = iou(others | m, word.target)
