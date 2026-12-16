@@ -13,7 +13,9 @@ pooled over instances, is the noise covariance. The scribe's covariance is the m
 minus the noise one (negative directions clipped to 0), and that is what a renderer should
 sample from (examples/kells_et.py).
 
-    python calibration/kells/et_instances.py OUT.json
+    python calibration/kells/et_instances.py OUT.json [FIT.json]
+
+FIT defaults to the installed hand, data/hands/kells_8v_majuscule.json.
 """
 from __future__ import annotations
 import json
@@ -49,8 +51,8 @@ def centred(P):
     return P - P.mean(axis=-2, keepdims=True)
 
 
-def main(out):
-    fit = json.load(open(FIT))
+def main(out, fit_path=FIT):
+    fit = json.load(open(fit_path))
     base = K.glyphs_of(fit)
     lens = [len(s) for s in base[KEY]["strokes"]]
     words = [w for w in K.load_words(list(K.PAGES), "train") + K.load_words(list(K.PAGES), "test")
@@ -98,4 +100,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

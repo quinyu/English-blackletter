@@ -2,9 +2,9 @@
 
 Each Et is drawn with the hand's pen at its measured weight (insular.pen: nib angle, hairline
 floor, and the Et's own heavier width and floor) from a skeleton sampled from the scribe's
-variation: the Et refitted on each of its 12 instances on 10r, the fit's own noise
+variation: the Et refitted on each of its instances in the word lists, the fit's own noise
 subtracted (data/kells/et_instances.json, calibration/kells/et_instances.py), normal
-scores on the remaining principal directions. Below them, the 12 measured instance shapes
+scores on the remaining principal directions. Below them, the measured instance shapes
 themselves (these still carry the fit noise). Writes kells_et.svg / kells_et.png.
 """
 import json
@@ -48,7 +48,8 @@ for n in range(16):
     flat = mean.reshape(-1) + evec @ (rng.normal(size=len(ev)) * np.sqrt(ev))
     shapes += draw(flat, 30 + (n % 8) * pitch, 3 * U + (n // 8) * row)
 labels.append((30, 3 * U + 2 * row - 2 * U,
-               "Sixteen Et signs, sampled from the scribe's variation (12 instances on 10r; median "
+               f"Sixteen Et signs, sampled from the scribe's variation ({len(var['instances'])} "
+               "instances; median "
                f"point sd {var['sd_median_scribe']} nib widths after removing the fit's own noise, "
                f"{var['sd_median_fit_noise']})"))
 top2 = 3 * U + 2 * row + 4 * U
@@ -56,8 +57,10 @@ for n, inst in enumerate(var["instances"]):
     P = np.array(inst["points"])
     x, y = 30 + (n % 8) * pitch, top2 + (n // 8) * row
     shapes += draw(P - P.mean(axis=0), x, y)
-    labels.append((x, y + 7 * U, "10r l" + inst["word"].split(":")[1]))
-labels.append((30, top2 + 2 * row - 2 * U, "The 12 measured instances (each Et refitted on its own ink)"))
+    page, line = inst["word"].split(":")[:2]
+    labels.append((x, y + 7 * U, f"{page} l{line}"))
+labels.append((30, top2 + 2 * row - 2 * U,
+               f"The {len(var['instances'])} measured instances (each Et refitted on its own ink)"))
 H = top2 + 2 * row
 W = 30 + 8 * pitch
 out = ROOT / "kells_et.svg"
