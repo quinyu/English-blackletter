@@ -42,9 +42,11 @@ def test_keys_have_glyphs():
                 assert not missing, (folio, keys, missing)
 
 
-def test_et_sign_only_for_the_word_et():
-    """& is the word et; within a word e+t is the joined form %."""
+def test_et_sign_only_for_the_word_et_or_final_et():
+    """& is the word et, or word-final -et (10v appar&, seder&: the user's reading); within a
+    word e+t is the joined form %. Word boxes may run et into the next word, so & stands at
+    the start of a box or at its end, never inside."""
     for folio in FOLIOS:
         for which in ("train", "test"):
             for *_, keys in F.words(folio, which):
-                assert "&" not in keys[1:], (folio, keys)
+                assert "&" not in keys[1:-1], (folio, keys)
