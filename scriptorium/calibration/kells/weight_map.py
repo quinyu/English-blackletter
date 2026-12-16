@@ -93,7 +93,7 @@ def measure(key, fit):
             p = pl.get(f"{page}:{line}:{keys}")
             if not p or key not in keys:
                 continue
-            top, base = F.body_rows(rgb, ln, line)
+            top, base = F.body_rows(rgb, ln, line, x0, x1)   # the band the placement was fitted in
             y0, y1 = top - 40, base + 40
             band = broadnib.ink_mask(rgb[y0:y1, :])
             oy = top - y0 + p["dy"] * F.W_PX

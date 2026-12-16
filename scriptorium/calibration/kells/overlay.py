@@ -43,7 +43,7 @@ def tiles_for(keys, fit, ink=False):
             p = pl.get(f"{page}:{line}:{wkeys}")
             if not p:
                 continue
-            top, base = F.body_rows(arr, ln, line)
+            top, base = F.body_rows(arr, ln, line, x0, x1)
             for i, k in enumerate(wkeys):
                 if k not in keys or k not in glyphs:
                     continue

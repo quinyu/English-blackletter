@@ -57,18 +57,37 @@ TRAIN = words("f008v", "train")
 TEST = words("f008v", "test")
 
 
-def body_rows(page, lines, line):
-    c = lines[line - 1]
-    band = page[c - 90:c + 90, 560:2120]
-    d = broadnib.ink_mask(band)
+LOCAL_HALF, LOCAL_CAP = 300, 15   # px: window half-width around a word; largest local shift
+
+
+def _band(page, c, a, b):
+    d = broadnib.ink_mask(page[c - 90:c + 90, a:b])
     p = ndimage.uniform_filter1d(d.mean(1), 3)
     r = np.where(p > 0.5 * p.max())[0]
     return c - 90 + int(r.min()), c - 90 + int(r.max())
 
 
+def body_rows(page, lines, line, x0=None, x1=None):
+    """Body top and baseline rows of a line, from the ink of the whole written width.
+
+    Given a word's x0, x1, the band is moved to where the line runs at that word: the same
+    height, shifted by the local band's offset (ink within LOCAL_HALF px of the word's
+    centre), at most LOCAL_CAP px. Lines drift: 10v line 3 runs about a nib width lower at
+    its right end than at its left, which put appar& at the edge of the placer's vertical
+    range. The fitted offsets followed the local shift closely on every page (r 0.86-0.98)."""
+    c = lines[line - 1]
+    top, base = _band(page, c, 560, 2120)
+    if x0 is None:
+        return top, base
+    m = (x0 + x1) // 2
+    t1, b1 = _band(page, c, max(400, m - LOCAL_HALF), min(2180, m + LOCAL_HALF))
+    sh = int(np.clip(round((t1 + b1 - top - base) / 2), -LOCAL_CAP, LOCAL_CAP))
+    return top + sh, base + sh
+
+
 class Word:
     def __init__(self, page, lines, line, x0, x1, keys):
-        top, base = body_rows(page, lines, line)
+        top, base = body_rows(page, lines, line, x0, x1)
         self.y0 = top - UP
         band = broadnib.ink_mask(page[self.y0:base + DOWN, :])
         self.line, self.x0, self.x1, self.keys = line, x0, x1, keys
