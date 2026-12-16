@@ -1310,6 +1310,7 @@ spread in directions the ink does not pin down is under-, not over-stated.
 | fit13 | (installed before) | 0.680/0.697/0.675/0.677 | 0.548/0.545/0.547/0.539 |
 | fit14 | hairline floor in the fit; 3-point t-stem (Et weight meant, not applied: see below) | 0.684/0.699/0.686/0.683 | 0.551/0.556/0.554/0.542 |
 | fit15 | as fit14, Et weight 1.21/0.25 meant, not applied | 0.684/0.694/0.682/0.676 | 0.545/0.551/0.552/0.540 |
+| fit16 | Et weight 1.21/0.25 in the loss (installed) | 0.685/0.695/0.676/0.677 | 0.549/0.552/0.554/0.544 |
 
 fit14 is best on every page, train IoU 0.6917 (fit13 0.6868). Its angle check (composed,
 6°/11°/16°/21°: 0.552/0.553/0.551/0.543, 0.551/0.556/0.553/0.543, 0.551/0.556/0.554/0.542,
@@ -1325,3 +1326,23 @@ was gone from the glyph after its first fit. eval_8v and the old 8v fitter had t
 habit. All now use one reader and one writer (`glyphs_from_fit`, `glyph_record`), with
 regression tests. Neither fit14 nor fit15 is installed. fit16 is the first fit with the
 weight in the loss. The variation trial above was also run without the weight.
+
+**fit16 installed; the Et redone on it.** Train IoU 0.6872; on 8v, 9r and 9v (no Et) its
+test scores are within the run-to-run spread of fit14/15, and 10r, the only page with Ets,
+has its best composed score so far (0.544). Angle check (composed, 6° to 26°): flat within
+0.007 from 6° to 21° on every page, lower at 26°. The overlay with the weighted pen covers
+the Et's ink: heavy bowl top and bottom, straight stem, hairline bar on the headline.
+The variation, measured on fit16 (`data/kells/et_instances.json`): spread between instances
+0.268 nib widths (median point sd), error of the averaged shape 0.160, scribe 0.257.
+`kells_et.png` shows sixteen Ets sampled from it and the twelve measured ones.
+
+Still visible in the rendering: (1) a small hump where the bowl's bottom runs into the
+stem's foot (the last two bowl points); (2) sampled Ets are more angular than measured ones
+(bottom-left of the bowl, the head's hook), since twelve instances give a covariance of rank
+eleven over 34 coordinates and the sampler adds variation along it at full strength.
+
+Tools made on the way: `calibration/kells/page_lines.py` (line centres and pen per line,
+the 9v method; it reproduces the 8v, 9r and 9v line records to 1 px and the 9v and 10r
+per-line pens exactly; 10r's line record differs by up to 9 px, made another way). Fits are
+2.5× faster (the rigid nib's swelled hull by edge-merge; not bit-identical on edge-on steps,
+which moved 5 of 192 baseline word scores by ≤ 0.003).
