@@ -57,15 +57,17 @@ def page_pen(page):
     return p["angle_deg"], p["W_px"], p["floor_px"]
 
 
-def letter_ink(glyph, lx, oy, nib_px, angle, shape):
-    """Rendered fitted strokes of one letter at page resolution (bool mask)."""
+def letter_ink(glyph, lx, oy, nib_px, angle, shape, floor_px=0.0):
+    """Rendered fitted strokes of one letter at page resolution (bool mask), with the page's
+    pooled pen (width and hairline floor) and never the glyph's own weight: this mask only
+    decides which skeleton pixels belong to the letter, and the weight is what is measured."""
     img = Image.new("L", (shape[1], shape[0]), 0)
     d = ImageDraw.Draw(img)
     for k, st in enumerate(glyph["strokes"]):
         pts = [(lx + px * F.W_PX, oy + py * F.W_PX) for px, py in st]
         a = F.edge_angle(pts) if k in glyph.get("edge", ()) else angle
         s = Stroke(pts, angle=[(0, a), (1, a)], smooth=len(pts) > 2)
-        for sh in nib.render(sample(s, a, 1.0), RigidNib(nib_px)):
+        for sh in nib.render(sample(s, a, 1.0), RigidNib(nib_px - floor_px, flex=floor_px)):
             d.polygon(sh["points"], fill=255)
     return np.asarray(img) > 127
 
@@ -112,7 +114,7 @@ def measure(key, fit):
             y0, y1 = top - 40, base + 40
             band = broadnib.ink_mask(rgb[y0:y1, :])
             oy = top - y0 + p["dy"] * F.W_PX
-            masks = [letter_ink(glyphs[k], x0 + p["xs"][i] * F.W_PX, oy, nib_px, a, band.shape)
+            masks = [letter_ink(glyphs[k], x0 + p["xs"][i] * F.W_PX, oy, nib_px, a, band.shape, f)
                      for i, k in enumerate(keys)]
             dist = [ndimage.distance_transform_edt(~m) for m in masks]
             sk = skeletonize(band)
