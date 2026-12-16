@@ -62,9 +62,7 @@ def key(w):
 
 
 def glyphs_of(fit):
-    return {k: {"advance": v["advance"], "strokes": [list(map(tuple, s)) for s in v["strokes"]],
-                "edge": v.get("edge", v.get("edge_strokes", [])), "weight": v.get("weight")}
-            for k, v in fit["glyphs"].items()}
+    return F.glyphs_from_fit(fit)
 
 
 def advances(placements, glyphs):
@@ -164,11 +162,8 @@ def main():
                 "floor_nibs": round(float(np.median([FLOOR_PX[p] / PAGES[p][4] for p in pages])), 3)
                 if F.FLOOR else 0.0},
         "body_nibs": F.BODY,
-        "glyphs": {k: {"advance": v["advance"], "measured_advance": round(adv[k], 3),
-                       "advance_instances": n_adv[k], "train_instances": n_inst[k],
-                       "edge_strokes": v.get("edge", []),
-                       **({"weight": v["weight"]} if v.get("weight") else {}),
-                       "strokes": [[[round(x, 3), round(y, 3)] for x, y in s] for s in v["strokes"]]}
+        "glyphs": {k: {**F.glyph_record(v), "measured_advance": round(adv[k], 3),
+                       "advance_instances": n_adv[k], "train_instances": n_inst[k]}
                    for k, v in m.g.items()},
         "checks": {
             "pages": pages,

@@ -49,8 +49,7 @@ def main():
     lines = json.load(open(sys.argv[2]))
     fit = json.load(open(sys.argv[3]))
     adv_n = measured_advances(fit)
-    glyphs = {k: {"advance": v["advance"], "strokes": [list(map(tuple, s)) for s in v["strokes"]]}
-              for k, v in fit["glyphs"].items()}
+    glyphs = F.glyphs_from_fit(fit)
     adv = {k: adv_n.get(k, (glyphs[k]["advance"], 0))[0] for k in glyphs}
     test = [F.Word(page, lines, *w) for w in F.TEST]
     res = {}

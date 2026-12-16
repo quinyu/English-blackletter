@@ -225,6 +225,21 @@ class Model:
         return val
 
 
+def glyphs_from_fit(fit):
+    """A fit file's glyphs as the Model takes them: strokes as point tuples, edge strokes and
+    the measured weight kept (older files name the edge strokes "edge_strokes")."""
+    return {k: {"advance": v["advance"], "strokes": [list(map(tuple, s)) for s in v["strokes"]],
+                "edge": v.get("edge", v.get("edge_strokes", [])), "weight": v.get("weight")}
+            for k, v in fit["glyphs"].items()}
+
+
+def glyph_record(v):
+    """One fitted glyph as written to a fit file (strokes rounded; edge and weight if any)."""
+    return {"advance": v["advance"], "edge_strokes": v.get("edge", []),
+            **({"weight": v["weight"]} if v.get("weight") else {}),
+            "strokes": [[[round(x, 3), round(y, 3)] for x, y in s] for s in v["strokes"]]}
+
+
 def to_glyphs(init):
     return {k: {"advance": a, "strokes": [list(map(tuple, s)) for s in st], "edge": EDGE.get(k, []),
                 "weight": WEIGHT.get(k)}
@@ -275,8 +290,7 @@ def main():
         "units": "nib widths; y down; body y=0..%s" % BODY,
         "nib": {"angle_deg": ANGLE, "width_px": W_PX, "source": "broadnib pooled over 8v lines"},
         "body_nibs": BODY,
-        "glyphs": {k: {"advance": v["advance"], "strokes": [[[round(x, 3), round(y, 3)] for x, y in s] for s in v["strokes"]]}
-                   for k, v in m.g.items()},
+        "glyphs": {k: glyph_record(v) for k, v in m.g.items()},
         "fit": {"train_words": [list(w) for w in TRAIN], "test_words": [list(w) for w in TEST],
                 "iou_train_unfitted": base_train, "iou_test_unfitted": base_test,
                 "iou_train": fit_train, "iou_test": fit_test,

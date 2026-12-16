@@ -33,3 +33,13 @@ def test_fit_glyph_keeps_weight_in_candidates_and_result():
     assert seen and all(w == WEIGHT["&"] for w in seen)
     assert m.g["&"]["weight"] == WEIGHT["&"]
     assert m.g["&"]["edge"] == F.to_glyphs({"&": INIT["&"]})["&"]["edge"]
+
+
+def test_fit_file_round_trip_keeps_weight_and_edge():
+    g = F.to_glyphs(INIT)
+    fit = {"glyphs": {k: F.glyph_record(v) for k, v in g.items()}}
+    back = F.glyphs_from_fit(fit)
+    for k, v in g.items():
+        assert back[k]["weight"] == v["weight"], k
+        assert list(back[k]["edge"]) == list(v["edge"]), k
+        assert back[k]["strokes"] == [[(round(x, 3), round(y, 3)) for x, y in s] for s in v["strokes"]], k
