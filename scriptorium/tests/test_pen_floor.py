@@ -62,3 +62,19 @@ def test_word_shapes_advance():
     _, width = insular.word_shapes("petram", 6.0, data=d)
     want = sum(insular.advance(k, d) for k in insular.keys_for("petram")) * 6.0
     assert math.isclose(width, want)
+
+
+def test_swelled_step_hull_equals_reference():
+    """render's edge-merge (hull of ends (+) disc) gives the same polygon as the hull of all
+    swelled points, including zero-length and turning steps."""
+    import random
+    from scriptorium.geometry import convex_hull
+    from scriptorium.skeleton import PenState
+    rnd = random.Random(1)
+    for trial in range(3000):
+        tool = RigidNib(rnd.uniform(0.5, 6), flex=rnd.uniform(0.1, 2), disc_points=rnd.choice([5, 6, 12]))
+        a = PenState(rnd.uniform(0, 50), rnd.uniform(0, 50), 0, rnd.uniform(0, 3.2), 1.0, 1, 0, 0)
+        b = a if trial % 7 == 0 else PenState(a.x + rnd.uniform(-2, 2), a.y + rnd.uniform(-2, 2), 0,
+                                               rnd.uniform(0, 3.2), 1.0, 1, 0, 0)
+        ref = convex_hull(nib.footprint(a, tool) + nib.footprint(b, tool))
+        assert set(nib.render([a, b], tool)[0]["points"]) == set(ref)

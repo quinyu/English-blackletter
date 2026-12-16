@@ -37,8 +37,57 @@ def analytic_width(s: PenState, nib: RigidNib) -> float:
     return nib.width * abs(math.sin(s.heading - s.angle))
 
 
+def _ends(s: PenState, nib: RigidNib) -> list[Point]:
+    ex, ey = math.cos(s.angle), -math.sin(s.angle)
+    hw = nib.width / 2
+    return [(s.x + hw * ex, s.y + hw * ey), (s.x - hw * ex, s.y - hw * ey)]
+
+
+def _from_lowest(poly: list[Point]) -> list[Point]:
+    k = min(range(len(poly)), key=lambda i: (poly[i][1], poly[i][0]))
+    return poly[k:] + poly[:k]
+
+
+def minkowski(P: list[Point], Q: list[Point], q_from_lowest: bool = False) -> list[Point]:
+    """Minkowski sum of two convex polygons, both counter-clockwise in raw coordinates (as
+    convex_hull returns them): the edge-merge, O(len P + len Q). P may be a 1- or 2-gon."""
+    P = _from_lowest(P)
+    if not q_from_lowest:
+        Q = _from_lowest(Q)
+    n, m = len(P), len(Q)
+    if n == 1:
+        return [(P[0][0] + qx, P[0][1] + qy) for qx, qy in Q]
+    out, i, j = [], 0, 0
+    while i < n or j < m:
+        p, q = P[i % n], Q[j % m]
+        out.append((p[0] + q[0], p[1] + q[1]))
+        pn, qn = P[(i + 1) % n], Q[(j + 1) % m]
+        cr = (pn[0] - p[0]) * (qn[1] - q[1]) - (pn[1] - p[1]) * (qn[0] - q[0])
+        if cr >= 0 and i < n:
+            i += 1
+        if cr <= 0 and j < m:
+            j += 1
+    return out
+
+
 def render(states: list[PenState], nib: RigidNib) -> list[dict]:
+    """Swept hull of each step. With a flex disc and the same pressure at both ends of a
+    step, hull(ends + disc) = hull(ends) (+) disc, which is built by an edge merge instead of
+    a hull of 4 x disc_points points (the same polygon, about 4x faster)."""
     shapes = []
+    disc = _disc(nib.disc_points) if nib.flex > 0 else None
+    scaled: dict[float, list[Point]] = {}
     for a, b in zip(states, states[1:]):
-        shapes.append({"type": "polygon", "points": convex_hull(footprint(a, nib) + footprint(b, nib))})
+        if disc is not None and a.pressure == b.pressure:
+            r = nib.flex * max(a.pressure, 0.0) / 2
+            hull = convex_hull(_ends(a, nib) + _ends(b, nib))
+            if r > 0:
+                if r not in scaled:
+                    scaled[r] = _from_lowest([(r * u, r * v) for u, v in disc])
+                pts = minkowski(hull, scaled[r], q_from_lowest=True)
+            else:
+                pts = hull
+        else:
+            pts = convex_hull(footprint(a, nib) + footprint(b, nib))
+        shapes.append({"type": "polygon", "points": pts})
     return shapes
