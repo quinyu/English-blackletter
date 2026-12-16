@@ -199,7 +199,7 @@ class Model:
             out, k = [], 0
             for n in lens:
                 out.append([(v[k + 2 * j], v[k + 2 * j + 1]) for j in range(n)]); k += 2 * n
-            return {"advance": g0["advance"], "strokes": out, "edge": g0.get("edge", [])}
+            return dict(g0, strokes=out)       # every other field (advance, edge, weight) kept
 
         def slen(st):
             return sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5 for a, b in zip(st, st[1:]))
