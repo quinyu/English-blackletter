@@ -104,6 +104,9 @@ def main():
     ap.add_argument("--eval-only")
     ap.add_argument("--no-floor", action="store_true",
                     help="draw the pen without its hairline floor (the fits before fit14)")
+    ap.add_argument("--angles", default="6,11,16,21,26",
+                    help="pen angles (deg) at which the fitted shapes are scored on the test words, "
+                         "after the fit; empty for none")
     a = ap.parse_args()
     F.FLOOR = not a.no_floor
     pages = a.pages.split(",")
@@ -148,13 +151,6 @@ def main():
     placed, composed = score_test(m, test, adv)
     print("fitted test placed", summary(placed), "composed", summary(composed), flush=True)
     angle_check = {}
-    for ang in [6.0, 11.0, 16.0, 21.0, 26.0]:
-        F.ANGLE = ang
-        mm = F.Model(m.g)
-        angle_check[str(ang)] = summary({key(w): E.composed_iou(mm, w, adv) for w in test
-                                         if all(k in mm.g for k in w.keys)})
-        print("angle", ang, angle_check[str(ang)], flush=True)
-    F.ANGLE = 16.0
     n_inst = {k: sum(w.keys.count(k) for w in train) for k in m.g}
     out = {
         "source": "Book of Kells main hand, fols " + ", ".join(pages) + " (archive.org leaves)",
@@ -186,7 +182,16 @@ def main():
             "placements_train": pl_train,
         },
     }
+    # Written now, so the fit survives an interrupted angle check, and again after each angle.
     json.dump(out, open(a.out, "w"), indent=1)
+    for ang in [float(x) for x in a.angles.split(",") if x.strip()]:
+        F.ANGLE = ang
+        mm = F.Model(m.g)
+        angle_check[str(ang)] = summary({key(w): E.composed_iou(mm, w, adv) for w in test
+                                         if all(k in mm.g for k in w.keys)})
+        print("angle", ang, angle_check[str(ang)], flush=True)
+        json.dump(out, open(a.out, "w"), indent=1)
+    F.ANGLE = 16.0
 
 
 if __name__ == "__main__":
