@@ -98,7 +98,7 @@ def summary(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
-    ap.add_argument("--pages", default="8v,9r,9v,10r")
+    ap.add_argument("--pages", default=",".join(PAGES))   # every page in PAGES
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--eval-only")
     ap.add_argument("--no-floor", action="store_true",

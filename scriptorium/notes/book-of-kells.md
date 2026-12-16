@@ -1395,7 +1395,7 @@ Records: `data/kells/f010v_lines.json` (`page_lines.py`), `f010v_nib.json`,
   - The 10r shift holds: the upright d is now the main form.
 - **st:** the ligature in *post* and *statere* (pooled 11 of 15). Every other s is round,
   including both s of *nouissimi* and *assinae*.
-- **The word et is the Et sign 15 of 15** (pooled 8v–10v 28 of 28). In-word e+t: *petro*,
+- **The word et is the Et sign 15 of 15** (10r and 10v together 28 of 28). In-word e+t: *petro*,
   joined (`%`).
 - **The long e-tongue at word end** is a habit throughout: *uenire, me, appare-, ore,
   reddere, statere, humilitate, correptione, debere, sedere, assinae*.
