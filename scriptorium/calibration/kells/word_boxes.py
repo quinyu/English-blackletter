@@ -16,16 +16,12 @@ from scipy import ndimage
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from calibration import broadnib  # noqa: E402
+from calibration.kells.fit_8v import body_rows  # noqa: E402
 
 GAP, MIN_W, X0, X1 = 10, 12, 350, 2180
 
 
-def body_rows(page, lines, line):
-    c = lines[line - 1]
-    d = broadnib.ink_mask(page[c - 90:c + 90, 560:2120])
-    p = ndimage.uniform_filter1d(d.mean(1), 3)
-    r = np.where(p > 0.5 * p.max())[0]
-    return c - 90 + int(r.min()), c - 90 + int(r.max())
+# body_rows: the fitter's (one definition of a line's body band).
 
 
 def boxes(page, lines, line):

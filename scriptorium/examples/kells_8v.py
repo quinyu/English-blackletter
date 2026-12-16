@@ -10,16 +10,12 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from scriptorium.backends import nib
 from scriptorium.glyphs import insular
-from scriptorium.skeleton import Stroke, sample
 from scriptorium.svg import to_svg
-from scriptorium.tools import RigidNib
 
 U = 6.0                                   # sheet units per nib width
 d = insular.load()
 shapes, labels = [], []
-tool = RigidNib(U)
 ang = d["nib"]["angle_deg"]
 order = ["a", "b", "c", "d", "D", "e", "%", "&", "f", "g", "h", "i", "l", "m", "N", "o", "p", "q",
          "R", "S", "$", "t", "u", "x", "z"]
@@ -27,23 +23,17 @@ x, y = 30.0, 60.0
 for k in order:
     if k not in d["glyphs"]:
         continue
-    g = d["glyphs"][k]
-    for i, st in enumerate(g["strokes"]):
-        pts = [(x + px * U, y + py * U) for px, py in st]
-        a = insular.edge_angle(pts) if i in g.get("edge_strokes", []) else ang
-        shapes += nib.render(sample(Stroke(pts, angle=[(0, a)] * 2, smooth=len(pts) > 2), a, 0.4), tool)
+    shapes += insular.glyph_shapes(d["glyphs"][k], U, (x, y), d)
     labels.append((x, y + 11 * U, k))
-    x += (g["measured_advance"] + 3.0) * U
+    x += (d["glyphs"][k]["measured_advance"] + 3.0) * U
     if x > 860:
         x, y = 30.0, y + 125
 y += 150
 words = ["dominis", "potest", "seruire", "inimicorum", "portam", "loquendum", "nesciat", "aNte"]
 x = 30.0
 for w in words:
-    st = insular.word(w.lower(), unit=U, origin=(x, y))
-    for s in st:
-        shapes += nib.render(sample(s, ang, 0.4), tool)
-    width = sum(d["glyphs"][k]["measured_advance"] for k in insular.keys_for(w.lower())) * U
+    sh, width = insular.word_shapes(w.lower(), U, (x, y), data=d)
+    shapes += sh
     x += width + 6 * U
     if x > 760:
         x, y = 30.0, y + 110
@@ -89,7 +79,6 @@ PAGE_BLOCKS = [
     ]),
 ]
 U2, PITCH, GAP = 4.6, 14.75, 3.5   # the written lines span x 350-2180 px = 200 nib widths
-tool2 = RigidNib(U2)
 y = y + 190
 for page, block in PAGE_BLOCKS:
     first, last = block[0][0], block[-1][0]
@@ -98,9 +87,9 @@ for page, block in PAGE_BLOCKS:
     for n, text in block:
         x = 30.0
         for w in text.split():
-            for s_ in insular.word(w, unit=U2, origin=(x, y)):
-                shapes += nib.render(sample(s_, ang, 0.4), tool2)
-            x += (sum(d["glyphs"][k]["measured_advance"] for k in insular.keys_for(w)) + GAP) * U2
+            sh, width = insular.word_shapes(w, U2, (x, y), data=d)
+            shapes += sh
+            x += width + GAP * U2
         labels.append((x + 4, y + 20, str(n)))
         y += PITCH * U2
     y += 60

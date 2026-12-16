@@ -1,10 +1,11 @@
 """Sixteen Et signs (&) of Kells Hand A, pen-executed. Run: python examples/kells_et.py
 
-Each Et is drawn with the measured pen (16 degrees, the fitted skeleton's nib) from a
-skeleton sampled from the scribe's own variation: the Et refitted on each of its 12
-instances on 10r (data/kells/et_instances.json, calibration/kells/et_instances.py), its
-principal components, and normal scores with the measured variances. Below them, the 12
-measured instance shapes themselves. Writes kells_et.svg / kells_et.png.
+Each Et is drawn with the hand's pen at its measured weight (insular.pen: nib angle, hairline
+floor, and the Et's own heavier width and floor) from a skeleton sampled from the scribe's
+variation: the Et refitted on each of its 12 instances on 10r, the fit's own noise
+subtracted (data/kells/et_instances.json, calibration/kells/et_instances.py), normal
+scores on the remaining principal directions. Below them, the 12 measured instance shapes
+themselves (these still carry the fit noise). Writes kells_et.svg / kells_et.png.
 """
 import json
 import pathlib
@@ -15,65 +16,55 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scriptorium.backends import nib
 from scriptorium.glyphs import insular
-from scriptorium.skeleton import Stroke, sample
 from scriptorium.svg import to_svg
-from scriptorium.tools import RigidNib
 
 U = 18.0                                   # sheet units per nib width
 d = insular.load()
-ang = d["nib"]["angle_deg"]
+g0 = d["glyphs"]["&"]
 var = json.load(open(ROOT / "data" / "kells" / "et_instances.json"))
 lens = var["stroke_lengths"]
-P = np.array([i["points"] for i in var["instances"]], float)
-P = P - P.mean(axis=1, keepdims=True)
-mean = P.mean(axis=0)
-X = (P - mean).reshape(len(P), -1)
-_, s, Vt = np.linalg.svd(X, full_matrices=False)
-sd = s / np.sqrt(len(P) - 1)               # component standard deviations
-offset = np.array(d["glyphs"]["&"]["strokes"][0][0]) - mean[0]   # back to glyph coordinates
+mean = np.array(var["mean_centred"])
+ev = np.array(var["scribe_cov_eigenvalues"])
+evec = np.array(var["scribe_cov_eigenvectors"])
+offset = np.array(g0["strokes"][0][0]) - mean[0]      # centred shape back to glyph coordinates
 rng = np.random.default_rng(16)
 
 
 def strokes(flat):
-    pts, out, k = flat.reshape(-1, 2) + offset, [], 0
+    pts, out, k = np.asarray(flat).reshape(-1, 2) + offset, [], 0
     for n in lens:
         out.append([tuple(p) for p in pts[k:k + n]]); k += n
     return out
 
 
-def draw(strk, x, y):
-    sh = []
-    for st in strk:
-        pts = [(x + px * U, y + py * U) for px, py in st]
-        sh += nib.render(sample(Stroke(pts, angle=[(0, ang)] * 2, smooth=len(pts) > 2), ang, 0.4),
-                         RigidNib(U))
-    return sh
+def draw(flat, x, y):
+    return insular.glyph_shapes(dict(g0, strokes=strokes(flat)), U, (x, y), d)
 
 
 shapes, labels = [], []
-pitch = 10.5 * U
-row = 11 * U
-top2 = 3 * U + 2 * row + 4 * U
+pitch, row = 10.5 * U, 11 * U
 for n in range(16):
-    z = rng.normal(0, sd)
-    flat = mean.reshape(-1) + z @ Vt
-    shapes += draw(strokes(flat), 30 + (n % 8) * pitch, 3 * U + (n // 8) * row)
-labels.append((30, 3 * U + 2 * row - 2 * U, "Sixteen Et signs, sampled from the scribe's measured variation "
-                        f"(12 instances on 10r; median point sd {var['sd_median']} nib widths)"))
+    flat = mean.reshape(-1) + evec @ (rng.normal(size=len(ev)) * np.sqrt(ev))
+    shapes += draw(flat, 30 + (n % 8) * pitch, 3 * U + (n // 8) * row)
+labels.append((30, 3 * U + 2 * row - 2 * U,
+               "Sixteen Et signs, sampled from the scribe's variation (12 instances on 10r; median "
+               f"point sd {var['sd_median_scribe']} nib widths after removing the fit's own noise, "
+               f"{var['sd_median_fit_noise']})"))
+top2 = 3 * U + 2 * row + 4 * U
 for n, inst in enumerate(var["instances"]):
-    flat = (np.array(inst["points"]) - np.array(inst["points"]).mean(axis=0)).reshape(-1)
-    x = 30 + (n % 8) * pitch; y = top2 + (n // 8) * row
-    shapes += draw(strokes(flat), x, y)
+    P = np.array(inst["points"])
+    x, y = 30 + (n % 8) * pitch, top2 + (n // 8) * row
+    shapes += draw(P - P.mean(axis=0), x, y)
     labels.append((x, y + 7 * U, "10r l" + inst["word"].split(":")[1]))
 labels.append((30, top2 + 2 * row - 2 * U, "The 12 measured instances (each Et refitted on its own ink)"))
 H = top2 + 2 * row
+W = 30 + 8 * pitch
 out = ROOT / "kells_et.svg"
-out.write_text(to_svg(shapes, 30 + 8 * pitch, H, labels))
+out.write_text(to_svg(shapes, W, H, labels))
 try:
     from PIL import Image, ImageDraw
-    img = Image.new("RGB", (int(30 + 8 * pitch), int(H)), (244, 240, 232))
+    img = Image.new("RGB", (int(W), int(H)), (244, 240, 232))
     dr = ImageDraw.Draw(img)
     for sh in shapes:
         dr.polygon(sh["points"], fill=(26, 22, 18))

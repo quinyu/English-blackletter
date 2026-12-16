@@ -18,7 +18,9 @@ import math
 import pathlib
 import random
 
-from ..skeleton import Stroke
+from ..backends import nib
+from ..skeleton import Stroke, sample
+from ..tools import RigidNib
 
 DATA = pathlib.Path(__file__).resolve().parents[2] / "data" / "hands" / "kells_8v_majuscule.json"
 ROUND = set("aeo")
@@ -101,17 +103,70 @@ def glyph(key: str, data: dict | None = None) -> dict:
     return d["glyphs"][key]
 
 
+def pen(unit: float = 1.0, data: dict | None = None, g: dict | None = None,
+        disc_points: int = 12) -> RigidNib:
+    """The rigid nib of the hand at `unit` sheet units per nib width.
+
+    The pen is the instrument's: a segment of W - f swelled by a disc of diameter f (the
+    hairline floor, data["nib"]["floor_nibs"]; 0 in fits made before the floor), so a stroke
+    along the nib edge is f wide and one across it W. A glyph with a measured "weight"
+    (written heavier than the text, e.g. the Et sign) uses its own width and floor."""
+    d = data or load()
+    w, f = 1.0, d["nib"].get("floor_nibs", 0.0)
+    if g and g.get("weight"):
+        w, f = g["weight"]["width_nibs"], g["weight"]["floor_nibs"]
+    return RigidNib((w - f) * unit, flex=f * unit, disc_points=disc_points)
+
+
+def glyph_strokes(g: dict, unit: float = 1.0, origin=(0.0, 0.0), angle: float | None = None,
+                  data: dict | None = None) -> list[Stroke]:
+    """A glyph's strokes placed at `origin` (its left edge on the body top line)."""
+    a0 = angle if angle is not None else (data or load())["nib"]["angle_deg"]
+    out = []
+    for i, st in enumerate(g["strokes"]):
+        pts = [(px * unit + origin[0], py * unit + origin[1]) for px, py in st]
+        a = edge_angle(pts) if i in g.get("edge_strokes", []) else a0
+        out.append(Stroke(pts, angle=[(0, a)] * 2, smooth=len(pts) > 2))
+    return out
+
+
+def glyph_shapes(g: dict, unit: float = 1.0, origin=(0.0, 0.0), data: dict | None = None,
+                 step: float = 0.4) -> list[dict]:
+    """Rendered polygons of one glyph, drawn with its own pen."""
+    d = data or load()
+    tool = pen(unit, d, g)
+    shapes = []
+    for st in glyph_strokes(g, unit, origin, data=d):
+        shapes += nib.render(sample(st, st.angle[0][1], step), tool)
+    return shapes
+
+
+def advance(k: str, data: dict | None = None) -> float:
+    g = glyph(k, data)
+    return g.get("measured_advance", g["advance"])
+
+
+def word_shapes(text: str, unit: float = 1.0, origin=(0.0, 0.0), mode: str = "majority",
+                seed: int = 0, data: dict | None = None, spacing: float = 1.0,
+                step: float = 0.4) -> tuple[list[dict], float]:
+    """Rendered polygons of a word (each letter with its own pen) and its width in sheet
+    units; letters advanced by the measured spacing."""
+    d = data or load()
+    x, shapes = 0.0, []
+    for k in keys_for(text, mode, seed):
+        shapes += glyph_shapes(glyph(k, d), unit, (origin[0] + x * unit, origin[1]), d, step)
+        x += advance(k, d) * spacing
+    return shapes, x * unit
+
+
 def word(text: str, unit: float = 1.0, origin=(0.0, 0.0), mode: str = "majority",
          seed: int = 0, data: dict | None = None, spacing: float = 1.0) -> list[Stroke]:
-    """Strokes for a word, letters advanced by the spacing measured on 8v."""
+    """Strokes for a word, letters advanced by the measured spacing. (Strokes carry no
+    pen; to draw a word with each letter's own pen, use word_shapes.)"""
     d = data or load()
     x = 0.0
     out = []
     for k in keys_for(text, mode, seed):
-        g = glyph(k, d)
-        for i, st in enumerate(g["strokes"]):
-            pts = [((px + x) * unit + origin[0], py * unit + origin[1]) for px, py in st]
-            a = edge_angle(pts) if i in g.get("edge_strokes", []) else d["nib"]["angle_deg"]
-            out.append(Stroke(pts, angle=[(0, a)] * 2, smooth=len(pts) > 2))
-        x += g.get("measured_advance", g["advance"]) * spacing
+        out += glyph_strokes(glyph(k, d), unit, (origin[0] + x * unit, origin[1]), data=d)
+        x += advance(k, d) * spacing
     return out

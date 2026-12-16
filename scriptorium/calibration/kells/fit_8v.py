@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT))
 from calibration import broadnib                      # noqa: E402
 from calibration.fit_textura import nelder_mead       # noqa: E402
 from calibration.kells.insular_init import INIT, BODY, EDGE, WEIGHT  # noqa: E402
+from scriptorium.glyphs.insular import edge_angle  # noqa: E402
 from scriptorium.backends import nib                  # noqa: E402
 from scriptorium.skeleton import Stroke, sample       # noqa: E402
 from scriptorium.tools import RigidNib                # noqa: E402
@@ -109,11 +110,8 @@ def strokes_of(glyph, x, dy, word):
     return [[(px * u + x * u, py * u + oy) for px, py in st] for st in glyph["strokes"]]
 
 
-def edge_angle(pts):
-    """Page-convention angle (deg) of a stroke's chord: an edge-on nib follows it."""
-    import math
-    (x0, y0), (x1, y1) = pts[0], pts[-1]
-    return math.degrees(math.atan2(-(y1 - y0), x1 - x0))
+# edge_angle: the engine's own (scriptorium.glyphs.insular), so the fitter and the renderers
+# turn an edge-on nib the same way.
 
 
 # Hairline floor. The instrument's pen is w(h) = sqrt((W sin(h - a))^2 + f^2): even a stroke
