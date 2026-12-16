@@ -1236,42 +1236,39 @@ straight stroke should be stated as straight (two or three points), not left to 
 
 ### The Et's weight: measured, not a pen turn (follow-up to the two faults above)
 
-**Is the thick bowl a turned pen?** `calibration/kells/weight_map.py` takes each letter's
-page skeleton, reads the ink width at every skeleton pixel, and subtracts the width the
-page's pooled pen (angle, W, floor from the broad-nib instrument) would make in that
-direction. The ownership mask that decides which pixels belong to the letter is drawn with
-the page pen and the floor, never with the glyph's own weight. Medians of the residual, in
-nib widths, on the training words of the four pages:
+**Is the thick bowl a turned pen?** `calibration/kells/weight_map.py` takes the page
+instrument's own samples (`broadnib.skeleton_samples`: skeleton pixels away from junctions
+and stroke ends, locally straight, direction and width at each), keeps those inside one
+letter's fitted strokes, and subtracts the width the page's pooled pen (angle, W, floor)
+would make in that direction. The ownership mask is drawn with the page pen and its floor,
+never with the glyph's own weight. Then the instrument's one-angle model (a fixed pen, no
+turn) is fitted to each glyph's samples alone. In page nib widths, on the training words
+of the four pages:
 
-| glyph | instances | residual median | share ≥ 0.15 heavier |
-|---|---|---|---|
-| & | 8 | +0.150 | 50% |
-| o | 39 | −0.007 | 15% |
-| e | 77 | +0.014 | 24% |
-| a | 67 | +0.006 | 21% |
-| c | 23 | +0.011 | 22% |
+| glyph | samples | angle | W | floor | rms / W | residual median | share ≥ 0.15 heavier |
+|---|---|---|---|---|---|---|---|
+| & | 1060 | 13.0° | 1.21 | 0.25 | 0.071 | +0.118 | 40% |
+| o | 3147 | 13.0° | 0.98 | 0.15 | 0.067 | −0.012 | 10% |
+| e | 3508 | 15.0° | 1.03 | 0.16 | 0.067 | +0.014 | 13% |
+| a | 4143 | 14.5° | 1.00 | 0.20 | 0.048 | +0.006 | 11% |
+| c | 1080 | 17.0° | 1.03 | 0.15 | 0.064 | +0.020 | 15% |
 
-The plain bowls (o, c, e, a) match the pen; half the Et's skeleton is 0.15 nib widths or
-more heavier than the pen predicts. Fitted to the Et's own pixels, the instrument's
-one-angle model (a fixed pen, no turn) passes its gate (36 direction bins, rms 7% of W) and
-gives, in page nib widths:
+All five pass the instrument's gate (36 direction bins). The round letters match the page
+pen. The Et has the same angle as o, and its mark is about a fifth wider with a heavier
+floor. A fixed pen with more weight explains the thick top and bottom of the bowl, and it
+fits as well as o does, so a turned pen is not needed. Pressure or a fuller pen-load
+would both do it; the ink cannot tell which. The weight is stored per glyph (`WEIGHT` in
+`calibration/kells/insular_init.py`) and used by the fitter and the renderers. It is
+measured, not fitted.
 
-| glyph | angle | W | floor | rms / W |
-|---|---|---|---|---|
-| & | 12.0° | 1.19 | 0.33 | 0.072 |
-| o | 12.5° | 0.99 | 0.10 | 0.076 |
-| e | 13.5° | 1.03 | 0.14 | 0.078 |
-| a | 12.5° | 1.01 | 0.19 | 0.061 |
-
-(Rerun with the floor-pen ownership mask; the first run, with the bare pen, gave the Et
-11.5°, 1.19, 0.34, the values stored. Every glyph alike reads 2.5–4° flatter than the page
-pool of 16°; I have not traced why.) The Et
-has the same pen angle as the round letters; what differs is a mark about a fifth wider
-and a floor twice to three times as heavy. A fixed pen with more weight explains the thick
-top and bottom of the bowl, and it fits as well as o does, so a turned pen is not needed.
-Pressure or a fuller pen-load would both do it; the ink cannot tell which. The weight is
-stored per glyph (`WEIGHT` in `calibration/kells/insular_init.py`) and used by the fitter
-and the renderers. It is measured, not fitted.
+*Means corrected on the way.* The first version of weight_map used its own sampler, which
+kept pixels at junctions and stroke ends. That gave the Et 1.19 / 0.34 at 11.5–12°, and
+every glyph read 2.5–4° flatter than the page's 16°. Running the four sampler variants
+side by side (none, curvature filter, end/junction filter, both) showed that the
+end/junction filter alone accounts for the difference. That is the filter the instrument
+was benched with, so weight_map now calls the instrument's own sampler rather than a copy
+of it. (`broadnib.samples` is unchanged: identical output on a 10r band, 9171 samples.)
+fit14 was started with the old 1.19 / 0.34; fit15 uses 1.21 / 0.25.
 
 **The hairline floor.** The instrument's model is w(h) = √((W sin(h−a))² + f²). The
 renderer's rigid pen had no floor, so every hand-wide hairline came out too thin. The pen

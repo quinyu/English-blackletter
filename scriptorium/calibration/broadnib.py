@@ -50,8 +50,11 @@ def ink_mask(rgb: np.ndarray, blur: float = 1.0) -> np.ndarray:
     return dark
 
 
-def samples(dark: np.ndarray, radius: int = 6, max_curve: float = 0.08):
-    """(direction_deg, width_px) at clean skeleton pixels."""
+def skeleton_samples(dark: np.ndarray, radius: int = 6, max_curve: float = 0.08):
+    """(ys, xs, direction_deg, width_px) at clean skeleton pixels: kept away from junctions
+    and stroke ends by about a stroke width, and locally straight (eigenvalue ratio of the
+    skeleton neighbourhood <= max_curve). The pixel positions let a caller keep only the
+    samples of one letter (calibration/kells/weight_map.py)."""
     sk = skeletonize(dark)
     dt = ndimage.distance_transform_edt(dark)
     nb = ndimage.convolve(sk.astype(np.int32), np.ones((3, 3), np.int32), mode="constant") - 1
@@ -64,7 +67,7 @@ def samples(dark: np.ndarray, radius: int = 6, max_curve: float = 0.08):
     pts = np.stack([np.nonzero(sk)[0], np.nonzero(sk)[1]], 1)
     from scipy.spatial import cKDTree
     tree = cKDTree(pts)
-    dirs, widths = [], []
+    oy, ox, dirs, widths = [], [], [], []
     for y, x in zip(ys, xs):
         idx = tree.query_ball_point((y, x), radius)
         if len(idx) < radius:
@@ -75,8 +78,14 @@ def samples(dark: np.ndarray, radius: int = 6, max_curve: float = 0.08):
             continue
         vy, vx = evec[:, 1]
         h = math.degrees(math.atan2(-vy, vx)) % 180.0      # page convention, y up
-        dirs.append(h); widths.append(2 * dt[y, x] - 1)
-    return np.array(dirs), np.array(widths)
+        oy.append(y); ox.append(x); dirs.append(h); widths.append(2 * dt[y, x] - 1)
+    return np.array(oy, int), np.array(ox, int), np.array(dirs), np.array(widths)
+
+
+def samples(dark: np.ndarray, radius: int = 6, max_curve: float = 0.08):
+    """(direction_deg, width_px) at clean skeleton pixels (see skeleton_samples)."""
+    _ys, _xs, dirs, widths = skeleton_samples(dark, radius, max_curve)
+    return dirs, widths
 
 
 # Validity gate, set on the bench (majuscule_bench.py --scope): round test pages fill all

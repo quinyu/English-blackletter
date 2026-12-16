@@ -2,14 +2,15 @@
 
 For every placed instance of a glyph (training words, placements from the installed fit):
 
-1. the page ink of the word's line band (broadnib.ink_mask) is skeletonised;
-2. skeleton pixels are kept if they lie within the letter's own fitted strokes (rendered
-   at page resolution with that page's nib, dilated by half a nib width) and are not
-   closer to a neighbouring letter's strokes;
-3. at each kept pixel: width = 2*EDT - 1, direction from a PCA of skeleton pixels within
-   RADIUS (curved spots are kept: a bowl is curved everywhere), and the width the page's
-   pooled pen (broadnib angle a, width W, floor f) predicts for that direction,
-   w(h) = sqrt((W sin(h - a))^2 + f^2);
+1. the page ink of the word's line band (broadnib.ink_mask) is sampled by the instrument's
+   own sampler (broadnib.skeleton_samples: skeleton pixels away from junctions and stroke
+   ends by about a stroke width, locally straight, direction from a PCA of the skeleton
+   within 6 px, width = 2*EDT - 1), the same samples the page pen was measured from;
+2. samples are kept if they lie within the letter's own fitted strokes (rendered at page
+   resolution with that page's pen, widened by half a nib width) and are not closer to a
+   neighbouring letter's strokes;
+3. at each kept sample, the width the page's pooled pen (broadnib angle a, width W,
+   floor f) predicts for that direction, w(h) = sqrt((W sin(h - a))^2 + f^2);
 4. the residual (measured - predicted, in nib widths) and the pen angle that would explain
    the measured width are pooled on a grid in the glyph's own units.
 
@@ -34,8 +35,6 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
-from scipy.spatial import cKDTree
-from skimage.morphology import skeletonize
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -48,7 +47,6 @@ from scriptorium.tools import RigidNib                # noqa: E402
 
 FIT = ROOT / "data" / "hands" / "kells_8v_majuscule.json"
 NIBS = {"8v": "f008v", "9r": "f009r", "9v": "f009v", "10r": "f010r"}
-RADIUS = 5
 GRID = 0.5            # glyph units per grid cell
 
 
@@ -70,21 +68,6 @@ def letter_ink(glyph, lx, oy, nib_px, angle, shape, floor_px=0.0):
         for sh in nib.render(sample(s, a, 1.0), RigidNib(nib_px - floor_px, flex=floor_px)):
             d.polygon(sh["points"], fill=255)
     return np.asarray(img) > 127
-
-
-def directions(sk, ys, xs):
-    pts = np.stack(np.nonzero(sk), 1)
-    tree = cKDTree(pts)
-    out = np.full(len(ys), np.nan)
-    for n, (y, x) in enumerate(zip(ys, xs)):
-        idx = tree.query_ball_point((y, x), RADIUS)
-        if len(idx) < RADIUS:
-            continue
-        P = pts[idx].astype(float); P -= P.mean(0)
-        ev, evec = np.linalg.eigh(P.T @ P)
-        vy, vx = evec[:, 1]
-        out[n] = math.degrees(math.atan2(-vy, vx)) % 180.0
-    return out
 
 
 def implied_angle(h, w, W, f, a0):
@@ -117,8 +100,7 @@ def measure(key, fit):
             masks = [letter_ink(glyphs[k], x0 + p["xs"][i] * F.W_PX, oy, nib_px, a, band.shape, f)
                      for i, k in enumerate(keys)]
             dist = [ndimage.distance_transform_edt(~m) for m in masks]
-            sk = skeletonize(band)
-            dt = ndimage.distance_transform_edt(band)
+            SY, SX, SH, SW = broadnib.skeleton_samples(band)   # the instrument's own samples
             for i, k in enumerate(keys):
                 if k != key:
                     continue
@@ -126,16 +108,13 @@ def measure(key, fit):
                 if len(keys) > 1:
                     others = np.min([d for j, d in enumerate(dist) if j != i], axis=0)
                     own &= dist[i] < others
-                ys, xs = np.nonzero(sk & own)
+                sel = own[SY, SX]
+                ys, xs, hs, ws = SY[sel], SX[sel], SH[sel], SW[sel]
                 if not len(ys):
                     continue
-                hs = directions(sk, ys, xs)
                 lx = x0 + p["xs"][i] * F.W_PX
                 rec = []
-                for y, x, h in zip(ys, xs, hs):
-                    if np.isnan(h):
-                        continue
-                    w = 2 * dt[y, x] - 1
+                for y, x, h, w in zip(ys, xs, hs, ws):
                     pred = math.sqrt((W * math.sin(math.radians(h - a))) ** 2 + f * f)
                     rec.append(((x - lx) / F.W_PX, (y - oy) / F.W_PX, h, w / W, (w - pred) / W,
                                 implied_angle(h, w, W, f, a)))
