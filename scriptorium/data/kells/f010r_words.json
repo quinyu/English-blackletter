@@ -1,0 +1,383 @@
+{
+ "leaf_image": "p0020.jpg",
+ "folio": "10r",
+ "about": "Word boxes for the glyph fit (calibration/kells/fit_kells.py): ink-gap segments of each line's body band (calibration/kells/word_boxes.py), read with the text. keys: lower case = that letter; N R S majuscule forms; D upright d, d uncial d; & the Et sign (the word et only); % e joined to t; $ the st ligature. train = upper lines (the shape fit), test = lower lines (never seen by it). A note marks a box trimmed by hand.",
+ "train": [
+  {
+   "line": 1,
+   "x0": 674,
+   "x1": 1148,
+   "keys": "StaNtfoRiS"
+  },
+  {
+   "line": 1,
+   "x0": 1159,
+   "x1": 1428,
+   "keys": "SeDeNS"
+  },
+  {
+   "line": 1,
+   "x0": 1451,
+   "x1": 1900,
+   "keys": "iNNauicula"
+  },
+  {
+   "line": 2,
+   "x0": 399,
+   "x1": 508,
+   "keys": "biS"
+  },
+  {
+   "line": 2,
+   "x0": 537,
+   "x1": 851,
+   "keys": "paRabu"
+  },
+  {
+   "line": 2,
+   "x0": 861,
+   "x1": 996,
+   "keys": "laS"
+  },
+  {
+   "line": 2,
+   "x0": 1021,
+   "x1": 1321,
+   "keys": "expoNit"
+  },
+  {
+   "line": 2,
+   "x0": 1376,
+   "x1": 2132,
+   "keys": "&DeSemiNeSupeR"
+  },
+  {
+   "line": 3,
+   "x0": 468,
+   "x1": 705,
+   "keys": "%Ram",
+   "note": "p-et-ram: e joined to t, not the Et sign"
+  },
+  {
+   "line": 3,
+   "x0": 737,
+   "x1": 1117,
+   "keys": "&SpiNaS"
+  },
+  {
+   "line": 3,
+   "x0": 1147,
+   "x1": 1459,
+   "keys": "&iNboN"
+  },
+  {
+   "line": 3,
+   "x0": 1469,
+   "x1": 1752,
+   "keys": "ateRRa"
+  },
+  {
+   "line": 4,
+   "x0": 1179,
+   "x1": 1526,
+   "keys": "degRaNo"
+  },
+  {
+   "line": 4,
+   "x0": 1549,
+   "x1": 1844,
+   "keys": "SiNapiS"
+  },
+  {
+   "line": 4,
+   "x0": 1866,
+   "x1": 2081,
+   "keys": "&feR"
+  },
+  {
+   "line": 5,
+   "x0": 722,
+   "x1": 978,
+   "keys": "meNto"
+  },
+  {
+   "line": 5,
+   "x0": 1512,
+   "x1": 1862,
+   "keys": "&DeRete"
+  },
+  {
+   "line": 6,
+   "x0": 920,
+   "x1": 1304,
+   "keys": "abScoNSo"
+  },
+  {
+   "line": 6,
+   "x0": 1336,
+   "x1": 1755,
+   "keys": "&DeboNa"
+  },
+  {
+   "line": 6,
+   "x0": 1770,
+   "x1": 2119,
+   "keys": "maRgaRe"
+  },
+  {
+   "line": 7,
+   "x0": 382,
+   "x1": 633,
+   "keys": "maRe"
+  },
+  {
+   "line": 7,
+   "x0": 1259,
+   "x1": 1509,
+   "keys": "capite"
+  },
+  {
+   "line": 7,
+   "x0": 1534,
+   "x1": 1827,
+   "keys": "iNDiSco"
+  },
+  {
+   "line": 8,
+   "x0": 468,
+   "x1": 871,
+   "keys": "equiNque"
+  },
+  {
+   "line": 8,
+   "x0": 894,
+   "x1": 1240,
+   "keys": "paNibuS"
+  },
+  {
+   "line": 8,
+   "x0": 1260,
+   "x1": 1635,
+   "keys": "&DuobuS"
+  },
+  {
+   "line": 8,
+   "x0": 1658,
+   "x1": 1992,
+   "keys": "piScibuS"
+  },
+  {
+   "line": 8,
+   "x0": 2012,
+   "x1": 2107,
+   "keys": "iN"
+  },
+  {
+   "line": 9,
+   "x0": 375,
+   "x1": 912,
+   "keys": "quiNquemilia"
+  },
+  {
+   "line": 9,
+   "x0": 923,
+   "x1": 1308,
+   "keys": "homiNum"
+  },
+  {
+   "line": 10,
+   "x0": 570,
+   "x1": 1061,
+   "keys": "SupeRmaRe"
+  },
+  {
+   "line": 10,
+   "x0": 1077,
+   "x1": 1459,
+   "keys": "ambulat"
+  },
+  {
+   "line": 10,
+   "x0": 1477,
+   "x1": 1855,
+   "keys": "&p%Rum"
+  },
+  {
+   "line": 10,
+   "x0": 1881,
+   "x1": 2044,
+   "keys": "meR"
+  }
+ ],
+ "test": [
+  {
+   "line": 11,
+   "x0": 597,
+   "x1": 870,
+   "keys": "aNibuS"
+  },
+  {
+   "line": 11,
+   "x0": 902,
+   "x1": 1273,
+   "keys": "lauaNDiS"
+  },
+  {
+   "line": 11,
+   "x0": 1296,
+   "x1": 1591,
+   "keys": "&DehiS"
+  },
+  {
+   "line": 11,
+   "x0": 1615,
+   "x1": 2062,
+   "keys": "quaeDeoRe"
+  },
+  {
+   "line": 12,
+   "x0": 376,
+   "x1": 632,
+   "keys": "exeuNt"
+  },
+  {
+   "line": 12,
+   "x0": 1440,
+   "x1": 1745,
+   "keys": "omiNem"
+  },
+  {
+   "line": 12,
+   "x0": 1759,
+   "x1": 1897,
+   "keys": "NoN"
+  },
+  {
+   "line": 12,
+   "x0": 1907,
+   "x1": 2124,
+   "keys": "quae"
+  },
+  {
+   "line": 13,
+   "x0": 369,
+   "x1": 763,
+   "keys": "iNtRaNt"
+  },
+  {
+   "line": 13,
+   "x0": 1153,
+   "x1": 1560,
+   "keys": "fimbRiam"
+  },
+  {
+   "line": 14,
+   "x0": 1243,
+   "x1": 1459,
+   "keys": "multa"
+  },
+  {
+   "line": 15,
+   "x0": 837,
+   "x1": 1033,
+   "keys": "lieRiS"
+  },
+  {
+   "line": 15,
+   "x0": 1057,
+   "x1": 1292,
+   "keys": "quam"
+  },
+  {
+   "line": 15,
+   "x0": 1428,
+   "x1": 1711,
+   "keys": "emoNio"
+  },
+  {
+   "line": 16,
+   "x0": 825,
+   "x1": 1169,
+   "keys": "paNibuS"
+  },
+  {
+   "line": 16,
+   "x0": 1200,
+   "x1": 1567,
+   "keys": "&pauciS"
+  },
+  {
+   "line": 16,
+   "x0": 1589,
+   "x1": 1976,
+   "keys": "piScibuS"
+  },
+  {
+   "line": 16,
+   "x0": 1996,
+   "x1": 2091,
+   "keys": "iN"
+  },
+  {
+   "line": 17,
+   "x0": 373,
+   "x1": 725,
+   "keys": "quattuoR"
+  },
+  {
+   "line": 17,
+   "x0": 756,
+   "x1": 911,
+   "keys": "mili"
+  },
+  {
+   "line": 17,
+   "x0": 921,
+   "x1": 1342,
+   "keys": "auiRoRum"
+  },
+  {
+   "line": 17,
+   "x0": 1383,
+   "x1": 1825,
+   "keys": "&Saducaei"
+  },
+  {
+   "line": 17,
+   "x0": 1858,
+   "x1": 2140,
+   "keys": "p%uNt"
+  },
+  {
+   "line": 18,
+   "x0": 644,
+   "x1": 945,
+   "keys": "SigNum"
+  },
+  {
+   "line": 18,
+   "x0": 972,
+   "x1": 1539,
+   "keys": "&DefeRmeNto"
+  },
+  {
+   "line": 18,
+   "x0": 1566,
+   "x1": 2108,
+   "keys": "faRiSaeoRum"
+  },
+  {
+   "line": 19,
+   "x0": 982,
+   "x1": 1191,
+   "keys": "p%Ri"
+  },
+  {
+   "line": 19,
+   "x0": 1208,
+   "x1": 1738,
+   "keys": "SupeRp%Ram",
+   "note": "x1 trimmed: filler"
+  }
+ ]
+}

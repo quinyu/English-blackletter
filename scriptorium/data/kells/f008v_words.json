@@ -1,0 +1,191 @@
+{
+ "leaf_image": "p0017.jpg",
+ "folio": "8v",
+ "about": "Word boxes for the glyph fit (calibration/kells/fit_kells.py): ink-gap segments of each line's body band (calibration/kells/word_boxes.py), read with the text. keys: lower case = that letter; N R S majuscule forms; D upright d, d uncial d; & the Et sign (the word et only); % e joined to t; $ the st ligature. train = upper lines (the shape fit), test = lower lines (never seen by it). A note marks a box trimmed by hand.",
+ "train": [
+  {
+   "line": 1,
+   "x0": 558,
+   "x1": 864,
+   "keys": "exegipto"
+  },
+  {
+   "line": 1,
+   "x0": 889,
+   "x1": 1363,
+   "keys": "iNNazaR%h"
+  },
+  {
+   "line": 1,
+   "x0": 1616,
+   "x1": 1973,
+   "keys": "baptiSma"
+  },
+  {
+   "line": 2,
+   "x0": 1123,
+   "x1": 1433,
+   "keys": "iohaNNiS"
+  },
+  {
+   "line": 2,
+   "x0": 1450,
+   "x1": 1844,
+   "keys": "iNioRdaNe"
+  },
+  {
+   "line": 4,
+   "x0": 399,
+   "x1": 514,
+   "keys": "xl"
+  },
+  {
+   "line": 4,
+   "x0": 539,
+   "x1": 836,
+   "keys": "DiebuS"
+  },
+  {
+   "line": 4,
+   "x0": 1222,
+   "x1": 1471,
+   "keys": "iohaNN"
+  },
+  {
+   "line": 4,
+   "x0": 1483,
+   "x1": 2016,
+   "keys": "eStRadituSe$"
+  },
+  {
+   "line": 5,
+   "x0": 411,
+   "x1": 737,
+   "keys": "SeceSSit"
+  },
+  {
+   "line": 5,
+   "x0": 1765,
+   "x1": 2030,
+   "keys": "p%Rum",
+   "note": "x1 trimmed: line filler"
+  },
+  {
+   "line": 6,
+   "x0": 997,
+   "x1": 1397,
+   "keys": "piScatoReS"
+  },
+  {
+   "line": 6,
+   "x0": 1416,
+   "x1": 1790,
+   "keys": "coNuocat",
+   "note": "x1 trimmed: ornament"
+  },
+  {
+   "line": 7,
+   "x0": 1469,
+   "x1": 1868,
+   "keys": "maNdata"
+  },
+  {
+   "line": 7,
+   "x0": 1919,
+   "x1": 2145,
+   "keys": "addiS"
+  },
+  {
+   "line": 8,
+   "x0": 900,
+   "x1": 1245,
+   "keys": "loquituR"
+  },
+  {
+   "line": 9,
+   "x0": 415,
+   "x1": 631,
+   "keys": "lueRe"
+  },
+  {
+   "line": 9,
+   "x0": 682,
+   "x1": 1468,
+   "keys": "legemSeDaDimpleRe"
+  }
+ ],
+ "test": [
+  {
+   "line": 10,
+   "x0": 402,
+   "x1": 531,
+   "keys": "dum"
+  },
+  {
+   "line": 10,
+   "x0": 1407,
+   "x1": 1860,
+   "keys": "iNimicoRum"
+  },
+  {
+   "line": 11,
+   "x0": 1035,
+   "x1": 1340,
+   "keys": "NeSciat"
+  },
+  {
+   "line": 11,
+   "x0": 1366,
+   "x1": 1651,
+   "keys": "SiNi$Ra"
+  },
+  {
+   "line": 14,
+   "x0": 415,
+   "x1": 871,
+   "keys": "loqueNDum"
+  },
+  {
+   "line": 15,
+   "x0": 700,
+   "x1": 986,
+   "keys": "pote$"
+  },
+  {
+   "line": 15,
+   "x0": 1002,
+   "x1": 1623,
+   "keys": "DuobuSdomiNiS"
+  },
+  {
+   "line": 15,
+   "x0": 1647,
+   "x1": 1949,
+   "keys": "SeRuiRe"
+  },
+  {
+   "line": 17,
+   "x0": 1371,
+   "x1": 1673,
+   "keys": "iNoculo"
+  },
+  {
+   "line": 18,
+   "x0": 1151,
+   "x1": 1340,
+   "keys": "aNte"
+  },
+  {
+   "line": 19,
+   "x0": 782,
+   "x1": 1343,
+   "keys": "peRaNgu$am"
+  },
+  {
+   "line": 19,
+   "x0": 1369,
+   "x1": 1692,
+   "keys": "poRtam"
+  }
+ ]
+}

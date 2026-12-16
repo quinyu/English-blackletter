@@ -1,0 +1,321 @@
+{
+ "leaf_image": "p0019.jpg",
+ "folio": "9v",
+ "about": "Word boxes for the glyph fit (calibration/kells/fit_kells.py): ink-gap segments of each line's body band (calibration/kells/word_boxes.py), read with the text. keys: lower case = that letter; N R S majuscule forms; D upright d, d uncial d; & the Et sign (the word et only); % e joined to t; $ the st ligature. train = upper lines (the shape fit), test = lower lines (never seen by it). A note marks a box trimmed by hand.",
+ "train": [
+  {
+   "line": 1,
+   "x0": 438,
+   "x1": 841,
+   "keys": "demoNium"
+  },
+  {
+   "line": 1,
+   "x0": 867,
+   "x1": 1092,
+   "keys": "eicit"
+  },
+  {
+   "line": 1,
+   "x0": 1843,
+   "x1": 2180,
+   "keys": "apo$oliS"
+  },
+  {
+   "line": 2,
+   "x0": 907,
+   "x1": 1059,
+   "keys": "dem"
+  },
+  {
+   "line": 2,
+   "x0": 1080,
+   "x1": 1335,
+   "keys": "multa"
+  },
+  {
+   "line": 2,
+   "x0": 1355,
+   "x1": 1656,
+   "keys": "opeRaRi"
+  },
+  {
+   "line": 2,
+   "x0": 1684,
+   "x1": 1926,
+   "keys": "autem"
+  },
+  {
+   "line": 3,
+   "x0": 454,
+   "x1": 898,
+   "keys": "pote$atem"
+  },
+  {
+   "line": 3,
+   "x0": 930,
+   "x1": 1256,
+   "keys": "cuRaNDi"
+  },
+  {
+   "line": 3,
+   "x0": 1771,
+   "x1": 1958,
+   "keys": "omNi"
+  },
+  {
+   "line": 3,
+   "x0": 1996,
+   "x1": 2144,
+   "keys": "Doc"
+  },
+  {
+   "line": 4,
+   "x0": 835,
+   "x1": 1352,
+   "keys": "apo$oloRum"
+  },
+  {
+   "line": 4,
+   "x0": 1380,
+   "x1": 1597,
+   "keys": "dicit"
+  },
+  {
+   "line": 4,
+   "x0": 1619,
+   "x1": 2024,
+   "keys": "quoSmiSit"
+  },
+  {
+   "line": 5,
+   "x0": 722,
+   "x1": 934,
+   "keys": "SiuoS"
+  },
+  {
+   "line": 5,
+   "x0": 948,
+   "x1": 1527,
+   "keys": "peRSequuNtuR"
+  },
+  {
+   "line": 5,
+   "x0": 1563,
+   "x1": 1880,
+   "keys": "iNuNam"
+  },
+  {
+   "line": 6,
+   "x0": 1891,
+   "x1": 2036,
+   "keys": "e$"
+  },
+  {
+   "line": 7,
+   "x0": 955,
+   "x1": 1286,
+   "keys": "patRem"
+  },
+  {
+   "line": 7,
+   "x0": 1307,
+   "x1": 1805,
+   "keys": "autmatRem"
+  },
+  {
+   "line": 7,
+   "x0": 1826,
+   "x1": 2180,
+   "keys": "SupeRme"
+  },
+  {
+   "line": 8,
+   "x0": 800,
+   "x1": 1061,
+   "keys": "digNuS"
+  },
+  {
+   "line": 8,
+   "x0": 1469,
+   "x1": 1690,
+   "keys": "iohaNNe"
+  },
+  {
+   "line": 8,
+   "x0": 1715,
+   "x1": 2094,
+   "keys": "adtuRbaS"
+  },
+  {
+   "line": 9,
+   "x0": 565,
+   "x1": 820,
+   "keys": "haNNiS"
+  },
+  {
+   "line": 9,
+   "x0": 1120,
+   "x1": 1532,
+   "keys": "decaRceRe"
+  },
+  {
+   "line": 9,
+   "x0": 1572,
+   "x1": 1799,
+   "keys": "miSit"
+  },
+  {
+   "line": 10,
+   "x0": 459,
+   "x1": 812,
+   "keys": "loquituR"
+  },
+  {
+   "line": 10,
+   "x0": 837,
+   "x1": 962,
+   "keys": "lex"
+  },
+  {
+   "line": 10,
+   "x0": 1735,
+   "x1": 2180,
+   "keys": "adiohaNNem"
+  }
+ ],
+ "test": [
+  {
+   "line": 11,
+   "x0": 652,
+   "x1": 1143,
+   "keys": "iNpRopeRat"
+  },
+  {
+   "line": 11,
+   "x0": 1228,
+   "x1": 1511,
+   "keys": "choRoS"
+  },
+  {
+   "line": 12,
+   "x0": 457,
+   "x1": 875,
+   "keys": "ciuitatibuS"
+  },
+  {
+   "line": 13,
+   "x0": 459,
+   "x1": 649,
+   "keys": "caeli"
+  },
+  {
+   "line": 13,
+   "x0": 1796,
+   "x1": 2160,
+   "keys": "haecaSa"
+  },
+  {
+   "line": 14,
+   "x0": 462,
+   "x1": 843,
+   "keys": "pieNtibuS"
+  },
+  {
+   "line": 14,
+   "x0": 1220,
+   "x1": 1314,
+   "keys": "ea"
+  },
+  {
+   "line": 14,
+   "x0": 1365,
+   "x1": 1747,
+   "keys": "paRuuliS"
+  },
+  {
+   "line": 15,
+   "x0": 653,
+   "x1": 989,
+   "keys": "DiScipuli"
+  },
+  {
+   "line": 15,
+   "x0": 1014,
+   "x1": 1272,
+   "keys": "SpicaS"
+  },
+  {
+   "line": 15,
+   "x0": 1313,
+   "x1": 1677,
+   "keys": "uelluNt"
+  },
+  {
+   "line": 15,
+   "x0": 1697,
+   "x1": 2059,
+   "keys": "SabbatiS"
+  },
+  {
+   "line": 16,
+   "x0": 667,
+   "x1": 981,
+   "keys": "maNum"
+  },
+  {
+   "line": 16,
+   "x0": 1010,
+   "x1": 1316,
+   "keys": "aRiDam"
+  },
+  {
+   "line": 16,
+   "x0": 1341,
+   "x1": 1665,
+   "keys": "SaNauit"
+  },
+  {
+   "line": 17,
+   "x0": 467,
+   "x1": 835,
+   "keys": "ademoNio"
+  },
+  {
+   "line": 17,
+   "x0": 864,
+   "x1": 1098,
+   "keys": "caecum"
+  },
+  {
+   "line": 17,
+   "x0": 1555,
+   "x1": 1927,
+   "keys": "cuRauit"
+  },
+  {
+   "line": 18,
+   "x0": 683,
+   "x1": 992,
+   "keys": "ScRibae"
+  },
+  {
+   "line": 18,
+   "x0": 1514,
+   "x1": 1811,
+   "keys": "SigNum"
+  },
+  {
+   "line": 18,
+   "x0": 1835,
+   "x1": 2137,
+   "keys": "p%uNt"
+  },
+  {
+   "line": 19,
+   "x0": 1877,
+   "x1": 2180,
+   "keys": "DicuNt"
+  }
+ ]
+}
