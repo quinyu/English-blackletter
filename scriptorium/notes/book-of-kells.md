@@ -1280,7 +1280,39 @@ width (W−f)|sin| + f stays within 0.1 W of the instrument's curve
 
 **The waving diagonal.** The t-stem is now three points (entry bend, then straight). The
 per-instance refits give a middle-point deviation from the chord of ≤ 0.15 nib widths, and
-an entry bend of 0.34 (sd 0.11). `et_instances.py` now refits each instance twice from
-starts perturbed by 0.15 nib widths. The spread between those refits is the fitting noise.
-The scribe's variation is the measured covariance minus that noise (eigenvalues clipped at
-zero), and the sixteen sample Ets are drawn from that.
+an entry bend of 0.34 (sd 0.11).
+
+**Measuring the scribe's variation: the instrument first.** The first per-instance refits
+(one Nelder–Mead run each, at the hand fit's half resolution) gave a median point spread of
+0.12–0.16 nib widths between instances. A convergence test on three instances showed that
+number is not a measurement. Restarted from the installed shape perturbed by 0.15 nib
+widths, the refit ends 0.17–0.33 nib widths from the unperturbed one, sometimes at better
+IoU, sometimes worse, and 900 iterations end exactly where 300 do. So the optimiser
+converges, but to different local optima about a fit pixel apart (0.22 nib widths at
+SCALE 0.5). The spread between instances was no larger than the fit's own. Subtracting a
+noise estimate from perturbed restarts did not rescue it: the "noise" (0.196) came out
+larger than the total spread (0.155).
+
+`et_instances.py` now measures at page resolution (one pixel = 0.11 nib widths) and takes
+the best of three starts. It measures each instance twice from independent starts
+(test-retest): with A and B the two results, the instance shape is (A + B)/2, its error
+covariance is mean((A − B)(A − B)ᵀ)/4, and the scribe's covariance is the measured one
+minus that. On the fit13 shapes, as a trial of the instrument, the two measurements agree
+in IoU to within 0.007. Their points lie a median 0.16–0.39 nib widths apart. The spread
+between instances (0.275) now clearly exceeds the error of the averaged shape (0.157), so
+the variation is measurable. Both measurements start near the installed shape, so the
+spread in directions the ink does not pin down is under-, not over-stated.
+
+**Refits with floor and weight** (test IoU, 8v/9r/9v/10r):
+
+| fit | change | placed | composed |
+|---|---|---|---|
+| fit13 | (installed before) | 0.680/0.697/0.675/0.677 | 0.548/0.545/0.547/0.539 |
+| fit14 | hairline floor in the fit; Et weight 1.19/0.34; 3-point t-stem | 0.684/0.699/0.686/0.683 | 0.551/0.556/0.554/0.542 |
+
+fit14 is best on every page, train IoU 0.6917 (fit13 0.6868). Its angle check (composed,
+6°/11°/16°/21°: 0.552/0.553/0.551/0.543, 0.551/0.556/0.553/0.543, 0.551/0.556/0.554/0.542,
+0.548/0.556/0.555/0.540) is as flat as fit13's: the test words do not fix the angle; the
+instrument does. fit14 was stopped by the session's 2-hour limit during the 26° check,
+before it wrote its shapes. fit_kells now writes the fit before the angle check. fit15
+(the corrected Et weight 1.21/0.25) replaces it.
