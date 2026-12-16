@@ -73,7 +73,13 @@ def minkowski(P: list[Point], Q: list[Point], q_from_lowest: bool = False) -> li
 def render(states: list[PenState], nib: RigidNib) -> list[dict]:
     """Swept hull of each step. With a flex disc and the same pressure at both ends of a
     step, hull(ends + disc) = hull(ends) (+) disc, which is built by an edge merge instead of
-    a hull of 4 x disc_points points (the same polygon, about 4x faster)."""
+    a hull of 4 x disc_points points (the same polygon, about 2.5x faster in the Kells fit).
+
+    Not bit-identical to the full hull on degenerate steps: where the pen moves along its own
+    edge (an edge-on stroke), the four ends are collinear to within rounding, and which
+    near-collinear vertices (1e-15 off the line) survive differs between the two ways. Such a
+    step can flip a boundary pixel. Measured on the Kells baseline: 5 of 192 word scores
+    moved, by 0.0001-0.0027 IoU; page means by at most 0.0001."""
     shapes = []
     disc = _disc(nib.disc_points) if nib.flex > 0 else None
     scaled: dict[float, list[Point]] = {}
