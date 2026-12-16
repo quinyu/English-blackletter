@@ -16,17 +16,27 @@ if not insular.DATA.exists():
 
 def test_variant_choice():
     assert insular.keys_for("dominis") == ["d", "o", "m", "i", "N", "i", "S"]
-    assert insular.keys_for("diebus") == ["D", "i", "e", "b", "u", "S"]      # 13/33 < half
-    assert insular.keys_for("potest") == ["p", "o", "t", "e", "$"]           # st ligature, 9/13
+    assert insular.keys_for("diebus") == ["D", "i", "e", "b", "u", "S"]      # 16/43 < half
+    assert insular.keys_for("potest") == ["p", "o", "t", "e", "$"]           # st ligature, 11/15
     assert insular.keys_for("seruire", mode="none") == ["S", "e", "R", "u", "i", "R", "e"]
     assert insular.keys_for("ad") == ["a", "d"]                              # 6/6
     draws = [insular.keys_for("de", mode="sample", seed=s)[0] for s in range(400)]
-    assert 0.45 < draws.count("d") / 400 < 0.7                               # 16/28 = 0.57
-    assert insular.keys_for("et") == ["&"]                                   # 13/13
+    assert 0.45 < draws.count("d") / 400 < 0.7                               # 23/45 = 0.51
+    assert insular.keys_for("et") == ["&"]                                   # 28/28
     assert insular.keys_for("etandream")[0] == "&"                           # et run into the next word
-    assert insular.keys_for("petram") == ["p", "%", "R", "a", "m"]           # joined e-t, 13/16
+    assert insular.keys_for("petram") == ["p", "%", "R", "a", "m"]           # joined e-t, 14/17
     assert "&" not in insular.keys_for("petet")                              # the Et sign is the word only
     assert insular.keys_for("petram", mode="none") == ["p", "e", "t", "R", "a", "m"]
+    assert insular.keys_for("non") == ["N", "o", "N"]                        # minuscule n 10/109
+    ns = [k for s in range(300) for k in insular.keys_for("non", mode="sample", seed=s) if k in "nN"]
+    assert 0.03 < ns.count("n") / len(ns) < 0.2
+    assert insular.keys_for("non", mode="none") == ["N", "o", "N"]
+
+
+def test_d_back_is_pulled():
+    """The round d's back runs from its point, over the top, down to the bowl's foot."""
+    back = insular.glyph("d")["strokes"][1]
+    assert back[0][1] < back[-1][1] and back[0][0] < back[-1][0]
 
 
 def test_fit_carries_over_to_held_out_words():

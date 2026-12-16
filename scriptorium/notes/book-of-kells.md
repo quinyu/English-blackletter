@@ -1414,3 +1414,82 @@ Records: `data/kells/f010v_lines.json` (`page_lines.py`), `f010v_nib.json`,
     - Line 13 *dimitta*: *dimitti* is expected.
     - Line 7: the letter after the Et looks like an insular a (*aculo*); I read *oculo*
       from the sense.
+
+#### fit17: 10v in the fit, the minuscule n modelled
+
+- **Word boxes:** `data/kells/f010v_words.json` holds 28 train words (lines 1–10) and 22
+  test words (lines 11–19). n is keyed by its form, `n` minuscule or `N` majuscule.
+  - Long word-end tongues and tails are trimmed by hand. Each trimmed box says so; the
+    automatic rule tried first was too weak, since 10v's tongues are 13–17 px tall.
+  - Left out:
+    - coloured initials;
+    - *ihs* with its bar;
+    - *tolla(t)*;
+    - *moyse* (no y glyph);
+    - boxes merged with ornament;
+    - words not read with confidence.
+- **The `n` glyph** starts as the first two minims of m.
+- **First start was wrong:** `fit_kells.py`'s `--pages` defaulted to the four old pages,
+  so the first fit17 start left 10v out. I stopped it after the unfitted scores. The
+  default is now every page in PAGES.
+- **Letter size:** px per advance unit is the same on every page within 3% (8v 10.27,
+  9r 10.35, 9v 10.42, 10r 10.63, 10v 10.42), whatever the measured pen. The hand keeps its
+  letter size while the pen changes, so letter width cannot settle 10v's pen question.
+- **Transfer before refitting:** fit16 unchanged on 10v's test words (the 3 with n left
+  out) scores placed 0.688, composed 0.545.
+
+| fit | placed 8v/9r/9v/10r/10v | composed |
+|---|---|---|
+| fit16 | 0.685/0.695/0.676/0.677/– | 0.549/0.552/0.554/0.544/– |
+| fit17 (installed) | 0.687/0.696/0.683/0.683/0.695 | 0.551/0.563/0.551/0.549/0.556 |
+
+- **Training:** train IoU 0.6909 (fit16 0.6872). fit17 is better or equal on every page
+  except 9v composed (−0.003, within the run-to-run spread).
+- **Angle check** (composed): flat over 11–21°, lower at 6° and 26° on every page, as
+  before.
+- **Overlays:**
+  - n (6 training instances, all 10v): stem, arch and second leg on the ink. The head is
+    fitted as a short stroke entering from the left (the wedge serif).
+  - Et (14 instances): covered by the weighted pen.
+  - d, D, N (97 instances): on the ink.
+- **Render:** `kells_8v.png` adds n to the alphabet row and 10v lines 13–15 in the
+  scribe's own forms (`insular.word_shapes(..., keys=...)`).
+- **Engine counts** (`scriptorium/glyphs/insular.py`):
+  - uncial d before a/e/o: 23 of 45;
+  - uncial d elsewhere: 16 of 43;
+  - st: 11 of 15;
+  - Et for the word *et*: 28 of 28;
+  - joined e+t: 14 of 17;
+  - minuscule n: 10 of 109 n in the word boxes, so "majority" keeps N and "sample"
+    draws n at that rate.
+
+#### Ductus: the direction of a stroke (the user's uncial chart and remarks)
+
+The user sent a modern uncial teaching chart. Its proportions (30° pen, 5 nib widths) are
+today's taste, not Kells. Its stroke directions carry over, because the mechanics have not
+changed: a broad nib pulls cleanly and catches when pushed up or to the left, a quill on
+parchment more than a steel nib on paper.
+
+**Rule:** where the ink cannot show the direction, a stroke is written the way the pen
+pulls well.
+
+A rigid nib's mark is the same in either direction. Reversing the round d's back on the
+installed fit changes 0 of 41,057 rendered pixels, so the direction is a claim about the
+scribe, not something read from the page.
+
+- **Corrected:**
+  - The round d's back now runs from its point left of the bowl, right over the top and
+    down the back, in `insular_init.py` and in the installed fit (`ductus_note`).
+  - A test holds it.
+- **Still pushed in the model** (to check against stroke ends and overlaps on the page):
+  - the e's eye stroke (rightward, then up and back left);
+  - the joined e+t (`%`): its back rises from the headline;
+  - the Et: the start of its bowl head rises.
+- **Order, not direction:** the t draws its bar before its curve, where the chart has the
+  curve first.
+
+**For the brush (the user's remark):** a brush spends its ink in one direction. Load,
+dryness (flying white, 飛白), entry press and exit lift all record which way the stroke went,
+and so do overlaps. There, stroke order and direction become measurable from the page. The
+shared skeleton already keeps points in writing order. The brush renderer will need a
+reservoir that depletes along the path.

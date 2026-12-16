@@ -1,11 +1,11 @@
-"""Insular majuscule after the main hand (Hand A) of the Book of Kells, fols 8v-10r.
+"""Insular majuscule after the main hand (Hand A) of the Book of Kells, fols 8v-10v.
 
 Skeletons are fitted to whole words of those pages (calibration/kells/fit_kells.py) and
 stored in data/hands/kells_8v_majuscule.json. Units are nib widths, y down, the body
 running from y=0 to y=body_nibs; the nib angle is the one measured on the pages.
 
 Letter forms vary freely in this hand. The choice of d and s forms follows the counts
-observed on 8v, 9r, 9v and 10r (data/kells/f0*_variants.json): a tendency,
+observed on 8v, 9r, 9v, 10r and 10v (data/kells/f0*_variants.json): a tendency,
 not a rule. mode="majority" takes the more frequent form in each context, mode="sample"
 draws forms with the observed frequencies (seeded), mode="none" gives one form per letter.
 
@@ -25,20 +25,26 @@ from ..tools import RigidNib
 DATA = pathlib.Path(__file__).resolve().parents[2] / "data" / "hands" / "kells_8v_majuscule.json"
 ROUND = set("aeo")
 
-# Observed counts, 8v + 9r + 9v + 10r: (uses of the first form, instances).
-D_UNCIAL_BEFORE_ROUND = (16, 28)   # uncial d before a, e, o (8v 5/5, 9r 4/7, 9v 4/6, 10r 3/10)
+# Observed counts, 8v + 9r + 9v + 10r + 10v: (uses of the first form, instances).
+D_UNCIAL_BEFORE_ROUND = (23, 45)   # uncial d before a, e, o (8v 5/5, 9r 4/7, 9v 4/6, 10r 3/10,
+                                   # 10v 7/17): still just over half, falling page by page
 D_UNCIAL_IN_AD = (6, 6)            # the word "ad" (8v 1, 9r 1, 9v 3, 10r 1): always uncial
-D_UNCIAL_ELSEWHERE = (13, 33)      # other contexts, "ad" left out (upright 20 of 33)
-LONG_S_BEFORE_T = (9, 13)          # st ligature "$" (long s joined to t; 8v 4/5, 9r 0/2, 9v 5/5,
-                                   # 10r 0/1); round S elsewhere, standing apart from t
+D_UNCIAL_ELSEWHERE = (16, 43)      # other contexts, "ad" left out (8v-10r upright 20 of 33,
+                                   # 10v 7 of 10, word-final quod uncial)
+LONG_S_BEFORE_T = (11, 15)         # st ligature "$" (long s joined to t; 8v 4/5, 9r 0/2, 9v 5/5,
+                                   # 10r 0/1, 10v 2/2); round S elsewhere, standing apart from t
+# Minuscule n ("n", two minims and an arch) beside the majuscule N: first seen on 10v (10 of
+# 24 there); N only on 8v-10r. Counted over the n's of the fit's word boxes, 8v-10v: 10 of
+# 109. Below half, so "majority" keeps N; "sample" draws the minuscule n at that rate.
+N_MINUSCULE = (10, 109)
 # The Et sign ("&") stands for the word et ("and") only, never for the letters e+t inside
 # a word (the user's correction after 10r; "p&&" for petet would be wrong). The scribe
 # writes et run together with the next word, so "et" at the start of a written group is
 # taken as the word. Inside a word the e is joined to the t's crossbar instead ("%").
-ET_WORD = (13, 13)                 # the word et as the Et sign (10r 13/13)
-ET_JOINED_IN_WORD = (13, 16)       # e joined to t inside a word, 8v-10r: nazareth, petrum,
+ET_WORD = (28, 28)                 # the word et as the Et sign (10r 13/13, 10v 15/15)
+ET_JOINED_IN_WORD = (14, 17)       # e joined to t inside a word, 8v-10v: nazareth, petrum,
                                    # caetera, superpetram, petri, de te(loneo), bethsaida,
-                                   # petunt, petram, petrum, petunt, petri, superpetram;
+                                   # petunt, petram, petrum, petunt, petri, superpetram, petro;
                                    # plain in cauete, profetae, rete
 
 
@@ -47,7 +53,7 @@ def load() -> dict:
 
 
 def keys_for(text: str, mode: str = "majority", seed: int = 0) -> list[str]:
-    """Map text to glyph keys. n and r are always N and R (no minuscule form seen);
+    """Map text to glyph keys. r is always R; n is N or, sampled, the minuscule n;
     "et" opening the text is the word et, written with the Et sign "&"; e+t inside a word
     may be joined ("%"); s+t may become the st ligature "$". A word that merely begins
     with et (etiam, etenim) would be taken for the conjunction; none is seen in this hand
@@ -76,7 +82,7 @@ def keys_for(text: str, mode: str = "majority", seed: int = 0) -> list[str]:
             out.append("$")
             skip = True
         elif ch == "n":
-            out.append("N")
+            out.append("n" if mode != "none" and pick(N_MINUSCULE) else "N")
         elif ch == "r":
             out.append("R")
         elif ch == "s":
@@ -148,12 +154,13 @@ def advance(k: str, data: dict | None = None) -> float:
 
 def word_shapes(text: str, unit: float = 1.0, origin=(0.0, 0.0), mode: str = "majority",
                 seed: int = 0, data: dict | None = None, spacing: float = 1.0,
-                step: float = 0.4) -> tuple[list[dict], float]:
+                step: float = 0.4, keys: str | list[str] | None = None) -> tuple[list[dict], float]:
     """Rendered polygons of a word (each letter with its own pen) and its width in sheet
-    units; letters advanced by the measured spacing."""
+    units; letters advanced by the measured spacing. `keys` (glyph keys, e.g. "nondebeRe")
+    gives the forms the scribe chose on the page instead of the engine's choice."""
     d = data or load()
     x, shapes = 0.0, []
-    for k in keys_for(text, mode, seed):
+    for k in (list(keys) if keys is not None else keys_for(text, mode, seed)):
         shapes += glyph_shapes(glyph(k, d), unit, (origin[0] + x * unit, origin[1]), d, step)
         x += advance(k, d) * spacing
     return shapes, x * unit

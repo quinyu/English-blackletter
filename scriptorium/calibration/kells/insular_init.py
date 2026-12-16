@@ -32,8 +32,12 @@ INIT = {
     # Round (uncial) d: the back rises on the right, runs flat over the top of the bowl
     # and ends in a point about one nib width left of the bowl, just above the body line
     # (ink above the body line: median 0.4 nib widths, 18 instances on 8v, 9r, 9v).
-    "d": (4.9, [L_BOWL, [(2.5, 4.5), (3.7, 3.9), (4.3, 2.3), (4.0, 0.6), (3.0, -0.3),
-                         (1.2, -0.4), (-0.7, -0.6)]]),
+    # Its back is written in the pull direction (after 10v, from the user's uncial chart and
+    # the point that a broad pen, a quill above all, pulls cleanly and catches when pushed):
+    # from the point, right over the top, down the back to the foot of the bowl. The mark
+    # is the same either way, so the ink cannot tell; this is the mechanics' claim.
+    "d": (4.9, [L_BOWL, [(-0.7, -0.6), (1.2, -0.4), (3.0, -0.3), (4.0, 0.6), (4.3, 2.3),
+                         (3.7, 3.9), (2.5, 4.5)]]),
     "D": (4.9, [L_BOWL, HEAD(3.8) + [(3.8, 3.9), (4.5, 4.5)]]),
     # N: the crossbar is a hairline from about 2/3 down the first stem to the foot of the
     # second (8v, 9r). A 16 deg nib cannot make a hairline on that slope, so it is drawn
