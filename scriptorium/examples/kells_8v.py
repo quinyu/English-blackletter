@@ -1,10 +1,10 @@
-"""Kells Hand A (8v, 9r, 9v, 10r, 10v) from the fitted skeletons. Run: python examples/kells_8v.py
+"""Kells Hand A (8v, 9r, 9v, 10r, 10v, 11r) from the fitted skeletons. Run: python examples/kells_8v.py
 
 Writes kells_8v.svg (and kells_8v.png if Pillow is present): every fitted letter form,
 the TEST words of the fit composed from the skeletons and the measured spacing, then
 blocks of consecutive lines from 8v, 9r, 9v and 10r with the scribe's word grouping,
-line pitch and pen; letter forms chosen by the engine from the pooled counts; and three
-lines of 10v written with the scribe's own forms (glyph keys), minuscule n included.
+line pitch and pen; letter forms chosen by the engine from the pooled counts; and lines
+of 10v and 11r written with the scribe's own forms (glyph keys), minuscule n included.
 """
 import pathlib
 import sys
@@ -39,7 +39,7 @@ for w in words:
     if x > 760:
         x, y = 30.0, y + 110
 labels.append((30, y + 90, f"Kells Hand A: nib {ang:g} deg, body {d['body_nibs']} nib widths; "
-                           "skeletons fitted on the upper lines of 8v-10v; words above are from their lower lines, composed"))
+                           "skeletons fitted on the upper lines of 8v-11r; words above are from their lower lines, composed"))
 
 # Blocks of consecutive lines from each fitted page, with the scribe's word groups.
 # Line pitch 134.5 px = 14.75 nib widths; gap between word groups 3.5 nib widths
@@ -97,19 +97,27 @@ for page, block in PAGE_BLOCKS:
 # 10v lines 13-15 with the letter forms the scribe chose (glyph keys as in
 # data/kells/f010v_words.json): minuscule n in non and spadoni beside majuscule N in intrabit,
 # in, regnum, erunt, nouissimi. Coloured initials (U, D, Et) drawn plain.
-KEYED = [(13, ["uxoRem", "nondebeRe", "Dimita", "&deSpadoni"]),
-         (14, ["DeDite", "quodDeficele", "iNtRabitiNRegNum"]),
-         (15, ["caeloRum", "&eRuNtpRimi", "NouiSSimi"])]
-labels.append((30, y - 40, "10v, lines 13-15, with the scribe's own letter forms (minuscule n in non, spadoni)"))
-for n, groups in KEYED:
-    x = 30.0
-    for kk in groups:
-        sh, width = insular.word_shapes("", U2, (x, y), data=d, keys=kk)
-        shapes += sh
-        x += width + GAP * U2
-    labels.append((x + 4, y + 20, str(n)))
-    y += PITCH * U2
-y += 60
+# 11r lines 5-6 (keys as in data/kells/f011r_words.json): the minuscule n is now the
+# commoner form, and contempnunt has both (N n n); ad se with the uncial d; misos as
+# written; line 6 ends with the turn-in cesaris, the end of line 7 carried up.
+KEYED = [("10v", 13, 15, "minuscule n in non, spadoni", [
+             (13, ["uxoRem", "nondebeRe", "Dimita", "&deSpadoni"]),
+             (14, ["DeDite", "quodDeficele", "iNtRabitiNRegNum"]),
+             (15, ["caeloRum", "&eRuNtpRimi", "NouiSSimi"])]),
+         ("11r", 5, 6, "minuscule n the commoner; N and n in contempnunt; turn-in cesaris", [
+             (5, ["coloniS", "ubi", "inteRficiunt", "miSoS", "adSe", "&inuita"]),
+             (6, ["ti", "coNtempnuntueNiRe", "adNuptiaS", "ceSaRiS"])])]
+for page, first, last, what, lines in KEYED:
+    labels.append((30, y - 40, f"{page}, lines {first}-{last}, with the scribe's own letter forms ({what})"))
+    for n, groups in lines:
+        x = 30.0
+        for kk in groups:
+            sh, width = insular.word_shapes("", U2, (x, y), data=d, keys=kk)
+            shapes += sh
+            x += width + GAP * U2
+        labels.append((x + 4, y + 20, str(n)))
+        y += PITCH * U2
+    y += 60
 H = y + 20
 root = pathlib.Path(__file__).resolve().parents[1]
 (root / "kells_8v.svg").write_text(to_svg(shapes, 960, H, labels))

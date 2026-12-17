@@ -1611,8 +1611,9 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
     N N on line 13.
   - No rule of context shows yet. The trend over the pages does.
 - **The d:**
-  - Uncial before a, e, o: **5 of 15**. Pooled 8v–11r: 28 of 60, now under half. The
-    engine's majority choice there would switch to upright with this page.
+  - Uncial before a, e, o: **5 of 15**. Pooled 8v–11r: 28 of 60, now under half, so the
+    engine's majority choice there is now the upright d (`D_UNCIAL_BEFORE_ROUND`; *dominus*
+    in the specimen's majority line is now written with it).
   - *de* after the Et sign: upright 3 of 3.
   - Elsewhere: upright 4 of 6.
   - *ad*: uncial (8 of 8 over 8v–11r; line 5 *ad se*, first read *a se*).
@@ -1652,7 +1653,6 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
     stems (u 2, i 1, u 2, m 3), where *omnium* needs 11. **Rule for later pages:** count
     the stems in every run of minims before reading the letters, and after every t, so that a
     t + i is not read as an a.
-  - **Open:**
   - **Line 17–18 *et seodo|profetis*** (the user's reading): *profetis*, not *profetas*, and not
     *pseudoprofetas*. I read the t's curve and the i after it as an insular a: the a/ti
     confusion of 10v (*dimita*, *ciculo*) again. Counting the strokes settles it: in the
@@ -1661,3 +1661,57 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
   - **Line 16 *De seo Domino Christo*** (the user's reading): *seo*, then *dō* for *Domino*
     and *xp̄o* for *Christo*. I had run *seo* and *do* together as *seodo*.
   - Line 17 *De braeuitate uitae temporum*: *uitae* is right (the user); *braeuitate* for *breuitate*.
+
+#### fit21: 11r in the fit; two d keys corrected from the overlay
+
+- **Words:** 11r adds 40 train boxes (lines 1–9, and line 10's *esse*, *uae farisaei*)
+  and 23 test boxes (lines 11–19). The left-out words are listed in the words file's
+  `about`. The first fit21 run still had line 10's *faciant*; I stopped it and restarted
+  once that box was out (see *ut fiant* above).
+- **fit20 on 11r before 11r was trained (out of sample):** placed 0.718, composed 0.531,
+  scored on the corrected test words. (0.714/0.537 on the earlier keys, which had
+  *faciant*, *interficias*, *profetas* and *decem*.) The shapes carry over to a page they
+  never saw; the spacing less so.
+- **Scores** (test words, never fitted):
+
+  | fit | placed 8v/9r/9v/10r/10v/11r | composed |
+  |---|---|---|
+  | fit20 | 0.689/0.694/0.690/0.680/0.692/0.718 | 0.555/0.572/0.574/0.559/0.560/0.531 |
+  | fit21 (installed) | 0.688/0.697/0.691/0.679/0.693/0.720 | 0.559/0.571/0.576/0.564/0.561/0.533 |
+
+  Composed improves on five of six pages, by 0.001–0.005, and falls by 0.001 on 9r. Train
+  IoU 0.701 (fit20 0.692 on a smaller train set, so not comparable). Scored at pen angles 6–26°
+  in 5° steps: the best composed score is at 16° (the fitted angle) on 8v, 10v and 11r, at 11°
+  on 9r and 10r, at 21° on 9v. Each is within 0.002 of the 16° score, a flat optimum.
+- **Checks:** no word's letters out of writing order; no word at the vertical clamp. The sd of
+  the word offsets is 0.10–0.17 nib widths per page (11r 0.12). Weakest 11r train words:
+  *& inuita* 0.61 (the Et-sign group squeezed at the line end; its box is 0.83 of the
+  summed advances), *& ho* 0.64, *de publica* 0.64.
+- **Overlays** (Et, n, uncial d, upright d, fit21 on the ink) are good on 11r. They showed
+  two wrong keys on earlier pages:
+  - **8v line 9 *adimplere*:** an uncial d, keyed and counted upright. Its back curls left
+    at the headline and does not rise like the upright stem. Placed IoU with fit21: 0.563
+    uncial, 0.520 upright. The 8v count becomes upright 8 of 14 elsewhere (it was 9).
+  - **10v line 7 *eruendo*:** an upright d, keyed uncial. The variants file already had it
+    upright. Placed IoU 0.627 upright, 0.607 uncial.
+
+  Both are corrected in the word files. fit21 was trained with the wrong keys, on 2 of
+  about 55 d's. fit22, with the corrected keys, is running; it replaces fit21 only if it
+  scores better.
+- **Engine counts with 11r** (`scriptorium/glyphs/insular.py`):
+
+  | constant | uncial or variant / all | note |
+  |---|---|---|
+  | `D_UNCIAL_BEFORE_ROUND` | 28/60 | majority now upright |
+  | `D_UNCIAL_IN_AD` | 8/8 | |
+  | `D_UNCIAL_ELSEWHERE` | 19/49 | with the 8v recount |
+  | `LONG_S_BEFORE_T` | 12/16 | |
+  | `ET_WORD` | 41/41 | |
+  | `ET_JOINED_IN_WORD` | 18/22 | |
+  | `N_MINUSCULE` | 26/137 | in the word boxes; 11r alone 16/28 |
+
+  With these counts, majority mode writes every d upright except in *ad*. It still keeps
+  N: the minuscule n leads on 11r alone, not pooled.
+- **Specimen:** `kells_8v.png`/`.svg` now ends with 11r lines 5–6 in the scribe's own forms:
+  *colonis ubi interficiunt misos ad se et inuita | ti contempnunt uenire ad nuptias
+  cesaris* (minuscule n beside N in *contempnunt*; the turn-in *cesaris*).
