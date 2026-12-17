@@ -129,6 +129,12 @@ def strokes_of(glyph, x, dy, word):
 # FLOOR False reproduces the earlier fits (a bare segment: hairlines 0 wide).
 FLOOR = True
 
+# The pen's footprint. "segment": a segment of W - f swelled by a disc of f (the fits up to
+# fit22). "ellipse": an elliptical nib W x f, whose width sqrt((W sin)^2 + (f cos)^2) is the
+# instrument's model to within 2%, where the swelled segment is 18-30% heavier 5-20 deg off
+# the nib edge (horizontals, arch tops). Recorded in the fit file as nib.pen_model.
+PEN = "segment"
+
 
 def pen(nib_px=None, floor_px=0.0, weight=None):
     """The rigid nib for one letter: page nib width and floor, scaled by a glyph's measured
@@ -137,6 +143,8 @@ def pen(nib_px=None, floor_px=0.0, weight=None):
     f = floor_px if FLOOR else 0.0
     if weight:
         W, f = W * weight["width_nibs"], W * weight["floor_nibs"] if FLOOR else 0.0
+    if PEN == "ellipse":
+        return RigidNib(W * SCALE, thickness=f * SCALE, ellipse_points=16)
     return RigidNib((W - f) * SCALE, flex=f * SCALE, disc_points=6)
 
 

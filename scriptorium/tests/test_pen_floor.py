@@ -78,3 +78,34 @@ def test_swelled_step_hull_equals_reference():
                                                rnd.uniform(0, 3.2), 1.0, 1, 0, 0)
         ref = convex_hull(nib.footprint(a, tool) + nib.footprint(b, tool))
         assert set(nib.render([a, b], tool)[0]["points"]) == set(ref)
+
+
+def test_elliptical_nib_matches_instrument_model():
+    """A nib with thickness f (elliptical footprint W x f) is within 2.5% of
+    sqrt((W sin)^2 + f^2) in every direction, where the swelled segment is up to 30% over."""
+    W, f, a = 10.74, 1.699, 15.0                   # 11r
+    ell = RigidNib(W, thickness=f, ellipse_points=64)
+    seg = RigidNib(W - f, flex=f, disc_points=48)
+    worst_seg = 0.0
+    for h in range(0, 180, 5):
+        want = math.sqrt((W * math.sin(math.radians(h - a))) ** 2 + f * f)
+        assert abs(rendered_width(ell, h, a) / want - 1) < 0.025, h
+        worst_seg = max(worst_seg, rendered_width(seg, h, a) / want - 1)
+    assert worst_seg > 0.2       # the reason for the ellipse
+
+
+def test_elliptical_step_hull_equals_reference():
+    """render's fast path (segment (+) ellipse) gives the same polygon as the hull of the two
+    elliptical footprints, for steps at one pose, including zero-length steps."""
+    import random
+    from scriptorium.geometry import convex_hull
+    from scriptorium.skeleton import PenState
+    rnd = random.Random(2)
+    for trial in range(2000):
+        tool = RigidNib(rnd.uniform(0.5, 6), thickness=rnd.uniform(0.1, 2), ellipse_points=rnd.choice([8, 16, 32]))
+        ang = rnd.uniform(0, 3.2)
+        a = PenState(rnd.uniform(0, 50), rnd.uniform(0, 50), 0, ang, 1.0, 1, 0, 0)
+        b = a if trial % 7 == 0 else PenState(a.x + rnd.uniform(-2, 2), a.y + rnd.uniform(-2, 2), 0, ang, 1.0, 1, 0, 0)
+        ref = convex_hull(nib.footprint(a, tool) + nib.footprint(b, tool))
+        got = convex_hull(nib.render([a, b], tool)[0]["points"])
+        assert len(got) == len(ref) and all(math.dist(p, q) < 1e-9 for p, q in zip(sorted(got), sorted(ref)))

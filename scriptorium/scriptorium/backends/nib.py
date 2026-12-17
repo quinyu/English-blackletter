@@ -22,7 +22,32 @@ def _disc(n: int) -> list[Point]:
     return _DISCS[n]
 
 
+_ELLIPSES: dict[tuple, list[Point]] = {}
+
+
+def _ellipse(angle: float, nib: RigidNib) -> list[Point]:
+    """The elliptical footprint about the origin (axes width along the nib edge, thickness
+    across it), counter-clockwise from its lowest point, as minkowski takes it."""
+    key = (round(angle, 9), nib.width, nib.thickness, nib.ellipse_points)
+    if key not in _ELLIPSES:
+        ex, ey = math.cos(angle), -math.sin(angle)
+        nx, ny = -ey, ex
+        a, b, n = nib.width / 2, nib.thickness / 2, nib.ellipse_points
+        pts = [(a * math.cos(t) * ex + b * math.sin(t) * nx, a * math.cos(t) * ey + b * math.sin(t) * ny)
+               for t in (2 * math.pi * k / n for k in range(n))]
+        _ELLIPSES[key] = _from_lowest(convex_hull(pts))
+        if len(_ELLIPSES) > 20000:
+            _ELLIPSES.clear()
+    return _ELLIPSES[key]
+
+
 def footprint(s: PenState, nib: RigidNib) -> list[Point]:
+    if nib.thickness > 0:
+        pts = [(s.x + u, s.y + v) for u, v in _ellipse(s.angle, nib)]
+        if nib.flex <= 0:
+            return pts
+        r = nib.flex * max(s.pressure, 0.0) / 2
+        return [(px + r * u, py + r * v) for px, py in pts for u, v in _disc(nib.disc_points)]
     ex, ey = math.cos(s.angle), -math.sin(s.angle)   # page angle -> SVG (y-down)
     hw = nib.width / 2
     ends = [(s.x + hw * ex, s.y + hw * ey), (s.x - hw * ex, s.y - hw * ey)]
@@ -84,7 +109,11 @@ def render(states: list[PenState], nib: RigidNib) -> list[dict]:
     disc = _disc(nib.disc_points) if nib.flex > 0 else None
     scaled: dict[float, list[Point]] = {}
     for a, b in zip(states, states[1:]):
-        if disc is not None and a.pressure == b.pressure:
+        if nib.thickness > 0 and nib.flex <= 0 and a.angle == b.angle:
+            # same pose at both ends: hull(E + pa, E + pb) = segment(pa, pb) (+) E
+            seg = convex_hull([(a.x, a.y), (b.x, b.y)])
+            pts = minkowski(seg, _ellipse(a.angle, nib), q_from_lowest=True)
+        elif disc is not None and a.pressure == b.pressure and nib.thickness <= 0:
             r = nib.flex * max(a.pressure, 0.0) / 2
             hull = convex_hull(_ends(a, nib) + _ends(b, nib))
             if r > 0:

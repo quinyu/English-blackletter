@@ -104,16 +104,21 @@ def main():
     ap.add_argument("--eval-only")
     ap.add_argument("--no-floor", action="store_true",
                     help="draw the pen without its hairline floor (the fits before fit14)")
+    ap.add_argument("--pen", choices=["segment", "ellipse"], default=None,
+                    help="the pen footprint (fit_8v.PEN); with --eval-only, the fit file's own "
+                         "nib.pen_model unless given")
     ap.add_argument("--angles", default="6,11,16,21,26",
                     help="pen angles (deg) at which the fitted shapes are scored on the test words, "
                          "after the fit; empty for none")
     a = ap.parse_args()
     F.FLOOR = not a.no_floor
+    F.PEN = a.pen or "segment"
     pages = a.pages.split(",")
     test = load_words(pages, "test")
     t0 = time.time()
     if a.eval_only:
         fit = json.load(open(a.eval_only))
+        F.PEN = a.pen or fit["nib"].get("pen_model", "segment")
         g = glyphs_of(fit)
         adv = {k: v.get("measured_advance", v["advance"]) for k, v in fit["glyphs"].items()}
         skipped = [key(w) for w in test if not all(k in g for k in w.keys)]
@@ -122,7 +127,7 @@ def main():
             print("skipped (letter forms the fit does not have):", skipped)
         m = F.Model(g)
         placed, composed = score_test(m, test, adv)
-        res = {"fit": a.eval_only, "placed": placed, "composed": composed,
+        res = {"fit": a.eval_only, "pen_model": F.PEN, "placed": placed, "composed": composed,
                "placed_mean": summary(placed), "composed_mean": summary(composed)}
         print(json.dumps({k: res[k] for k in ("placed_mean", "composed_mean")}))
         json.dump(res, open(a.out, "w"), indent=1)
@@ -159,6 +164,7 @@ def main():
                 "source": "broadnib pooled: 8v 16.0 deg / 9.12 px, 9r 16.5 / 9.24, 9v 13.5 / 10.60 "
                           "(9v line mean 15.3), 10r 15.5 / 9.33, 10v 14.5 / 10.69, 11r 15.0 / 10.74; width_px is the unit of letter size, each page "
                           "is fitted with its own nib width",
+                "pen_model": F.PEN,
                 "nib_px_by_page": {p: PAGES[p][4] for p in pages},
                 "floor_px_by_page": {p: FLOOR_PX[p] for p in pages} if F.FLOOR else None,
                 "floor_nibs": round(float(np.median([FLOOR_PX[p] / PAGES[p][4] for p in pages])), 3)

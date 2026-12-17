@@ -7,14 +7,21 @@ from dataclasses import dataclass
 class RigidNib:
     """Broad edge (steel, reed qalam, bamboo) with optional pointed-pen flex.
 
-    width : edge length of the nib
-    flex  : extra swell diameter at pressure=1 (0 for a hard broad edge; >0 approximates
-            flexible tines, e.g. pointed-pen hands, or the hairline floor of ink spread: a
-            segment of width - f swelled by a disc of f gives (width - f)|sin| + f)
+    width     : edge length of the nib
+    flex      : extra swell diameter at pressure=1 (0 for a hard broad edge; >0 approximates
+                flexible tines, e.g. pointed-pen hands, or the hairline floor of ink spread: a
+                segment of width - f swelled by a disc of f gives (width - f)|sin| + f)
+    thickness : the nib's own thickness across its edge. With thickness t > 0 the footprint is
+                an ellipse with axes width (along the edge) and t (across it), and a stroke at
+                angle d to the edge is sqrt((width sin d)^2 + (t cos d)^2) wide: the broadnib
+                instrument's model of a hairline floor (calibration/broadnib.py) to within 2%,
+                where the swelled segment is up to 30% heavier 5-20 deg off the edge.
     """
     width: float = 10.0
     flex: float = 0.0
     disc_points: int = 12     # polygon resolution of the flex disc (6 is enough below ~2 px)
+    thickness: float = 0.0
+    ellipse_points: int = 32  # polygon resolution of the elliptical footprint
     kind: str = "rigid_nib"
 
 

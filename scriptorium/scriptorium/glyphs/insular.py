@@ -133,6 +133,8 @@ def pen(unit: float = 1.0, data: dict | None = None, g: dict | None = None,
     w, f = 1.0, d["nib"].get("floor_nibs", 0.0)
     if g and g.get("weight"):
         w, f = g["weight"]["width_nibs"], g["weight"]["floor_nibs"]
+    if d["nib"].get("pen_model") == "ellipse":       # the pen the shapes were fitted with
+        return RigidNib(w * unit, thickness=f * unit, ellipse_points=32)
     return RigidNib((w - f) * unit, flex=f * unit, disc_points=disc_points)
 
 
