@@ -262,7 +262,8 @@
    "line": 10,
    "x0": 1334,
    "x1": 1991,
-   "keys": "DicuntutfaciaNt"
+   "keys": "DicuntutfiaNt",
+   "note": "fiant (the user's reading; I had faciant): the f's head is a notched bowl under its bar, then i, a, N, t"
   }
  ],
  "test": [
@@ -270,7 +271,8 @@
    "line": 11,
    "x0": 388,
    "x1": 1382,
-   "keys": "quaefaciuntNoNfaciaNt"
+   "keys": "quaefaciuntNoNfiaNt",
+   "note": "fiant (the user's reading; I had faciant): the f's head is a notched bowl under its bar, then i, a, N, t"
   },
   {
    "line": 11,

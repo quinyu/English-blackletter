@@ -1582,9 +1582,9 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
   - publicans and harlots; the vineyard let to husbandmen; the wedding guests who refuse;
   - tribute to Caesar; the woman with seven brothers; the Pharisees asked about Christ's
     sonship;
-  - "do what they say"; proselyte, oath, camel and gnat, cup and dish, whited sepulchres;
-  - the tombs of the prophets; Jerusalem; false Christs and the last day; the shortened
-    time and false prophets;
+  - *ut fiant … non fiant*; proselyte, oath, camel and gnat, cup and dish, whited sepulchres;
+  - the tombs of the prophets; Jerusalem; *De seo Domino Christo* and the last day; the
+    shortness of the time, *et seodo profetis*;
   - the ten virgins (*decim*) and the talents; the separation of the sheep.
 
   Coloured initials D (7), P, R, Q, H; one green spray, rosettes, two line fillers.
@@ -1638,6 +1638,12 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
     and closed by a stem is **c + i** (*dicit*, *interficiunt*). The insular a is two open c's.
     *interfic|is* has f, i, c + i, s, and no a. I found it in a check of every a on the page
     after the *profetis* correction.
+  - **Lines 10–11 *ut fiant … non fiant*** (the user's reading). I had *faciant* twice, the
+    word the Gospel text led me to expect. The f in both has a head that bends down into a
+    bowl notched at the top. That looks like the c+i bowl, but it belongs to the f, and the
+    stem after it is the i. In *faciunt* on line 11 the f's bar is flat, with a separate a
+    after it. So a notched bowl right under an f's bar is part of the f, not a c. Line 10's
+    *fiant* is a training word: I stopped fit21, which had *faciant*, and refitted.
   - **Line 18 *De decim*** (the user's correction; I had *decem*): *decim* for *decem*. The
     letter after the c is an i, not an e: I read the word I expected, not the strokes.
   - **Line 19 *ouium*** (the user's correction; I had *omnium*). After the o there are 8
