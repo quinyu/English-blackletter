@@ -1889,3 +1889,50 @@ on crops of the first 12 t and 12 d instances (scratch only). The sheet showed t
   takes keyframes.
 - **Fitter:** it draws each stroke at one angle. It would need the same keyframes, and then
   a refit.
+
+#### The pen's footprint: an elliptical nib (after an outside review)
+
+The second outside review (see the review notes above) said the arch tops looked too
+heavy. Its explanations (skeleton bugs, a steep pen) did not hold. The observation did, and
+it points at the pen model, not the skeletons.
+
+- **The fault:** the engine's pen was a segment W − f swelled by a disc of f, so its
+  width is (W − f)|sin d| + f, with d the angle between stroke and nib edge. The instrument
+  models the ink as √((W sin d)² + f²). The floor adds linearly in one and in quadrature in
+  the other. For strokes 5–20° off the nib edge (horizontals, arch tops, shoulders) the
+  engine is 18–30% heavier: 0.376 W against 0.30 W for a horizontal on 11r. The ink
+  follows the instrument: `weight_map` residuals about 0 for e, o, a, c; bar middles 0.28–0.30 W.
+- **The ellipse:** `RigidNib(width, thickness=f)` draws an elliptical nib, W along the
+  edge and f across it. Its width √((W sin d)² + (f cos d)²) is within 3% of the instrument
+  in every direction at 16 polygon points, and within 1.7% at 32. The long axis runs along
+  the edge, so no direction is traded for another (`tests/test_pen_floor.py`, every 5°).
+  The renderer's fast path is segment ⊕ ellipse, tested equal to the full hull.
+- **The record:** `fit_kells.py --pen` chooses the pen; `nib.pen_model` records it in the
+  fit. The eval, the renderer and the overlay use the fit's own pen. Old fits have no
+  record and are drawn with the segment, which is what they were fitted with.
+- **fit22's shapes, no refit, scored with each pen:** placed mean 0.6956 under both;
+  composed 0.5591 (segment) against 0.5596 (ellipse); 68 test words better, 61 worse. The
+  pens differ by about 0.7 px on hairlines (0.35 px at the fit's half resolution), so
+  overlap cannot judge them.
+- **Width judges them** (`calibration/kells/pen_widths.py`). The ink of the training word
+  boxes and the fitted letters drawn at full resolution with each pen are read by the
+  instrument's sampler. Directions are rotated so the page pen sits at 16°:
+
+  | source | pages | angle read | W (nibs) | floor (nibs) |
+  |---|---|---|---|---|
+  | ink | 8v, 11r | 15.5° | 0.99 | 0.172 |
+  | segment pen | 8v, 11r | 18.0° | 0.99 | 0.304 |
+  | elliptical pen | 8v, 11r | 16.0° | 1.00 | 0.222 |
+  | ink | 9r, 9v, 10r, 10v | 15.5° | 0.99 | 0.167 |
+  | segment pen | 9r, 9v, 10r, 10v | 18.0° | 0.98 | 0.326 |
+  | elliptical pen | 9r, 9v, 10r, 10v | 16.0° | 0.98 | 0.258 |
+
+  - **The segment pen** nearly doubles the ink's hairline floor and moves the angle the
+    instrument reads by 2.5°.
+  - **The ellipse** reads the page angle and halves the floor's excess. Mean widths in
+    bands 10–60° off the nib edge are nearer the ink in every band.
+  - **The rest of the floor gap** (0.05–0.09 nib widths) is not explained. A sharp binary
+    drawing is read against blurred, thresholded ink; how much of the gap that accounts
+    for is not separated.
+- **fit23:** refitted with `--pen ellipse` (same words and settings), because fit22's
+  skeletons were placed under the heavier pen.
