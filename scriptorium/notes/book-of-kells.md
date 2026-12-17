@@ -1699,8 +1699,26 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
     upright. Placed IoU 0.627 upright, 0.607 uncial.
 
   Both are corrected in the word files. fit21 was trained with the wrong keys, on 2 of
-  about 55 d's. fit22, with the corrected keys, is running; it replaces fit21 only if it
-  scores better.
+  about 55 d's.
+- **fit22: the corrected keys** (installed, replacing fit21). The test words are the
+  same as fit21's.
+
+  | fit | placed 8v/9r/9v/10r/10v/11r (mean) | composed (mean) |
+  |---|---|---|
+  | fit21 | 0.688/0.697/0.691/0.679/0.693/0.720 (0.6946) | 0.559/0.571/0.576/0.564/0.561/0.533 (0.5604) |
+  | fit22 | 0.687/0.698/0.695/0.681/0.694/0.721 (0.6960) | 0.555/0.569/0.577/0.565/0.557/0.532 (0.5592) |
+
+  - **Scores:** placed is better on five pages, composed worse on four. Every difference
+    is at most 0.004, inside the spread between runs. So the scores do not decide; I had
+    said fit22 would replace fit21 only if it scored better.
+  - **Why fit22 is installed anyway:** it is trained on the true letter forms. The two
+    corrected words fit better: *adimplere* 0.543 → 0.576, *eruendo* 0.602 → 0.611
+    (train IoU).
+  - **Overlays:** all 28 uncial and 26 upright d instances sit on the ink.
+  - **Checks:** no word's letters out of writing order; none at the vertical clamp.
+  - **Shape change:** the round d's back now runs out to x = −0.9 (fit21 −1.3).
+  - **Angle check:** best composed at 16° on 8v, 10r and 10v; 11° on 9r; 21° on 9v and 11r.
+    All are within 0.002 of 16°.
 - **Engine counts with 11r** (`scriptorium/glyphs/insular.py`):
 
   | constant | uncial or variant / all | note |
