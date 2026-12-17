@@ -92,7 +92,7 @@ def column(dk: np.ndarray, yc: float, W: float):
         half = float(y1 - y0)
     else:
         half = 0.0
-    return mass, half, merged, centre
+    return mass, half, merged, centre, a, b
 
 
 def profile(lum, P, I, pts, x_from, x_to, W, others=None):
@@ -110,16 +110,16 @@ def profile(lum, P, I, pts, x_from, x_to, W, others=None):
         dk = (P - lum[y0:y1, x]) / (P - I)
         c = column(dk, yc - y0, W)
         if c is None:
-            out.append((x, 0.0, 0.0, False, False, 0.0))
+            out.append((x, 0.0, 0.0, False, False, 0.0, None, None))
             continue
         nb = bool(others is not None and others[y0:y1, x].any())
-        out.append((x, c[0], c[1], c[2], nb, c[3]))
+        out.append((x, c[0], c[1], c[2], nb, c[3], y0 + c[4], y0 + c[5]))
     return out
 
 
 # --- bench -------------------------------------------------------------------------------
 
-def _synth(kind, W, f, a, sigma, P=175.0, I=35.0, ss=8, seed=0):
+def _synth(kind, W, f, a, sigma, P=175.0, I=35.0, ss=8, seed=0, delta=0.0, over=1.0):
     """A 6-nib horizontal bar drawn by the engine's rigid nib, supersampled ss x, area
     averaged to page px, blurred (sigma px), with noise and 8-bit quantisation."""
     L = 6 * W
@@ -139,6 +139,8 @@ def _synth(kind, W, f, a, sigma, P=175.0, I=35.0, ss=8, seed=0):
     elif kind == "turned":   # 45 deg at the start, the page angle after 1.5 nib widths
         k = 1.5 * W / L
         stroke([(x0, y0), (x0 + 1.5 * W, y0), (x0 + L, y0)], [(0, 45.0), (k, a), (1, a)])
+    elif kind == "turn":     # the engine's turn: a + delta at the start, a after `over` nib widths
+        stroke([(x0, y0), (x0 + L, y0)], [(0, a + delta), (min(1.0, over * W / L), a), (1, a)])
     elif kind == "wedge":    # a separate short stroke down at 45 deg into the start, then the bar
         stroke([(x0 - 0.3 * W, y0 - 0.5 * W), (x0 + 0.4 * W, y0 + 0.2 * W)], [(0, a), (1, a)])
         stroke([(x0, y0), (x0 + L, y0)], [(0, a), (1, a)])
@@ -180,6 +182,74 @@ def bench():
                   f"ratio {r['lead_over_mid']:.2f} | thick part centre vs bar {r['thick_centre_minus_mid_nibs']}")
             print("        u -0.75..2.5 by 1/4:", r["profile_by_quarter_nib"])
     return rows
+
+
+# --- the turn, fitted to the leaves -------------------------------------------------------
+
+STEP = 0.125     # profile bins, nib widths from the ink start
+SPAN = (-0.25, 2.5)
+MID = {"t": (2.75, 5.5), "g": (2.75, 5.5), "z": (2.75, 5.5), "d": (1.0, 1.6)}
+
+
+def aligned(cols, mid):
+    """(bin centres, thickness / bar) of one profile, aligned to its own ink start
+    (first column at least 0.15 nib widths thick); cols are (q nib widths, thickness nibs)."""
+    q = np.array([c[0] for c in cols]); m = np.array([c[1] for c in cols])
+    sel = (q > mid[0]) & (q < mid[1])
+    ink = np.nonzero(m >= 0.15)[0]
+    if sel.sum() < 3 or not len(ink):
+        return None
+    q = q - q[ink[0]]
+    m = m / np.median(m[sel])
+    edges = np.arange(SPAN[0], SPAN[1] + STEP, STEP)
+    out = np.full(len(edges) - 1, np.nan)
+    for i, (lo, hi) in enumerate(zip(edges, edges[1:])):
+        b = m[(q >= lo) & (q < hi)]
+        if len(b):
+            out[i] = b.mean()
+    return (edges[:-1] + STEP / 2), out
+
+
+def leaf_profile(key, path):
+    """Median aligned profile over every clean instance of a key (bar_profile JSON)."""
+    J = json.load(open(path))
+    rows = []
+    for ins in J["instances"]:
+        W, s0 = ins["W_px"], ins["start_u"]
+        cols = [((u - s0) * F.W_PX / W, m / W) for u, m, h, mg, nb, *_ in ins["columns"] if not (mg or nb)]
+        r = aligned(cols, MID[key])
+        if r is not None:
+            rows.append(r[1])
+    R = np.array(rows)
+    n = np.sum(np.isfinite(R), 0)
+    med = np.array([np.nanmedian(c) if k >= 5 else np.nan for c, k in zip(R.T, n)])
+    edges = np.arange(SPAN[0], SPAN[1] + STEP, STEP)
+    return edges[:-1] + STEP / 2, med, len(rows)
+
+
+def turn_fit(key, path, sigma=1.6):
+    """Grid fit of the engine turn (delta deg at the start, back to the page angle after
+    `over` nib widths) to the leaves' median profile, by the same alignment and binning."""
+    W, f, a = 10.74, 1.699, 15.0
+    qc, leaf, n = leaf_profile(key, path)
+    best = []
+    for delta in np.arange(0.0, 47.5, 2.5):
+        for over in np.arange(0.25, 2.51, 0.25):
+            lum, (x0, y0, L) = _synth("turn", W, f, a, sigma, delta=delta, over=over)
+            pr = profile(lum, 175.0, 35.0, [(x0 - LEAD * W, y0), (x0 + L, y0)], x0 - LEAD * W, x0 + L, W)
+            cols = [((p[0] - x0) / W, p[1] / W) for p in pr]
+            r = aligned(cols, MID[key])
+            if r is None:
+                continue
+            ok = np.isfinite(leaf) & np.isfinite(r[1])
+            best.append((float(np.sqrt(np.mean((r[1][ok] - leaf[ok]) ** 2))), float(delta), float(over)))
+            if delta == 0.0:
+                break        # no turn: over does not matter
+    best.sort()
+    return {"key": key, "instances": n, "best": best[:5],
+            "no_turn_rms": min(b[0] for b in best if b[1] == 0.0),
+            "leaf_profile": [[round(float(x), 3), None if not np.isfinite(y) else round(float(y), 3)]
+                             for x, y in zip(qc, leaf)]}
 
 
 # --- leaves ------------------------------------------------------------------------------
@@ -226,8 +296,9 @@ def measure(key, fit):
                 inst.append({"page": page, "line": line, "word": keys, "index": i,
                              "W_px": W, "pen_deg": a, "floor_px": f,
                              "start_u": round((sx - lx) / F.W_PX, 3),
+                             "band_y0": int(y0), "x_px0": int(prof[0][0]) if prof else None,
                              "columns": [[round((x - lx) / F.W_PX, 3), round(m, 2), round(h, 2), mg, nb,
-                                          round(c, 2)] for x, m, h, mg, nb, c in prof]})
+                                          round(c, 2), ra, rb] for x, m, h, mg, nb, c, ra, rb in prof]})
     return inst
 
 
@@ -237,9 +308,18 @@ def main():
     ap.add_argument("--bench", action="store_true")
     ap.add_argument("--out")
     ap.add_argument("--fit", default=str(WM.FIT))
+    ap.add_argument("--turn", help="DIR of bar_KEY.json: fit the engine turn to each key's profile")
     a = ap.parse_args()
     if a.bench:
         bench()
+        return
+    if a.turn:
+        res = {k: turn_fit(k, pathlib.Path(a.turn) / f"bar_{k}.json") for k in a.keys}
+        for k, r in res.items():
+            print(k, r["instances"], "instances; no turn rms %.3f; best (rms, delta, over):" % r["no_turn_rms"],
+                  [tuple(round(x, 3) for x in b) for b in r["best"]], flush=True)
+        if a.out:
+            json.dump(res, open(pathlib.Path(a.out) / "turn_fit.json", "w"), indent=1)
         return
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     fit = json.load(open(a.fit))

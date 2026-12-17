@@ -1847,7 +1847,42 @@ those widths are 25–41°.
    - 26 of the 70 t's have no thick start. Whether they are dartless, or merely joined to
      a neighbour, was not checked.
 
-**What would follow, not yet made (to be agreed):**
+**Correction, after checking the instrument on the ink (the same day): the reading above is
+not established.** Before building the turn, the measured dark run of every column was drawn
+on crops of the first 12 t and 12 d instances (scratch only). The sheet showed two faults:
+
+- **d:**
+  - The thick part is a hump whose top edge rises above the stroke while its bottom stays
+    on the line. So the extra ink lies above the stroke line, not centred on it.
+  - The centre test read 0.00 only because d's reference window (1.0–1.6 nib widths from
+    the fitted start) lies inside the hump itself. The back's headline part is too short
+    to have a clean bar to compare with.
+  - So the d's left part looks more like the bench wedge (ink above) or a path that arches
+    upward than a turn. It is not settled.
+- **t:**
+  - The thickening sits mostly where the bar passes over the head of the letter before it:
+    the top of an a (*maNdata*, *coNuocat*, *piScatoReS*, *aeDificata*), the wedge of an i
+    (*dixit*), the top of a p (*baptiSma*).
+  - The neighbour test uses the fitted masks, widened by 0.3 nib widths. They do not cover
+    those heads' ink, so the neighbour's ink was counted as the t's.
+  - The t result therefore mixes the bar with the letter before.
+- **The turn fit** (`bar_profile.py --turn`) was run on these profiles before the check: t
+  +15–20° over 2–2.5 nib widths, d +35–42° over 1.75–2, g +15–20° over 1. It inherits the
+  same faults and is not used.
+
+**Not changed:** no pen turn was added to the engine or the fitter.
+
+**What a sound measurement needs:**
+
+1. **t:** only bars whose left end is free. That means a word-initial t, or a t after a
+   letter with no headline ink, checked on the sheet.
+2. **The ink's two edges separately,** top and bottom, against the bar line taken from the
+   bar's own clean part.
+3. **A fixed-pen prediction for the local direction** of the ink's own midline in each
+   column, not a horizontal bar. This matters for the d's back, which is not straight.
+4. **The run sheet as a required check,** as the overlay is for the fit.
+
+**What would follow if a turn is confirmed, not yet made:**
 
 - **Renderer:** the headline strokes of t, d, g and z take an angle keyframe: about 36–39°
   at the start, back to the page angle within about one nib width. `Stroke.angle` already
