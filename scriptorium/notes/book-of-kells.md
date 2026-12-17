@@ -1628,12 +1628,16 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
 - **Also:** *hyrusalem* with the insular y.
 - **Readings** (letters as written):
   - *iecit* (from *iacio, iacere, ieci, iactus*: throw, cast; the user's reading, not a slip for
-    *eiecit*), *Parabulam*, *interficias* (interficis);
+    *eiecit*), *Parabulam*;
   - *Herusalem hyrusalem*;
   - line 5 *misos ad se*: *misos* (for *missos*) has 4 stems before its one s; *ad se* I first
     read *a se*. The uncial d's short back crosses the top of the a, as in *ad* on line 6.
   - *inuita|ti*: the start of line 6 is t + i, not an insular a. I checked it under the
     a/ci rule from 10v: the t's bar runs out to the left.
+  - **Line 15 *interficis***, first read *interficias*. On this page a bowl notched at the top
+    and closed by a stem is **c + i** (*dicit*, *interficiunt*). The insular a is two open c's.
+    *interfic|is* has f, i, c + i, s, and no a. I found it in a check of every a on the page
+    after the *profetis* correction.
   - **Line 18 *De decim*** (the user's correction; I had *decem*): *decim* for *decem*. The
     letter after the c is an i, not an e: I read the word I expected, not the strokes.
   - **Line 19 *ouium*** (the user's correction; I had *omnium*). After the o there are 8
