@@ -1517,3 +1517,47 @@ The user read the four open passages; each checked on 3× crops of the leaf.
     (test).
 - **Refit:** *appar&* is a training word, so fit17 learned from one wrong key. It is
   refitted as fit18.
+
+#### fit18–fit20: the corrected keys, writing order, and drifting lines
+
+- **fit18** refits with the user's readings: *appar&* in train, and *seder&*, *Dimita* in
+  test. The Et overlay then showed *appar&* badly placed.
+- **Writing order (fit19).** The placer moved each letter alone, with nothing keeping the
+  letters in order. **9 of 132 training words** had letters swapped: 9r *dixit*, 10r *iN*,
+  10v *appar&*, 8v *SeceSSit*, 9v *autem* and others. Each fed a misplaced instance into
+  the shape fit, and a negative gap into the measured spacing. Every fit up to fit18 had
+  this fault. Now a letter's origin may not pass its neighbours': letters may overlap but
+  not change places (`fit_8v.fit_placement`). A test checks the installed placements.
+- **Drifting lines (fit20).**
+  - The cause: the body band was one horizontal pair of rules per line, measured over
+    the whole written width. Lines drift: 10v line 3 runs about a nib width (14 px)
+    lower at its right end, and put *appar&* at the edge of the placer's ±1.2 vertical
+    range.
+  - The evidence: on every page the fitted vertical offsets followed the band measured
+    around each word, r = 0.86–0.98. So the offset was spending its range on line slope.
+  - The fix: `body_rows(page, lines, line, x0, x1)` keeps the line's measured band
+    height and shifts the band to the ink within ±300 px of the word, by at most 15 px.
+    The fitter, the overlay and `weight_map` all use it.
+  - The spread of word offsets fell from 0.19/0.33/0.55/0.43/0.54 to
+    0.13/0.11/0.14/0.18/0.18 nib widths (8v/9r/9v/10r/10v), and no word is at the clamp.
+  - The scores below are measured in the new bands, so they compare instruments as well
+    as shapes.
+
+| fit | change | placed 8v/9r/9v/10r/10v | composed |
+|---|---|---|---|
+| fit18 | user's 10v readings | 0.685/0.696/0.686/0.680/0.691 | 0.555/0.567/0.555/0.550/0.553 |
+| fit19 | + writing order | 0.680/0.696/0.683/0.683/0.694 | 0.552/0.573/0.548/0.556/0.561 |
+| fit20 | + local body band (installed) | 0.689/0.694/0.690/0.680/0.692 | 0.555/0.572/0.574/0.559/0.560 |
+
+- **fit20:**
+  - train IoU 0.6921, the highest yet;
+  - composed is best or level on every page, 9v +0.019;
+  - angle check flat over 11–21°, lower at 6° and 26°.
+- **Overlays:**
+  - n: on the ink.
+  - Et, 15 instances: on the ink except the two on 10v line 3. Those are now placed
+    right. Their shapes differ from the mean: the Et of *&helia* has a taller, narrower
+    bowl rising above the headline, and the final Et of *appar&* is squeezed at the line
+    end with a longer bar. That is the scribe's variation, and it stays in the data.
+- **The start shape:** fit20 started from the pull-direction d, so the d needs no reversal
+  after the fit.

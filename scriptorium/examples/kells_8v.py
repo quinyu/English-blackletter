@@ -97,7 +97,7 @@ for page, block in PAGE_BLOCKS:
 # 10v lines 13-15 with the letter forms the scribe chose (glyph keys as in
 # data/kells/f010v_words.json): minuscule n in non and spadoni beside majuscule N in intrabit,
 # in, regnum, erunt, nouissimi. Coloured initials (U, D, Et) drawn plain.
-KEYED = [(13, ["uxoRem", "nondebeRe", "Dimitta", "&deSpadoni"]),
+KEYED = [(13, ["uxoRem", "nondebeRe", "Dimita", "&deSpadoni"]),
          (14, ["DeDite", "quodDeficele", "iNtRabitiNRegNum"]),
          (15, ["caeloRum", "&eRuNtpRimi", "NouiSSimi"])]
 labels.append((30, y - 40, "10v, lines 13-15, with the scribe's own letter forms (minuscule n in non, spadoni)"))

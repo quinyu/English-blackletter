@@ -62,3 +62,11 @@ def test_every_glyph_renders():
         for st in g["strokes"]:
             pts = [(x * 5, y * 5) for x, y in st]
             assert nib.render(sample(Stroke(pts, smooth=len(pts) > 2), 16, 0.5), RigidNib(5)), k
+
+
+def test_placements_keep_writing_order():
+    """No letter of a training word is placed left of the letter before it (fit_8v.fit_placement)."""
+    pl = insular.load()["checks"]["placements_train"]
+    for k, v in pl.items():
+        xs = v["xs"]
+        assert all(b >= a for a, b in zip(xs, xs[1:])), k
