@@ -37,10 +37,11 @@ PAGES = {
     "9v": ("p0019.jpg", "data/kells/f009v_lines.json", F.words("f009v", "train"), F.words("f009v", "test"), 10.60),
     "10r": ("p0020.jpg", "data/kells/f010r_lines.json", F.words("f010r", "train"), F.words("f010r", "test"), 9.33),
     "10v": ("p0021.jpg", "data/kells/f010v_lines.json", F.words("f010v", "train"), F.words("f010v", "test"), 10.69),
+    "11r": ("p0022.jpg", "data/kells/f011r_lines.json", F.words("f011r", "train"), F.words("f011r", "test"), 10.74),
 }
 # Hairline floor px per page, from the same broadnib pooled measurement as the nib width
 # (data/kells/f0*_nib.json): 0.195, 0.195, 0.134, 0.212 and 0.168 of the nib width.
-FLOOR_PX = {"8v": 1.777, "9r": 1.806, "9v": 1.422, "10r": 1.976, "10v": 1.793}
+FLOOR_PX = {"8v": 1.777, "9r": 1.806, "9v": 1.422, "10r": 1.976, "10v": 1.793, "11r": 1.699}
 
 
 def load_words(pages, which):
@@ -156,7 +157,7 @@ def main():
         "units": "nib widths; y down; body y=0..%s" % F.BODY,
         "nib": {"angle_deg": F.ANGLE, "width_px": F.W_PX,
                 "source": "broadnib pooled: 8v 16.0 deg / 9.12 px, 9r 16.5 / 9.24, 9v 13.5 / 10.60 "
-                          "(9v line mean 15.3), 10r 15.5 / 9.33, 10v 14.5 / 10.69; width_px is the unit of letter size, each page "
+                          "(9v line mean 15.3), 10r 15.5 / 9.33, 10v 14.5 / 10.69, 11r 15.0 / 10.74; width_px is the unit of letter size, each page "
                           "is fitted with its own nib width",
                 "nib_px_by_page": {p: PAGES[p][4] for p in pages},
                 "floor_px_by_page": {p: FLOOR_PX[p] for p in pages} if F.FLOOR else None,

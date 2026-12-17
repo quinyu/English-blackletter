@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 from calibration.kells import fit_8v as F  # noqa: E402
 from calibration.kells.insular_init import INIT  # noqa: E402
 
-FOLIOS = ["f008v", "f009r", "f009v", "f010r", "f010v"]
+FOLIOS = ["f008v", "f009r", "f009v", "f010r", "f010v", "f011r"]
 
 
 def test_boxes_well_formed():

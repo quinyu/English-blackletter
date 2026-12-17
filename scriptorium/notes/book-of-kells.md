@@ -1615,7 +1615,7 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
     engine's majority choice there would switch to upright with this page.
   - *de* after the Et sign: upright 3 of 3.
   - Elsewhere: upright 4 of 6.
-  - *ad*: uncial (7 of 7 over 8v–11r).
+  - *ad*: uncial (8 of 8 over 8v–11r; line 5 *ad se*, first read *a se*).
   - **Double d is upright then uncial:** *Reddite*, as in 10v *reddere* (2 of 2).
   - *seodo* has an uncial d on line 16 and an upright d on line 17.
 - **e+t:** joined in *profetarum*, *profetas* ×2 and across the space in *de templo*;
@@ -1628,6 +1628,8 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
 - **Readings** (letters as written):
   - *iecit* (eiecit), *Parabulam*, *interficias* (interficis);
   - *Herusalem hyrusalem*;
+  - line 5 *misos ad se*: *misos* (for *missos*) has 4 stems before its one s; *ad se* I first
+    read *a se*. The uncial d's short back crosses the top of the a, as in *ad* on line 6.
   - *inuita|ti*: the start of line 6 is t + i, not an insular a. I checked it under the
     a/ci rule from 10v: the t's bar runs out to the left.
   - **Line 19 *ouium*** (the user's correction; I had *omnium*). After the o there are 8

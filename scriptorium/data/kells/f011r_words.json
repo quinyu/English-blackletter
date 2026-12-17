@@ -1,0 +1,410 @@
+{
+ "leaf_image": "p0022.jpg",
+ "folio": "11r",
+ "about": "Word boxes for the glyph fit (calibration/kells/fit_kells.py): ink-gap segments of each line's body band (calibration/kells/word_boxes.py), read with the text. keys: lower case = that letter; N R S majuscule forms; n the minuscule n; D upright d, d uncial d; & the Et sign; % e joined to t; $ the st ligature. train = lines 1-10 (the shape fit), test = lines 11-19 (never seen by it). A note marks a box trimmed by hand. Left out: coloured initials and the boxes merged with them (Herusalem), the initial R of Reddite, boxes with abbreviation bars (do, di, q: sunt, de xpo, e seodo xpo), hyrusalem (no y glyph), the line-end Ets (lines 8, 10, 11), punctuation, rosettes and fillers, and words not keyed with confidence: proselito and segregatione (an e joined to a g-like descender, no glyph for it), catino (n form not read), diem nouissimum (the stems after the s not settled), uitae temporum (letters not settled), ouium (the final m runs into the line filler).",
+ "train": [
+  {
+   "line": 1,
+   "x0": 377,
+   "x1": 928,
+   "keys": "nummulaRioS"
+  },
+  {
+   "line": 1,
+   "x0": 942,
+   "x1": 1116,
+   "keys": "iecit"
+  },
+  {
+   "line": 1,
+   "x0": 1174,
+   "x1": 1559,
+   "keys": "D%emplo",
+   "note": "de templo: e joined to t across the word space"
+  },
+  {
+   "line": 1,
+   "x0": 1727,
+   "x1": 1850,
+   "keys": "mo",
+   "note": "turn-in"
+  },
+  {
+   "line": 1,
+   "x0": 1874,
+   "x1": 2090,
+   "keys": "filioS",
+   "note": "turn-in"
+  },
+  {
+   "line": 2,
+   "x0": 490,
+   "x1": 1455,
+   "keys": "eaRboReficuSquaeaRiDa",
+   "note": "after the coloured initial D; x0 at the ink gap after it"
+  },
+  {
+   "line": 2,
+   "x0": 1493,
+   "x1": 1868,
+   "keys": "factae$"
+  },
+  {
+   "line": 2,
+   "x0": 1884,
+   "x1": 2076,
+   "keys": "&ho"
+  },
+  {
+   "line": 3,
+   "x0": 378,
+   "x1": 735,
+   "keys": "inuineam"
+  },
+  {
+   "line": 3,
+   "x0": 760,
+   "x1": 1001,
+   "keys": "mittit"
+  },
+  {
+   "line": 3,
+   "x0": 1261,
+   "x1": 1684,
+   "keys": "aRabulam",
+   "note": "after the coloured initial P; x0 at the ink gap after it"
+  },
+  {
+   "line": 3,
+   "x0": 1715,
+   "x1": 2120,
+   "keys": "Depublica"
+  },
+  {
+   "line": 4,
+   "x0": 381,
+   "x1": 501,
+   "keys": "niS"
+  },
+  {
+   "line": 4,
+   "x0": 525,
+   "x1": 1110,
+   "keys": "&meRetRicibuS"
+  },
+  {
+   "line": 4,
+   "x0": 1131,
+   "x1": 1321,
+   "keys": "Dicit"
+  },
+  {
+   "line": 4,
+   "x0": 1342,
+   "x1": 1674,
+   "keys": "Deuinea"
+  },
+  {
+   "line": 4,
+   "x0": 1716,
+   "x1": 1998,
+   "keys": "locata",
+   "note": "x0 trimmed by hand 1696->1716: a short stroke before the l"
+  },
+  {
+   "line": 5,
+   "x0": 380,
+   "x1": 662,
+   "keys": "coloniS"
+  },
+  {
+   "line": 5,
+   "x0": 687,
+   "x1": 809,
+   "keys": "ubi"
+  },
+  {
+   "line": 5,
+   "x0": 833,
+   "x1": 1335,
+   "keys": "inteRficiunt"
+  },
+  {
+   "line": 5,
+   "x0": 1352,
+   "x1": 1598,
+   "keys": "miSoS",
+   "note": "misos as written (4 stems before the s), for missos"
+  },
+  {
+   "line": 5,
+   "x0": 1631,
+   "x1": 1828,
+   "keys": "adSe",
+   "note": "ad se: the uncial d's short back crosses the top of the a (as ad on line 6); first read as a se"
+  },
+  {
+   "line": 5,
+   "x0": 1863,
+   "x1": 2132,
+   "keys": "&inuita",
+   "note": "x1 trimmed by hand 2148->2132: a point after the word"
+  },
+  {
+   "line": 6,
+   "x0": 371,
+   "x1": 429,
+   "keys": "ti"
+  },
+  {
+   "line": 6,
+   "x0": 465,
+   "x1": 1257,
+   "keys": "coNtempnuntueNiRe"
+  },
+  {
+   "line": 6,
+   "x0": 1299,
+   "x1": 1718,
+   "keys": "adNuptiaS"
+  },
+  {
+   "line": 6,
+   "x0": 1834,
+   "x1": 2096,
+   "keys": "ceSaRiS",
+   "note": "turn-in; x1 trimmed by hand 2124->2096: the :- after the word"
+  },
+  {
+   "line": 7,
+   "x0": 467,
+   "x1": 713,
+   "keys": "eDdite",
+   "note": "after the initial R"
+  },
+  {
+   "line": 7,
+   "x0": 866,
+   "x1": 1248,
+   "keys": "quaeSunt"
+  },
+  {
+   "line": 7,
+   "x0": 1387,
+   "x1": 1776,
+   "keys": "&caeSaRi"
+  },
+  {
+   "line": 8,
+   "x0": 471,
+   "x1": 827,
+   "keys": "emulieRe",
+   "note": "after the coloured initial D; x0 at the ink gap after it"
+  },
+  {
+   "line": 8,
+   "x0": 844,
+   "x1": 1331,
+   "keys": "quaeSeptem"
+  },
+  {
+   "line": 8,
+   "x0": 1357,
+   "x1": 1672,
+   "keys": "fRatReS"
+  },
+  {
+   "line": 8,
+   "x0": 1696,
+   "x1": 1998,
+   "keys": "habuit",
+   "note": "x1 at the ink gap before the line-end Et"
+  },
+  {
+   "line": 9,
+   "x0": 387,
+   "x1": 802,
+   "keys": "faRiSaeoS"
+  },
+  {
+   "line": 9,
+   "x0": 820,
+   "x1": 1335,
+   "keys": "inteRRogatoS"
+  },
+  {
+   "line": 9,
+   "x0": 1650,
+   "x1": 1852,
+   "keys": "cuiuS"
+  },
+  {
+   "line": 9,
+   "x0": 1863,
+   "x1": 2084,
+   "keys": "filiuS"
+  },
+  {
+   "line": 10,
+   "x0": 392,
+   "x1": 585,
+   "keys": "eSSe",
+   "note": "x1 trimmed by hand 642->585: the long word-end tongue or tail"
+  },
+  {
+   "line": 10,
+   "x0": 816,
+   "x1": 1303,
+   "keys": "uaefaRiSaei",
+   "note": "after the initial Q; x0 trimmed by hand 785->816: the Q's tail"
+  },
+  {
+   "line": 10,
+   "x0": 1334,
+   "x1": 1991,
+   "keys": "DicuntutfaciaNt"
+  }
+ ],
+ "test": [
+  {
+   "line": 11,
+   "x0": 388,
+   "x1": 1382,
+   "keys": "quaefaciuntNoNfaciaNt"
+  },
+  {
+   "line": 11,
+   "x0": 1645,
+   "x1": 1959,
+   "keys": "&culice",
+   "note": "turn-in"
+  },
+  {
+   "line": 12,
+   "x0": 957,
+   "x1": 1321,
+   "keys": "DeiuRam"
+  },
+  {
+   "line": 12,
+   "x0": 1331,
+   "x1": 1511,
+   "keys": "eNto"
+  },
+  {
+   "line": 12,
+   "x0": 1554,
+   "x1": 2060,
+   "keys": "&Decamillo"
+  },
+  {
+   "line": 13,
+   "x0": 393,
+   "x1": 637,
+   "keys": "calice",
+   "note": "x1 trimmed by hand 654->637: the long word-end tongue or tail"
+  },
+  {
+   "line": 13,
+   "x0": 1068,
+   "x1": 1499,
+   "keys": "demoNum"
+  },
+  {
+   "line": 13,
+   "x0": 1510,
+   "x1": 1703,
+   "keys": "eNtiS"
+  },
+  {
+   "line": 13,
+   "x0": 1720,
+   "x1": 2133,
+   "keys": "dealbatiS"
+  },
+  {
+   "line": 14,
+   "x0": 391,
+   "x1": 881,
+   "keys": "&Demonum"
+  },
+  {
+   "line": 14,
+   "x0": 891,
+   "x1": 1087,
+   "keys": "eNtiS"
+  },
+  {
+   "line": 14,
+   "x0": 1121,
+   "x1": 1625,
+   "keys": "pRof%aRum"
+  },
+  {
+   "line": 14,
+   "x0": 1760,
+   "x1": 2101,
+   "keys": "pRof%aS",
+   "note": "turn-in; x1 trimmed by hand 2126->2101: the :- after the word"
+  },
+  {
+   "line": 15,
+   "x0": 1430,
+   "x1": 1994,
+   "keys": "quaeiNteRficiaS",
+   "note": "x1 trimmed by hand 2089->1994: the long word-end tongue or tail"
+  },
+  {
+   "line": 16,
+   "x0": 973,
+   "x1": 1445,
+   "keys": "pRoximaRe",
+   "note": "x1 trimmed by hand 1462->1445: the long word-end tongue or tail"
+  },
+  {
+   "line": 17,
+   "x0": 483,
+   "x1": 961,
+   "keys": "ebRaeuitate",
+   "note": "after the coloured initial D; x1 trimmed by hand 978->961: the long word-end tongue or tail"
+  },
+  {
+   "line": 17,
+   "x0": 1702,
+   "x1": 2023,
+   "keys": "&SeoDo"
+  },
+  {
+   "line": 18,
+   "x0": 396,
+   "x1": 740,
+   "keys": "pRof%aS",
+   "note": "x1 trimmed by hand 851->740: the line-end flourish"
+  },
+  {
+   "line": 18,
+   "x0": 1081,
+   "x1": 1355,
+   "keys": "eDecem",
+   "note": "e decem after the coloured initial D; x0 at the ink gap after it"
+  },
+  {
+   "line": 18,
+   "x0": 1373,
+   "x1": 1788,
+   "keys": "uiRginibuS"
+  },
+  {
+   "line": 18,
+   "x0": 1831,
+   "x1": 2116,
+   "keys": "&Deta"
+  },
+  {
+   "line": 19,
+   "x0": 399,
+   "x1": 631,
+   "keys": "leNtiS"
+  }
+ ]
+}

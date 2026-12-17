@@ -40,6 +40,12 @@
     "D"
    ],
    [
+    "ad se",
+    5,
+    "#",
+    "d"
+   ],
+   [
     "ad",
     6,
     "#",
@@ -142,7 +148,7 @@
     "D"
    ]
   ],
-  "reading": "Before a, e, o: uncial 5 of 15. After the Et sign de is upright 3 of 3 (10r 5 of 6, 10v 4 of 5). Elsewhere, ad left out: upright 4 of 6. ad uncial (7 of 7 over 8v-11r). Double d is upright then uncial, as in 10v reddere: Reddite (2 of 2 over two pages). seodo is written with an uncial d on line 16 and an upright d on line 17. Initial D (lines 2, 8, 12, 16, 17, 18, 19) not counted. Read from 2x crops.",
+  "reading": "Before a, e, o: uncial 5 of 15. After the Et sign de is upright 3 of 3 (10r 5 of 6, 10v 4 of 5). Elsewhere, ad left out: upright 4 of 6. ad uncial (8 of 8 over 8v-11r: on line 5 ad se, first read a se, the d's short back crossing the top of the a). Double d is upright then uncial, as in 10v reddere: Reddite (2 of 2 over two pages). seodo is written with an uncial d on line 16 and an upright d on line 17. Initial D (lines 2, 8, 12, 16, 17, 18, 19) not counted. Read from 2x crops.",
   "pooled_8v_to_11r": "before a, e, o: uncial 28 of 60, now under half."
  },
  "s": {
@@ -412,6 +418,7 @@
   "line 16": "De seodo xpo proximare diem nouissimum: seodo = pseudo- (open)",
   "line 17-18": "De braeuitate uitae temporum et seodo|profetas: braeuitate for breuitate (open)",
   "line 18-19": "De decem uirginibus et de ta|lentis",
-  "line 19": "De segregatione ouium (the user's reading: count the stems, 8 after the o; I had omnium, which needs 11)"
+  "line 19": "De segregatione ouium (the user's reading: count the stems, 8 after the o; I had omnium, which needs 11)",
+  "line 5": "misos ad se: misos as written (4 stems before the s: m, i), for missos; ad se, first read a se"
  }
 }
