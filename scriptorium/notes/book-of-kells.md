@@ -1463,6 +1463,9 @@ Records: `data/kells/f010v_lines.json` (`page_lines.py`), `f010v_nib.json`,
 
 #### Ductus: the direction of a stroke (the user's uncial chart and remarks)
 
+See also `insular-majuscule-manual.md`: a modern manual's Insular Majuscule pages, checked
+against our measurements (proportions, wedges and darts, letter-by-letter construction).
+
 The user sent a modern uncial teaching chart. Its proportions (30° pen, 5 nib widths) are
 today's taste, not Kells. Its stroke directions carry over, because the mechanics have not
 changed: a broad nib pulls cleanly and catches when pushed up or to the left, a quill on
