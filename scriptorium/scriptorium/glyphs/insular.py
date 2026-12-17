@@ -37,11 +37,14 @@ LONG_S_BEFORE_T = (11, 15)         # st ligature "$" (long s joined to t; 8v 4/5
 # 24 there); N only on 8v-10r. Counted over the n's of the fit's word boxes, 8v-10v: 10 of
 # 109. Below half, so "majority" keeps N; "sample" draws the minuscule n at that rate.
 N_MINUSCULE = (10, 109)
-# The Et sign ("&") stands for the word et ("and") only, never for the letters e+t inside
-# a word (the user's correction after 10r; "p&&" for petet would be wrong). The scribe
-# writes et run together with the next word, so "et" at the start of a written group is
-# taken as the word. Inside a word the e is joined to the t's crossbar instead ("%").
+# The Et sign ("&") stands for the word et ("and"), never for the letters e+t inside a word
+# (the user's correction after 10r; "p&&" for petet would be wrong). The scribe writes et
+# run together with the next word, so "et" at the start of a written group is taken as the
+# word. Inside a word the e is joined to the t's crossbar instead ("%"). At the END of a
+# word 10v has it twice (appar&, seder&: the user's reading); that is an option
+# (final_et=True, e.g. for spacing), not the default (the user's decision).
 ET_WORD = (28, 28)                 # the word et as the Et sign (10r 13/13, 10v 15/15)
+ET_WORD_FINAL = (2, 2)             # word-final -et as the Et sign: 10v appar&, seder& (opt-in)
 ET_JOINED_IN_WORD = (14, 17)       # e joined to t inside a word, 8v-10v: nazareth, petrum,
                                    # caetera, superpetram, petri, de te(loneo), bethsaida,
                                    # petunt, petram, petrum, petunt, petri, superpetram, petro;
@@ -52,12 +55,13 @@ def load() -> dict:
     return json.loads(DATA.read_text())
 
 
-def keys_for(text: str, mode: str = "majority", seed: int = 0) -> list[str]:
+def keys_for(text: str, mode: str = "majority", seed: int = 0, final_et: bool = False) -> list[str]:
     """Map text to glyph keys. r is always R; n is N or, sampled, the minuscule n;
     "et" opening the text is the word et, written with the Et sign "&"; e+t inside a word
-    may be joined ("%"); s+t may become the st ligature "$". A word that merely begins
-    with et (etiam, etenim) would be taken for the conjunction; none is seen in this hand
-    yet, so that case is not modelled."""
+    may be joined ("%"); s+t may become the st ligature "$". With final_et, a word ending
+    in -et ends in the Et sign (petet -> p%&; 10v appar&, seder&); off by default. A word
+    that merely begins with et (etiam, etenim) would be taken for the conjunction; none is
+    seen in this hand yet, so that case is not modelled."""
     rng = random.Random(seed)
 
     def pick(counts):
@@ -73,6 +77,10 @@ def keys_for(text: str, mode: str = "majority", seed: int = 0) -> list[str]:
             skip = False
             continue
         if ch == "e" and nxt == "t" and i == 0 and mode != "none" and pick(ET_WORD):
+            out.append("&")
+            skip = True
+        elif (ch == "e" and nxt == "t" and i > 0 and i + 2 == len(t) and final_et
+              and mode != "none" and pick(ET_WORD_FINAL)):
             out.append("&")
             skip = True
         elif ch == "e" and nxt == "t" and i > 0 and mode != "none" and pick(ET_JOINED_IN_WORD):
@@ -154,26 +162,29 @@ def advance(k: str, data: dict | None = None) -> float:
 
 def word_shapes(text: str, unit: float = 1.0, origin=(0.0, 0.0), mode: str = "majority",
                 seed: int = 0, data: dict | None = None, spacing: float = 1.0,
-                step: float = 0.4, keys: str | list[str] | None = None) -> tuple[list[dict], float]:
+                step: float = 0.4, keys: str | list[str] | None = None,
+                final_et: bool = False) -> tuple[list[dict], float]:
     """Rendered polygons of a word (each letter with its own pen) and its width in sheet
     units; letters advanced by the measured spacing. `keys` (glyph keys, e.g. "nondebeRe")
-    gives the forms the scribe chose on the page instead of the engine's choice."""
+    gives the forms the scribe chose on the page instead of the engine's choice; final_et
+    as in keys_for."""
     d = data or load()
     x, shapes = 0.0, []
-    for k in (list(keys) if keys is not None else keys_for(text, mode, seed)):
+    for k in (list(keys) if keys is not None else keys_for(text, mode, seed, final_et)):
         shapes += glyph_shapes(glyph(k, d), unit, (origin[0] + x * unit, origin[1]), d, step)
         x += advance(k, d) * spacing
     return shapes, x * unit
 
 
 def word(text: str, unit: float = 1.0, origin=(0.0, 0.0), mode: str = "majority",
-         seed: int = 0, data: dict | None = None, spacing: float = 1.0) -> list[Stroke]:
+         seed: int = 0, data: dict | None = None, spacing: float = 1.0,
+         final_et: bool = False) -> list[Stroke]:
     """Strokes for a word, letters advanced by the measured spacing. (Strokes carry no
     pen; to draw a word with each letter's own pen, use word_shapes.)"""
     d = data or load()
     x = 0.0
     out = []
-    for k in keys_for(text, mode, seed):
+    for k in keys_for(text, mode, seed, final_et):
         out += glyph_strokes(glyph(k, d), unit, (origin[0] + x * unit, origin[1]), data=d)
         x += advance(k, d) * spacing
     return out

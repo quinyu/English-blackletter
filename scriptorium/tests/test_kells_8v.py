@@ -26,6 +26,11 @@ def test_variant_choice():
     assert insular.keys_for("etandream")[0] == "&"                           # et run into the next word
     assert insular.keys_for("petram") == ["p", "%", "R", "a", "m"]           # joined e-t, 14/17
     assert "&" not in insular.keys_for("petet")                              # the Et sign is the word only
+    assert insular.keys_for("petet", final_et=True) == ["p", "%", "&"]       # opt-in final -et (10v)
+    assert insular.keys_for("apparet", final_et=True)[-1] == "&"
+    assert insular.keys_for("et", final_et=True) == ["&"]
+    assert insular.keys_for("petram", final_et=True) == ["p", "%", "R", "a", "m"]
+    assert insular.keys_for("petet", mode="none", final_et=True) == ["p", "e", "t", "e", "t"]
     assert insular.keys_for("petram", mode="none") == ["p", "e", "t", "R", "a", "m"]
     assert insular.keys_for("non") == ["N", "o", "N"]                        # minuscule n 10/109
     ns = [k for s in range(300) for k in insular.keys_for("non", mode="sample", seed=s) if k in "nN"]

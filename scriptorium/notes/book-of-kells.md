@@ -1561,3 +1561,12 @@ The user read the four open passages; each checked on 3× crops of the leaf.
     end with a longer bar. That is the scribe's variation, and it stays in the data.
 - **The start shape:** fit20 started from the pull-direction d, so the d needs no reversal
   after the fit.
+
+#### Word-final -et in the engine: an option, not the default (the user's decision)
+
+`insular.keys_for(..., final_et=True)` (also on `word_shapes` and `word`) ends a word in
+-et with the Et sign, as in 10v *appar&* and *seder&*: *petet* gives p % &. It is off by
+default, so the engine writes the joined e (*petet* gives p % %, and the word *et* stays
+the only default use of the sign). With the measured advances, the sign makes a word about
+1.85 nib widths wider (*petet* 20.1 → 22.0, *apparet* 37.5 → 39.3). That is its use: a
+little more length at a line end, for spacing. Tests: `test_variant_choice`.
