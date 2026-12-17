@@ -1643,7 +1643,9 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
     bowl notched at the top. That looks like the c+i bowl, but it belongs to the f, and the
     stem after it is the i. In *faciunt* on line 11 the f's bar is flat, with a separate a
     after it. So a notched bowl right under an f's bar is part of the f, not a c. Line 10's
-    *fiant* is a training word: I stopped fit21, which had *faciant*, and refitted.
+    *fiant* was a training word. I stopped fit21, which had *faciant*, took that box out of
+    the shape fit (the bowl-headed f is a variant the engine does not draw, and one ink run
+    joins it to *dicunt ut*), and refitted. Line 11's *fiant* stays as a test word.
   - **Line 18 *De decim*** (the user's correction; I had *decem*): *decim* for *decem*. The
     letter after the c is an i, not an e: I read the word I expected, not the strokes.
   - **Line 19 *ouium*** (the user's correction; I had *omnium*). After the o there are 8

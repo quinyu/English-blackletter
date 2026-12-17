@@ -1,7 +1,7 @@
 {
  "leaf_image": "p0022.jpg",
  "folio": "11r",
- "about": "Word boxes for the glyph fit (calibration/kells/fit_kells.py): ink-gap segments of each line's body band (calibration/kells/word_boxes.py), read with the text. keys: lower case = that letter; N R S majuscule forms; n the minuscule n; D upright d, d uncial d; & the Et sign; % e joined to t; $ the st ligature. train = lines 1-10 (the shape fit), test = lines 11-19 (never seen by it). A note marks a box trimmed by hand. Left out: coloured initials and the boxes merged with them (Herusalem), the initial R of Reddite, boxes with abbreviations (do, di, q: sunt, de xpo, e seo do xpo: the user's reading De seo Domino Christo), hyrusalem (no y glyph), the line-end Ets (lines 8, 10, 11), punctuation, rosettes and fillers, and words not keyed with confidence: proselito and segregatione (an e joined to a g-like descender, no glyph for it), catino (n form not read), diem nouissimum (the stems after the s not settled), ouium (the final m runs into the line filler).",
+ "about": "Word boxes for the glyph fit (calibration/kells/fit_kells.py): ink-gap segments of each line's body band (calibration/kells/word_boxes.py), read with the text. keys: lower case = that letter; N R S majuscule forms; n the minuscule n; D upright d, d uncial d; & the Et sign; % e joined to t; $ the st ligature. train = lines 1-10 (the shape fit), test = lines 11-19 (never seen by it). A note marks a box trimmed by hand. Left out: coloured initials and the boxes merged with them (Herusalem), the initial R of Reddite, boxes with abbreviations (do, di, q: sunt, de xpo, e seo do xpo: the user's reading De seo Domino Christo), hyrusalem (no y glyph), the line-end Ets (lines 8, 10, 11), punctuation, rosettes and fillers, and words not keyed with confidence: proselito and segregatione (an e joined to a g-like descender, no glyph for it), catino (n form not read), diem nouissimum (the stems after the s not settled), ouium (the final m runs into the line filler); line 10 dicunt ut fiant (one ink run: the t of ut runs its bar into the f's head, and that f, with a notched bowl under its bar, is a form the engine does not have, so it is kept out of the shape fit).",
  "train": [
   {
    "line": 1,
@@ -257,13 +257,6 @@
    "x1": 1303,
    "keys": "uaefaRiSaei",
    "note": "after the initial Q; x0 trimmed by hand 785->816: the Q's tail"
-  },
-  {
-   "line": 10,
-   "x0": 1334,
-   "x1": 1991,
-   "keys": "DicuntutfiaNt",
-   "note": "fiant (the user's reading; I had faciant): the f's head is a notched bowl under its bar, then i, a, N, t"
   }
  ],
  "test": [
@@ -272,7 +265,7 @@
    "x0": 388,
    "x1": 1382,
    "keys": "quaefaciuntNoNfiaNt",
-   "note": "fiant (the user's reading; I had faciant): the f's head is a notched bowl under its bar, then i, a, N, t"
+   "note": "fiant (the user's reading; I had faciant): the f's head is a notched bowl under its bar, then i, a, N, t; the bowl-headed f is not modelled (kept as a test word: it scores what the engine lacks)"
   },
   {
    "line": 11,
