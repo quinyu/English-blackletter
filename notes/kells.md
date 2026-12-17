@@ -2,7 +2,8 @@
 
 Taken from one image the user supplied: part of the first page (fol. 1r), the text
 column on the left, a framed evangelist symbol on the right. The image is 1691 × 1150 px.
-It is not stored here; ask the user for it, or for closer crops.
+It is kept beside these notes as `kells_fol1r.webp`. Closer, sharper crops would help
+(see "Resolution" below).
 
 ## What it says
 

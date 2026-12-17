@@ -11,8 +11,8 @@ Run each script from inside this folder: it reads and writes its files here.
 
 - **Python packages:** Pillow and numpy.
 - **Chrome:** the sheets are drawn by headless Chrome, called as `google-chrome`.
-- **The photographs are not stored here.** The fits and the comparison sheets need the
-  user's images of the Textura manuscript, copied into this folder under these names:
+- **The photographs:** the fits and the comparison sheets read the user's images of the
+  Textura manuscript, kept in this folder:
 
 | File | What it shows | Size (px) |
 |---|---|---|
@@ -20,7 +20,7 @@ Run each script from inside this folder: it reads and writes its files here.
 | `user_img_3.png` | segment 3: "et dare in templū thesau- / rarium operū ſacrum" | 1761 × 395 |
 | `user_img_4.png` | segment 4: "[ar]genta mnas quīq(ue) mi- / lia. et ſtolas ſacerdota- / les centum. Et inhabi-" | 1770 × 592 |
 
-The images and sheets the scripts write here are ignored by git.
+Everything else the scripts write here (images, sheets, SVGs) is ignored by git.
 
 ## The letters
 
