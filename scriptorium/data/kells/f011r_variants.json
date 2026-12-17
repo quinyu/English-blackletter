@@ -1,0 +1,417 @@
+{
+ "leaf": "0022",
+ "folio": "11r",
+ "d": {
+  "columns": [
+   "word",
+   "line",
+   "next letter (# = word end)",
+   "form"
+  ],
+  "instances": [
+   [
+    "de templo",
+    1,
+    "e",
+    "D"
+   ],
+   [
+    "arida",
+    2,
+    "a",
+    "D"
+   ],
+   [
+    "de publica-",
+    3,
+    "e",
+    "D"
+   ],
+   [
+    "dicit",
+    4,
+    "i",
+    "D"
+   ],
+   [
+    "de uinea",
+    4,
+    "e",
+    "D"
+   ],
+   [
+    "ad",
+    6,
+    "#",
+    "d"
+   ],
+   [
+    "reddite (1st d)",
+    7,
+    "d",
+    "D"
+   ],
+   [
+    "reddite (2nd d)",
+    7,
+    "i",
+    "d"
+   ],
+   [
+    "do (deo, barred)",
+    7,
+    "o",
+    "d"
+   ],
+   [
+    "di (dei, barred)",
+    7,
+    "i",
+    "D"
+   ],
+   [
+    "de xpo",
+    9,
+    "e",
+    "d"
+   ],
+   [
+    "dicunt",
+    10,
+    "i",
+    "D"
+   ],
+   [
+    "de iuramento",
+    12,
+    "e",
+    "D"
+   ],
+   [
+    "(et) de camillo",
+    12,
+    "e",
+    "D"
+   ],
+   [
+    "de monumentis",
+    13,
+    "e",
+    "d"
+   ],
+   [
+    "dealbatis",
+    13,
+    "e",
+    "d"
+   ],
+   [
+    "(et) de monumentis",
+    14,
+    "e",
+    "D"
+   ],
+   [
+    "seodo",
+    16,
+    "o",
+    "d"
+   ],
+   [
+    "diem",
+    16,
+    "i",
+    "d"
+   ],
+   [
+    "seodo",
+    17,
+    "o",
+    "D"
+   ],
+   [
+    "decem",
+    18,
+    "e",
+    "D"
+   ],
+   [
+    "(et) de ta-",
+    18,
+    "e",
+    "D"
+   ]
+  ],
+  "reading": "Before a, e, o: uncial 5 of 15. After the Et sign de is upright 3 of 3 (10r 5 of 6, 10v 4 of 5). Elsewhere, ad left out: upright 4 of 6. ad uncial (7 of 7 over 8v-11r). Double d is upright then uncial, as in 10v reddere: Reddite (2 of 2 over two pages). seodo is written with an uncial d on line 16 and an upright d on line 17. Initial D (lines 2, 8, 12, 16, 17, 18, 19) not counted. Read from 2x crops.",
+  "pooled_8v_to_11r": "before a, e, o: uncial 28 of 60, now under half."
+ },
+ "s": {
+  "instances": [
+   [
+    "est",
+    2,
+    "t",
+    "$"
+   ]
+  ],
+  "reading": "est: the st ligature (pooled 12 of 16). Every other s is round."
+ },
+ "et": {
+  "word": "the word et is the Et sign 13 of 13: lines 2, 4, 5, 7, 8 (line end), 10 (line end), 11 (turn-in, twice), 12, 13, 14, 17, 18. None coloured.",
+  "in_word_joined_e_t": {
+   "columns": [
+    "page",
+    "line",
+    "word",
+    "form (% = e joined to t, e t = plain)"
+   ],
+   "instances": [
+    [
+     "11r",
+     1,
+     "de templo (across the word space)",
+     "%"
+    ],
+    [
+     "11r",
+     4,
+     "meretricibus",
+     "e t"
+    ],
+    [
+     "11r",
+     14,
+     "profetarum",
+     "%"
+    ],
+    [
+     "11r",
+     14,
+     "profetas (turn-in)",
+     "%"
+    ],
+    [
+     "11r",
+     18,
+     "profetas",
+     "%"
+    ]
+   ]
+  },
+  "word_final_et": {
+   "instances": [],
+   "reading": "no word ends in -et on 11r"
+  }
+ },
+ "n_r": {
+  "reading": "Minuscule n 18, majuscule N 15 (10v: 10 to 14; 8v-10r: N only). The minuscule form is now the commoner. Both in one word: contempnunt (N n n), monumentis on line 14 (n N); on line 13 monumentis is N N. Not read: catino. R majuscule throughout.",
+  "minuscule_n": [
+   [
+    "nummularios",
+    1
+   ],
+   [
+    "inuineam",
+    3
+   ],
+   [
+    "inuineam",
+    3
+   ],
+   [
+    "publica-nis",
+    4
+   ],
+   [
+    "uinea",
+    4
+   ],
+   [
+    "colonis",
+    5
+   ],
+   [
+    "interficiunt",
+    5
+   ],
+   [
+    "interficiunt",
+    5
+   ],
+   [
+    "inuita-",
+    5
+   ],
+   [
+    "contempnunt (2nd)",
+    6
+   ],
+   [
+    "contempnunt (3rd)",
+    6
+   ],
+   [
+    "sunt",
+    7
+   ],
+   [
+    "sunt",
+    7
+   ],
+   [
+    "interrogatos",
+    9
+   ],
+   [
+    "dicunt",
+    10
+   ],
+   [
+    "faciunt",
+    11
+   ],
+   [
+    "monumentis (1st)",
+    14
+   ],
+   [
+    "uirginibus",
+    18
+   ]
+  ],
+  "majuscule_N": [
+   [
+    "contempnunt (1st)",
+    6
+   ],
+   [
+    "uenire",
+    6
+   ],
+   [
+    "nuptias",
+    6
+   ],
+   [
+    "non",
+    11
+   ],
+   [
+    "non",
+    11
+   ],
+   [
+    "faciant",
+    10
+   ],
+   [
+    "faciant",
+    11
+   ],
+   [
+    "iuramento",
+    12
+   ],
+   [
+    "monumentis (1st)",
+    13
+   ],
+   [
+    "monumentis (2nd)",
+    13
+   ],
+   [
+    "monumentis (2nd)",
+    14
+   ],
+   [
+    "interficias",
+    15
+   ],
+   [
+    "nouissimum",
+    16
+   ],
+   [
+    "lentis",
+    19
+   ],
+   [
+    "segregatione",
+    19
+   ]
+  ]
+ },
+ "abbreviations": {
+  "reading": "do (deo) and di (dei) with a bar over the d (line 7); q followed by a colon-like mark for quae (line 7); xpo with a bar for Christo (lines 9, 16). Nomina sacra as in 8v (ihs).",
+  "instances": [
+   [
+    7,
+    "do",
+    "deo"
+   ],
+   [
+    7,
+    "di",
+    "dei"
+   ],
+   [
+    7,
+    "q:",
+    "quae"
+   ],
+   [
+    9,
+    "xpo",
+    "Christo"
+   ],
+   [
+    16,
+    "xpo",
+    "Christo"
+   ]
+  ]
+ },
+ "y": {
+  "line 15": "hyrusalem with the insular y."
+ },
+ "turn_ins": {
+  "reading": "Four, each the end of the line below carried up into the short line above, after :· (as on 10v): line 1's mo filios completes line 2's Et ho-; line 6's cesaris completes line 7; line 11's et culice et follows line 12's de camillo, which runs on to line 13's calice; line 14's profetas completes line 15's interficias.",
+  "instances": [
+   [
+    1,
+    2,
+    "mo filios"
+   ],
+   [
+    6,
+    7,
+    "cesaris"
+   ],
+   [
+    11,
+    12,
+    "et culice et"
+   ],
+   [
+    14,
+    15,
+    "profetas"
+   ]
+  ]
+ },
+ "readings": {
+  "line 1": "nummularios iecit de templo (iecit for eiecit)",
+  "line 1-3": "Et ho|mo filios (turn-in) | in uineam mittit: the parable of the two sons sent to the vineyard",
+  "line 3": "Parabulam (for parabolam) de publica|nis et meretricibus",
+  "line 5-6": "missos a se et inuita|ti contempnunt uenire ad nuptias: the first letters of line 6 are t + i, not an insular a (checked: the t's bar runs out to the left)",
+  "line 7": "Reddite do quae sunt di et caesari q: sunt | cesaris (turn-in on line 6)",
+  "line 9": "farisaeos interrogatos de xpo cuius filius | esse",
+  "line 11-13": "De proselito de iuramento et de camillo | et culice et (turn-in) | calice et catino: camel, gnat, cup and dish (Mt 23:24-25)",
+  "line 15": "Herusalem hyrusalem quae interficias | profetas (turn-in): interficias for interficis",
+  "line 16": "De seodo xpo proximare diem nouissimum: seodo = pseudo- (open)",
+  "line 17-18": "De braeuitate uitae temporum et seodo|profetas: braeuitate for breuitate (open)",
+  "line 18-19": "De decem uirginibus et de ta|lentis",
+  "line 19": "De segregatione ouium (the user's reading: count the stems, 8 after the o; I had omnium, which needs 11)"
+ }
+}

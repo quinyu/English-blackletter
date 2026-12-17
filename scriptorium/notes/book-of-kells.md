@@ -1570,3 +1570,69 @@ default, so the engine writes the joined e (*petet* gives p % %, and the word *e
 the only default use of the sign). With the measured advances, the sign makes a word about
 1.85 nib widths wider (*petet* 20.1 → 22.0, *apparet* 37.5 → 39.3). That is its use: a
 little more length at a line end, for spacing. Tests: `test_variant_choice`.
+
+### 11r (leaf 0022): the minuscule n overtakes N; the upright d leads
+
+Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
+
+- **Content:** *Breves causae* of Matthew continued, 19 lines, from *nummularios iecit de
+  templo* to *De segregatione ouium*. Chapter openings:
+  - the cleansing of the temple; the withered fig tree; the two sons sent to the
+    vineyard;
+  - publicans and harlots; the vineyard let to husbandmen; the wedding guests who refuse;
+  - tribute to Caesar; the woman with seven brothers; the Pharisees asked about Christ's
+    sonship;
+  - "do what they say"; proselyte, oath, camel and gnat, cup and dish, whited sepulchres;
+  - the tombs of the prophets; Jerusalem; false Christs and the last day; the shortened
+    time and false prophets;
+  - the ten virgins and the talents; the separation of the sheep.
+
+  Coloured initials D (7), P, R, Q, H; one green spray, rosettes, two line fillers.
+  The gutter of 10v shows at the left of the image (*tollat*, *uenire*…), outside the
+  measured area.
+- **Pen:**
+  - 16 of 19 lines valid; 6, 16 and 19 fail the gate.
+  - Angles 12.5–16.5° (mean 14.6°, sd 1.4°); pooled 15.0°, W 10.74 px, floor 1.70 px.
+  - W rises down the page: median 10.40 px on lines 1–9, 10.85 on lines 10–18.
+  - Stroke weight 8.25 px, body 40 px. As on 10v, the instrument says broad pen (9v-like)
+    and the median stroke says 8v-like. The stroke measure moves in pixel-grid steps
+    (8.0, 8.25, 8.49, 8.94), so it resolves less than the instrument. The body band's
+    ink fraction is higher than on any page so far (0.39 against 0.34–0.37).
+- **Turn-ins:** four, each the end of the line below carried up into the short line above
+  (as on 10v):
+  - line 1's *mo filios* completes line 2's *Et ho-*;
+  - line 6's *cesaris* completes line 7;
+  - line 11's *et culice et* follows line 12's *de camillo* and leads into line 13's
+    *calice*;
+  - line 14's *profetas* completes line 15.
+- **The minuscule n is now the commoner form:**
+  - 18 minuscule to 15 majuscule (10v 10 to 14; 8v–10r none).
+  - Both forms appear in one word: *contempnunt* N n n; *monumentis* n N on line 14, but
+    N N on line 13.
+  - No rule of context shows yet. The trend over the pages does.
+- **The d:**
+  - Uncial before a, e, o: **5 of 15**. Pooled 8v–11r: 28 of 60, now under half. The
+    engine's majority choice there would switch to upright with this page.
+  - *de* after the Et sign: upright 3 of 3.
+  - Elsewhere: upright 4 of 6.
+  - *ad*: uncial (7 of 7 over 8v–11r).
+  - **Double d is upright then uncial:** *Reddite*, as in 10v *reddere* (2 of 2).
+  - *seodo* has an uncial d on line 16 and an upright d on line 17.
+- **e+t:** joined in *profetarum*, *profetas* ×2 and across the space in *de templo*;
+  plain in *meretricibus*. The word *et*: the Et sign 13 of 13, none coloured. No
+  word-final -et on this page.
+- **st:** *est*, ligature.
+- **Abbreviations, new in the records:** *dō* and *dī* (deo, dei: a bar over the d), *q:* for
+  *quae*, *xp̄o* (Christo) twice.
+- **Also:** *hyrusalem* with the insular y.
+- **Readings** (letters as written):
+  - *iecit* (eiecit), *Parabulam*, *interficias* (interficis);
+  - *Herusalem hyrusalem*;
+  - *inuita|ti*: the start of line 6 is t + i, not an insular a. I checked it under the
+    a/ci rule from 10v: the t's bar runs out to the left.
+  - **Line 19 *ouium*** (the user's correction; I had *omnium*). After the o there are 8
+    stems (u 2, i 1, u 2, m 3), where *omnium* needs 11. **Rule for later pages:** count
+    the stems in every run of minims before reading the letters.
+  - **Open:**
+    - line 16 *De seodo xpo* and line 17 *et seodo|profetas*: *seodo* for *pseudo-*?
+    - line 17 *De braeuitate uitae temporum*: *breuitate*, and is *uitae* right?
