@@ -1,0 +1,191 @@
+{
+ "leaf": "0022",
+ "folio": "11r",
+ "content": "Breves causae of Matthew continued, Hand A",
+ "lines": "data/kells/f011r_lines.json (calibration/kells/page_lines.py)",
+ "instrument": "calibration/broadnib.py, one band per line (line centre +-55 px, x 579-2097 px)",
+ "per_line": [
+  {
+   "valid": true,
+   "angle_deg": 16.5,
+   "W_px": 10.204,
+   "floor_px": 2.096,
+   "rms_rel": 0.064,
+   "bins": 36,
+   "samples": 1813
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.0,
+   "W_px": 10.481,
+   "floor_px": 2.303,
+   "rms_rel": 0.061,
+   "bins": 36,
+   "samples": 2028
+  },
+  {
+   "valid": true,
+   "angle_deg": 13.5,
+   "W_px": 10.016,
+   "floor_px": 2.703,
+   "rms_rel": 0.047,
+   "bins": 36,
+   "samples": 1865
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.5,
+   "W_px": 10.753,
+   "floor_px": 2.098,
+   "rms_rel": 0.074,
+   "bins": 36,
+   "samples": 1888
+  },
+  {
+   "valid": true,
+   "angle_deg": 14.0,
+   "W_px": 10.577,
+   "floor_px": 1.714,
+   "rms_rel": 0.078,
+   "bins": 36,
+   "samples": 1858
+  },
+  {
+   "valid": false,
+   "angle_deg": 14.0,
+   "W_px": 10.517,
+   "floor_px": 1.449,
+   "rms_rel": 0.09,
+   "bins": 36,
+   "samples": 1576
+  },
+  {
+   "valid": true,
+   "angle_deg": 16.0,
+   "W_px": 10.213,
+   "floor_px": 1.498,
+   "rms_rel": 0.075,
+   "bins": 36,
+   "samples": 1691
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.0,
+   "W_px": 10.313,
+   "floor_px": 1.63,
+   "rms_rel": 0.081,
+   "bins": 36,
+   "samples": 1810
+  },
+  {
+   "valid": true,
+   "angle_deg": 16.5,
+   "W_px": 10.743,
+   "floor_px": 1.29,
+   "rms_rel": 0.086,
+   "bins": 36,
+   "samples": 2039
+  },
+  {
+   "valid": true,
+   "angle_deg": 12.5,
+   "W_px": 11.117,
+   "floor_px": 2.296,
+   "rms_rel": 0.06,
+   "bins": 35,
+   "samples": 1699
+  },
+  {
+   "valid": true,
+   "angle_deg": 16.5,
+   "W_px": 11.096,
+   "floor_px": 2.181,
+   "rms_rel": 0.067,
+   "bins": 36,
+   "samples": 1521
+  },
+  {
+   "valid": true,
+   "angle_deg": 13.0,
+   "W_px": 10.884,
+   "floor_px": 1.425,
+   "rms_rel": 0.082,
+   "bins": 36,
+   "samples": 1869
+  },
+  {
+   "valid": true,
+   "angle_deg": 14.5,
+   "W_px": 10.82,
+   "floor_px": 1.836,
+   "rms_rel": 0.07,
+   "bins": 36,
+   "samples": 1774
+  },
+  {
+   "valid": true,
+   "angle_deg": 13.5,
+   "W_px": 10.58,
+   "floor_px": 1.404,
+   "rms_rel": 0.087,
+   "bins": 36,
+   "samples": 1657
+  },
+  {
+   "valid": true,
+   "angle_deg": 13.0,
+   "W_px": 10.584,
+   "floor_px": 1.904,
+   "rms_rel": 0.083,
+   "bins": 36,
+   "samples": 1708
+  },
+  {
+   "valid": false,
+   "angle_deg": 16.5,
+   "W_px": 10.635,
+   "floor_px": 0.0,
+   "rms_rel": 0.095,
+   "bins": 36,
+   "samples": 1774
+  },
+  {
+   "valid": true,
+   "angle_deg": 13.0,
+   "W_px": 10.776,
+   "floor_px": 1.504,
+   "rms_rel": 0.082,
+   "bins": 36,
+   "samples": 1544
+  },
+  {
+   "valid": true,
+   "angle_deg": 15.0,
+   "W_px": 10.954,
+   "floor_px": 2.281,
+   "rms_rel": 0.075,
+   "bins": 36,
+   "samples": 1853
+  },
+  {
+   "valid": false,
+   "angle_deg": 15.5,
+   "W_px": 9.853,
+   "floor_px": 3.471,
+   "rms_rel": 0.122,
+   "bins": 36,
+   "samples": 1780
+  }
+ ],
+ "pooled": {
+  "valid": true,
+  "angle_deg": 15.0,
+  "W_px": 10.74,
+  "floor_px": 1.699,
+  "rms_rel": 0.071,
+  "bins": 36,
+  "samples": 28597
+ },
+ "reading": "16 of 19 lines valid (lines 6, 16, 19 fail the gate, rms above 0.09); angles 12.5-16.5 deg, mean 14.6, sd 1.4; W 10.016-11.117 px (lines 1-9 median 10.4, lines 10-18 median 10.85); pooled 15.0 deg, W 10.74 px",
+ "weight": "median 2x distance on the skeleton of the body-band ink: stroke 11r 8.25 px (8v 8.0, 9r 8.25, 9v 8.94, 10r 8.25, 10v 8.25); body 40 px; ink fraction of the body band 0.39 (8v-10v 0.34-0.37). As on 10v, the instrument's W (10.74) is 9v's broad pen while the median stroke is 8v/10r's. The stroke measure moves in steps (8.0, 8.25, 8.49, 8.94: skeleton distances on the pixel grid), so it resolves less than the instrument."
+}
