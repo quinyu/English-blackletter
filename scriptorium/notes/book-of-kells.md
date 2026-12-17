@@ -1936,3 +1936,37 @@ it points at the pen model, not the skeletons.
     for is not separated.
 - **fit23:** refitted with `--pen ellipse` (same words and settings), because fit22's
   skeletons were placed under the heavier pen.
+
+  | fit, pen | placed 8v/9r/9v/10r/10v/11r | composed |
+  |---|---|---|
+  | fit22, segment (installed) | 0.687/0.698/0.695/0.681/0.694/0.721 | 0.555/0.569/0.577/0.565/0.557/0.532 |
+  | fit23, ellipse | 0.690/0.705/0.693/0.681/0.697/0.722 | 0.549/0.571/0.570/0.562/0.555/0.529 |
+
+  - **Placed** (shape) improves: test +0.0020 per word (se 0.0011; 72 words better, 61
+    worse), train +0.0051 (se 0.0011; 125 better, 47 worse).
+  - **Composed** (shape and spacing) falls on the test words, −0.0030 per word (se 0.0012;
+    55 better, 77 worse), and rises on the train words, +0.0025 (se 0.0012; 87 better, 83
+    worse).
+  - **The composed loss is in the spacing, not the shapes or the pen.**
+    - fit23's shapes drawn with the segment pen compose the same (mean 0.5558 against 0.5559),
+      so a heavier pen does not hide spacing error.
+    - The per-word changes in placed and composed correlate at only 0.14.
+    - The unfitted starting shapes already compose 0.002 worse under the ellipse (0.4763
+      against 0.4785). They differ only in the advances measured from their training
+      placements.
+    - The spread of training gaps is the same under both pens (weighted MAD 0.287 against
+      0.283 nib widths).
+    - What changes is the medians of a few advances: R −0.09, e +0.08, d −0.07, m −0.06; the
+      rare $, g and x by 0.2. The advance model (one median gap per letter, no pairs) is the
+      weak part under either pen.
+  - **Pen angle:** composed is best at 16° on 8v, 9r and 11r, at 11° on 10r, at 21° on 9v and
+    10v; all within 0.002 of 16° except 9v (0.0009 above). The optimum is flat, as in fit21.
+  - **Checks:**
+    - No word has its letters out of writing order, and none is at the vertical clamp.
+    - The sd of the word offsets is 0.12–0.17 nib widths per page (fit22 0.10–0.18).
+    - n, Et, uncial d and upright d overlays with the elliptical ink are on the leaf.
+  - **Widths of fit23's own shapes:** the elliptical pen reads 16.0°, floor 0.222 (8v, 11r)
+    and 0.243 (9r–10v). The same shapes with the segment pen read 18.5°/0.298 and
+    18.0°/0.322, against the ink's 15.5°/0.17.
+  - **Not installed yet:** fit23 is kept as `data/hands/kells_fit23_ellipse_candidate.json`; fit22 stays the installed hand until the choice is made (shapes
+    and widths favour fit23; composed test spacing favours fit22 by 0.003).
