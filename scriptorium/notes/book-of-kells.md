@@ -1939,7 +1939,7 @@ it points at the pen model, not the skeletons.
 
   | fit, pen | placed 8v/9r/9v/10r/10v/11r | composed |
   |---|---|---|
-  | fit22, segment (installed) | 0.687/0.698/0.695/0.681/0.694/0.721 | 0.555/0.569/0.577/0.565/0.557/0.532 |
+  | fit22, segment | 0.687/0.698/0.695/0.681/0.694/0.721 | 0.555/0.569/0.577/0.565/0.557/0.532 |
   | fit23, ellipse | 0.690/0.705/0.693/0.681/0.697/0.722 | 0.549/0.571/0.570/0.562/0.555/0.529 |
 
   - **Placed** (shape) improves: test +0.0020 per word (se 0.0011; 72 words better, 61
@@ -1968,5 +1968,18 @@ it points at the pen model, not the skeletons.
   - **Widths of fit23's own shapes:** the elliptical pen reads 16.0°, floor 0.222 (8v, 11r)
     and 0.243 (9r–10v). The same shapes with the segment pen read 18.5°/0.298 and
     18.0°/0.322, against the ink's 15.5°/0.17.
-  - **Not installed yet:** fit23 is kept as `data/hands/kells_fit23_ellipse_candidate.json`; fit22 stays the installed hand until the choice is made (shapes
-    and widths favour fit23; composed test spacing favours fit22 by 0.003).
+  - **Installed** (`data/hands/kells_8v_majuscule.json`, replacing fit22; the `ductus_note`
+    kept). The choice was the user's, on the evidence above:
+    - The widths are direct evidence about the pen.
+    - The one score that fell comes from the spacing model, which is the same under both pens.
+  - **After installing:**
+    - The installed file rescores as fit23 (placed and composed within 0.0002 per page).
+    - The n overlay from it is identical to fit23's.
+    - The specimens (`kells_8v`, `kells_et`) are redrawn.
+  - **One pen per fit, everywhere:** `fit_8v.glyphs_from_fit` sets the drawing pen from the
+    fit's `nib.pen_model`, the segment when there is none. So `weight_map`, `bar_profile` and
+    `et_instances` now draw a fit with its own pen; they had drawn with the module default.
+    New fits default to the ellipse. Tests check both.
+  - **Open:** the spacing model (one median gap per letter) is the weak part of composed. A
+    better one is to be judged on the training lines, one page held out at a time, not
+    on the test words.

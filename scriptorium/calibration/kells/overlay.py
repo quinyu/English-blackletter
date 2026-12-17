@@ -84,7 +84,6 @@ def main():
     ap.add_argument("--cols", type=int, default=4)
     a = ap.parse_args()
     fit = json.load(open(a.fit))
-    F.PEN = fit["nib"].get("pen_model", "segment")      # draw with the pen it was fitted with
     tiles = tiles_for(set(a.keys), fit, a.ink)
     if not tiles:
         sys.exit("no training instances of " + a.keys)

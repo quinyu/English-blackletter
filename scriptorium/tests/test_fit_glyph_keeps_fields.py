@@ -43,3 +43,24 @@ def test_fit_file_round_trip_keeps_weight_and_edge():
         assert back[k]["weight"] == v["weight"], k
         assert list(back[k]["edge"]) == list(v["edge"]), k
         assert back[k]["strokes"] == [[(round(x, 3), round(y, 3)) for x, y in s] for s in v["strokes"]], k
+
+
+def test_loading_a_fit_sets_its_own_pen():
+    """Scripts that draw a fit's letters (overlay, weight_map, bar_profile, et_instances)
+    must draw them with the pen the fit was made with, not the module default."""
+    g = {"o": {"advance": 5.0, "strokes": [[[0, 0], [1, 1]]]}}
+    F.glyphs_from_fit({"nib": {"pen_model": "segment"}, "glyphs": g})
+    assert F.PEN == "segment"
+    F.glyphs_from_fit({"nib": {"pen_model": "ellipse"}, "glyphs": g})
+    assert F.PEN == "ellipse"
+    F.glyphs_from_fit({"nib": {}, "glyphs": g})      # made before the record: the segment
+    assert F.PEN == "segment"
+    F.PEN = "ellipse"
+
+
+def test_installed_hand_is_drawn_with_the_elliptical_pen():
+    from scriptorium.glyphs import insular
+    d = insular.load()
+    assert d["nib"]["pen_model"] == "ellipse"
+    nib = insular.pen(10.0, d)
+    assert nib.thickness > 0 and nib.flex == 0

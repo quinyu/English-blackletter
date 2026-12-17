@@ -132,8 +132,9 @@ FLOOR = True
 # The pen's footprint. "segment": a segment of W - f swelled by a disc of f (the fits up to
 # fit22). "ellipse": an elliptical nib W x f, whose width sqrt((W sin)^2 + (f cos)^2) is the
 # instrument's model to within 2%, where the swelled segment is 18-30% heavier 5-20 deg off
-# the nib edge (horizontals, arch tops). Recorded in the fit file as nib.pen_model.
-PEN = "segment"
+# the nib edge (horizontals, arch tops); the pen of the installed fit23 and of new fits.
+# Recorded in the fit file as nib.pen_model; glyphs_from_fit sets it from the file.
+PEN = "ellipse"
 
 
 def pen(nib_px=None, floor_px=0.0, weight=None):
@@ -262,7 +263,13 @@ class Model:
 
 def glyphs_from_fit(fit):
     """A fit file's glyphs as the Model takes them: strokes as point tuples, edge strokes and
-    the measured weight kept (older files name the edge strokes "edge_strokes")."""
+    the measured weight kept (older files name the edge strokes "edge_strokes").
+
+    Also sets PEN to the pen the fit was made with (nib.pen_model; files without one were
+    fitted with the segment), so every script that draws a fit's letters draws them with its
+    own pen. A caller that wants another pen sets PEN after this."""
+    global PEN
+    PEN = fit.get("nib", {}).get("pen_model", "segment")
     return {k: {"advance": v["advance"], "strokes": [list(map(tuple, s)) for s in v["strokes"]],
                 "edge": v.get("edge", v.get("edge_strokes", [])), "weight": v.get("weight")}
             for k, v in fit["glyphs"].items()}

@@ -125,10 +125,12 @@ def pen(unit: float = 1.0, data: dict | None = None, g: dict | None = None,
         disc_points: int = 12) -> RigidNib:
     """The rigid nib of the hand at `unit` sheet units per nib width.
 
-    The pen is the instrument's: a segment of W - f swelled by a disc of diameter f (the
-    hairline floor, data["nib"]["floor_nibs"]; 0 in fits made before the floor), so a stroke
-    along the nib edge is f wide and one across it W. A glyph with a measured "weight"
-    (written heavier than the text, e.g. the Et sign) uses its own width and floor."""
+    The pen is the one the shapes were fitted with (data["nib"]["pen_model"]): an elliptical
+    nib W along the edge and f across it (the installed fit23), or, in fits without a record,
+    a segment of W - f swelled by a disc of diameter f. f is the hairline floor,
+    data["nib"]["floor_nibs"] (0 in fits made before the floor), so a stroke along the nib
+    edge is f wide and one across it W. A glyph with a measured "weight" (written heavier
+    than the text, e.g. the Et sign) uses its own width and floor."""
     d = data or load()
     w, f = 1.0, d["nib"].get("floor_nibs", 0.0)
     if g and g.get("weight"):

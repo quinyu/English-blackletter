@@ -105,21 +105,21 @@ def main():
     ap.add_argument("--no-floor", action="store_true",
                     help="draw the pen without its hairline floor (the fits before fit14)")
     ap.add_argument("--pen", choices=["segment", "ellipse"], default=None,
-                    help="the pen footprint (fit_8v.PEN); with --eval-only, the fit file's own "
-                         "nib.pen_model unless given")
+                    help="the pen footprint (fit_8v.PEN; new fits default to ellipse); with "
+                         "--eval-only, the fit file's own nib.pen_model unless given")
     ap.add_argument("--angles", default="6,11,16,21,26",
                     help="pen angles (deg) at which the fitted shapes are scored on the test words, "
                          "after the fit; empty for none")
     a = ap.parse_args()
     F.FLOOR = not a.no_floor
-    F.PEN = a.pen or "segment"
+    F.PEN = a.pen or "ellipse"
     pages = a.pages.split(",")
     test = load_words(pages, "test")
     t0 = time.time()
     if a.eval_only:
         fit = json.load(open(a.eval_only))
-        F.PEN = a.pen or fit["nib"].get("pen_model", "segment")
-        g = glyphs_of(fit)
+        g = glyphs_of(fit)                  # sets F.PEN to the fit's own pen
+        F.PEN = a.pen or F.PEN
         adv = {k: v.get("measured_advance", v["advance"]) for k, v in fit["glyphs"].items()}
         skipped = [key(w) for w in test if not all(k in g for k in w.keys)]
         test = [w for w in test if all(k in g for k in w.keys)]
