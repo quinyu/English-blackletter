@@ -46,7 +46,8 @@ from scriptorium.skeleton import Stroke, sample       # noqa: E402
 from scriptorium.tools import RigidNib                # noqa: E402
 
 FIT = ROOT / "data" / "hands" / "kells_8v_majuscule.json"
-NIBS = {"8v": "f008v", "9r": "f009r", "9v": "f009v", "10r": "f010r"}
+# page -> folio record name, from the fitter's own page list ("data/kells/f011r_lines.json" -> "f011r")
+NIBS = {page: pathlib.Path(v[1]).name.split("_")[0] for page, v in K.PAGES.items()}
 GRID = 0.5            # glyph units per grid cell
 
 

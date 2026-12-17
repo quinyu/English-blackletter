@@ -1780,3 +1780,77 @@ or against the code.
     **Open, small.**
   - The PNGs are drawn with `ImageDraw.polygon` at 2× with no antialiasing, and the edges
     are stepped. Supersampling would fix this. Not urgent: the SVG is exact.
+
+#### The headline darts, measured: a turned pen at the start of t and d
+
+**Question** (from the manual, `insular-majuscule-manual.md`): are the headline strokes of d,
+g, t and z thick at their left end (a "dart")? If so, is the dart made with a turned nib or
+with a separate short stroke? A rigid nib at the page's fixed angle cannot make a thick
+horizontal.
+
+**The instruments, and what each can see:**
+
+- **`weight_map.py`** (validated with the Et).
+  - It now knows all six pages: its page table is derived from the fitter's own.
+  - It measures the width of the bar's middle. It is blind at stroke ends: its sampler
+    drops skeleton pixels within about a stroke width of an end.
+- **The scan's blur**, from stem edges: the 10–90% rise is 3.1 px at the 25th percentile
+  and 4–6 px at the median, on every page. So a bar about 3 px thick cannot be read by its
+  half-darkness width.
+- **`calibration/kells/bar_profile.py`** (new) measures ink mass column by column along the
+  headline stroke, ends included. Mass is the sum of darkness across the bar, scaled by the
+  page's own paper and ink levels. Blur moves ink and does not remove it, so mass reads
+  width under any blur. Columns where the bar merges with other ink, or where another
+  letter's ink reaches in, are left out.
+- **Bench** (`--bench`): synthetic bars drawn by the engine's own rigid nib at 11r scale,
+  blurred at σ 1.2 and 2.0 px, with noise and quantisation.
+  - **Fixed pen:** read width 4.15–4.19 px against 4.04 true. The start *rises* from 0 over
+    about a nib width, the slanted nib's own end, and is never thicker than the middle.
+  - **Pen turned 45° → 15° over the first 1.5 nib widths:** peak 1.7× the bar at 0.65 nib
+    widths from the ink start; it falls to a quarter of the excess within 0.95. The
+    thick ink is centred on the bar (−0.02 to −0.03 nib widths).
+  - **Separate short wedge stroke down from the upper left:** peak 2.5×, falls within 0.6,
+    and the thick ink is centred 0.13 nib widths *above* the bar.
+
+**`weight_map`** (fit22 placements, training words, 8v–11r): the middle of the t bar is
+0.28 nib widths wide, the fixed pen exactly (residual −0.02). The left ends are heavier:
+t +0.13 to +0.21, d +0.24 to +0.36, g +0.10 to +0.24. The pen angles that would explain
+those widths are 25–41°.
+
+**The profiles**, each instance aligned to its own ink start, in page nib widths:
+
+| | instances with a thick start (≥3 columns >1.3× bar) | peak / bar | peak at | falls in | centre of the thick ink vs the bar line |
+|---|---|---|---|---|---|
+| t | 44 of 70 | 1.95 | 0.66 | 0.87 | −0.02 (IQR −0.10…0.07) |
+| d (uncial, the back's left point) | 15 of 15 | 2.10 | 0.87 | 0.74 | −0.00 (−0.05…0.01) |
+| g | 5 of 11 | 1.77 | 0.32 | 1.31 | −0.05 |
+| z | 1 of 1 | 2.84 | 1.43 | 0.77 | −0.05 |
+
+**Reading:**
+
+1. **The darts are real.** A fixed pen moving straight starts a bar thinner than its middle.
+   The leaves start most t bars, and every uncial d back, at about twice the bar's width.
+2. **The extra ink is centred on the bar line.** A separate down-stroke into the start from
+   the upper left (the manual's 45° wedge) would lift it 0.13 nib widths above; the leaves
+   show 0.00 to −0.05.
+   - The profile matches the turned-nib bench: the peak about 0.7 nib widths in, gone
+     within about one.
+   - The d fades a little faster, 0.74, than the bench turn: a quicker turn.
+3. **The pen angle at the peak**, from w = √((W sin a′)² + f²): about **35–36°** for t and
+   **38–39°** for d, against 15–16° along the bar. `weight_map`'s 25–41° at the same place
+   agrees.
+4. **Not settled:**
+   - Pressure swelling the hairline floor would also be centred. It would need about 3 px
+     of extra floor; a turn needs nothing new. The ink alone cannot exclude it.
+   - A wedge from another direction is tested only for the one the manual teaches.
+   - g has too few clean instances to stand alone; z has one.
+   - 26 of the 70 t's have no thick start. Whether they are dartless, or merely joined to
+     a neighbour, was not checked.
+
+**What would follow, not yet made (to be agreed):**
+
+- **Renderer:** the headline strokes of t, d, g and z take an angle keyframe: about 36–39°
+  at the start, back to the page angle within about one nib width. `Stroke.angle` already
+  takes keyframes.
+- **Fitter:** it draws each stroke at one angle. It would need the same keyframes, and then
+  a refit.

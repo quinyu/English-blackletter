@@ -65,10 +65,11 @@ scribe.
     the hairline floor). A thick horizontal therefore needs the nib turned, or its corner.
   - Our t's bar is fitted as one straight horizontal stroke (−1.4 to 4.7 nib widths at 0°),
     drawn at the fixed angle.
-  - **Test to make:** measure the thickness profile along the t, d and g headline bars on
-    8v–11r with the broadnib instrument. If the left end is thicker than the fixed-angle
-    width plus the floor, the scribe turned the pen there, and the renderer needs a
-    per-stroke angle change.
+  - **Measured (see `book-of-kells.md`, *The headline darts, measured*):** the left
+    ends of the t bar and of the uncial d's back are about twice the bar's width over the
+    first nib width. The extra ink is centred on the bar line, as a turned nib leaves it,
+    not above it as a separate wedge stroke would. The pen is at about 35–39° there,
+    against the page's 15–16°. g agrees on few instances; z has only one.
   - The Et work found no pen turn in the Et's bowl (the weight was measured, not a turn).
     That finding does not carry over to these bars.
 
@@ -132,7 +133,8 @@ means against the easy pull of a broad nib. The last column is our installed fit
      the alternative, to be decided from stroke ends and overlaps on the page.
    - A rigid nib's mark does not show them in any case.
 2. **Tests to make, in order of use:**
-   - the thickness profile along the headline bars of t, d and g (pen turn or none);
+   - ~~the thickness profile along the headline bars of t, d and g~~: measured, a pen turn
+     at the start (`book-of-kells.md`);
    - the stretched N crossbar at line ends;
    - one wedge stroke or two (ink overlap) on the ascender heads;
    - the insular y of *hyrusalem* against the manual's y.
