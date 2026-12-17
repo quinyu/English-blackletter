@@ -1617,16 +1617,18 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
   - Elsewhere: upright 4 of 6.
   - *ad*: uncial (8 of 8 over 8v–11r; line 5 *ad se*, first read *a se*).
   - **Double d is upright then uncial:** *Reddite*, as in 10v *reddere* (2 of 2).
-  - *seodo* has an uncial d on line 16 and an upright d on line 17.
+  - Line 16's d belongs to *dō* (Domino, in *De seo Domino Christo*: the user's reading) and is
+    uncial. Line 17's *seodo|profetas* has an upright d.
 - **e+t:** joined in *profetarum*, *profetas* ×2 and across the space in *de templo*;
   plain in *meretricibus*. The word *et*: the Et sign 13 of 13, none coloured. No
   word-final -et on this page.
 - **st:** *est*, ligature.
-- **Abbreviations, new in the records:** *dō* and *dī* (deo, dei: a bar over the d), *q:* for
-  *quae*, *xp̄o* (Christo) twice.
+- **Abbreviations, new in the records:** *dō* and *dī* (deo, dei: a bar over the d), *dō* for *Domino* on line 16,
+  *q:* for *quae*, *xp̄o* (Christo) twice.
 - **Also:** *hyrusalem* with the insular y.
 - **Readings** (letters as written):
-  - *iecit* (eiecit), *Parabulam*, *interficias* (interficis);
+  - *iecit* (from *iacio, iacere, ieci, iactus*: throw, cast; the user's reading, not a slip for
+    *eiecit*), *Parabulam*, *interficias* (interficis);
   - *Herusalem hyrusalem*;
   - line 5 *misos ad se*: *misos* (for *missos*) has 4 stems before its one s; *ad se* I first
     read *a se*. The uncial d's short back crosses the top of the a, as in *ad* on line 6.
@@ -1638,5 +1640,7 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
     stems (u 2, i 1, u 2, m 3), where *omnium* needs 11. **Rule for later pages:** count
     the stems in every run of minims before reading the letters.
   - **Open:**
-    - line 16 *De seodo xpo* and line 17 *et seodo|profetas*: *seodo* for *pseudo-*?
-    - line 17 *De braeuitate uitae temporum*: *breuitate*, and is *uitae* right?
+    - line 17 *et seodo|profetas*: *seodo* for *pseudo-* (pseudoprophetas)?
+  - **Line 16 *De seo Domino Christo*** (the user's reading): *seo*, then *dō* for *Domino*
+    and *xp̄o* for *Christo*. I had run *seo* and *do* together as *seodo*.
+  - Line 17 *De braeuitate uitae temporum*: *uitae* is right (the user); *braeuitate* for *breuitate*.
