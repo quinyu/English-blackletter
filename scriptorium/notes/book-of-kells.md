@@ -1736,3 +1736,47 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
 - **Specimen:** `kells_8v.png`/`.svg` now ends with 11r lines 5–6 in the scribe's own forms:
   *colonis ubi interficiunt misos ad se et inuita | ti contempnunt uenire ad nuptias
   cesaris* (minuscule n beside N in *contempnunt*; the turn-in *cesaris*).
+
+#### An outside review of the 11r specimen, checked against the leaf and the code
+
+The user passed on a review of the 11r specimen image (lines 5–6) by another model and asked
+that its remarks be considered. Each was checked against the leaf (lines 5–6 at full size)
+or against the code.
+
+- **Engine claims that do not apply:**
+  - *Bow-ties from offset curves, fill-rule holes, a seam in closed bowls:* the renderer
+    (`backends/nib.py`) does not offset along normals. Each pair of consecutive nib
+    footprints is joined by its convex hull (a Minkowski sum), and all hulls are filled
+    together under a nonzero rule (`svg.py`). That is a union by construction. Bowls are
+    two open strokes (o, c, d), never one closed loop. At 3× scale the lines show no knots
+    or holes.
+  - *Polygonal skeletons:* strokes are already Catmull–Rom splines before sampling
+    (`skeleton.sample`, `smooth=True`).
+  - *Ends sliced at an angle:* a rigid nib lifted off leaves its own edge, at the pen
+    angle. That is the flat cap the review asks for.
+  - *Angle modulation:* `Stroke.angle` already takes keyframes. The Kells hand is drawn at
+    one angle because nothing measured so far shows a turn. The headline darts are the open
+    test (`insular-majuscule-manual.md`), and so the review's point 4.1 and the manual meet
+    at the same test.
+- **Paleographic claims the leaf contradicts:**
+  - *Pen angle 30–35°:* measured 13.5–16.5° by page; the fits score worse at 26°.
+  - *Marks over i:* none on 11r lines 5–6, and none noted on 8v–11r.
+  - *Long s in misos:* the s is round. Hand A uses the long s only in the st ligature.
+  - *ct and fi ligatures, a z in cesaris:* none in the text.
+  - *Tight word spacing, no vertical bounce:* the gaps between word groups are measured
+    (25–40 px on 8v–10r). Lines do drift by a little (fit20's local body band; word-offset
+    sd 0.10–0.17 nib widths).
+  - *The reading "colonia … atose [M] murta / a contempnuntque adunatas":* the text is
+    *colonis ubi interficiunt misos ad se et inuita | ti contempnunt uenire ad nuptias
+    cesaris*. The "M with a giant bowl" is the scribe's Et sign (the word *et*, 41 of 41),
+    run into *inuita* as on the page.
+- **Points worth keeping:**
+  - The review reads the line-6 *ti* as *a*. That is the same t+i / insular-a
+    resemblance the page itself has (see the 11r readings). The specimen reproduces it
+    faithfully.
+  - **Minim feet** (the review's "chopped terminals"): on the leaf the stems end bluntly,
+    some with a slight turn right. Whether our straight stems leave ink uncovered at the
+    foot is measurable from the overlays (red pixels below the last skeleton point).
+    **Open, small.**
+  - The PNGs are drawn with `ImageDraw.polygon` at 2× with no antialiasing, and the edges
+    are stepped. Supersampling would fix this. Not urgent: the SVG is exact.
