@@ -1585,7 +1585,7 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
   - "do what they say"; proselyte, oath, camel and gnat, cup and dish, whited sepulchres;
   - the tombs of the prophets; Jerusalem; false Christs and the last day; the shortened
     time and false prophets;
-  - the ten virgins and the talents; the separation of the sheep.
+  - the ten virgins (*decim*) and the talents; the separation of the sheep.
 
   Coloured initials D (7), P, R, Q, H; one green spray, rosettes, two line fillers.
   The gutter of 10v shows at the left of the image (*tollat*, *uenire*…), outside the
@@ -1632,6 +1632,8 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
     read *a se*. The uncial d's short back crosses the top of the a, as in *ad* on line 6.
   - *inuita|ti*: the start of line 6 is t + i, not an insular a. I checked it under the
     a/ci rule from 10v: the t's bar runs out to the left.
+  - **Line 18 *De decim*** (the user's correction; I had *decem*): *decim* for *decem*. The
+    letter after the c is an i, not an e: I read the word I expected, not the strokes.
   - **Line 19 *ouium*** (the user's correction; I had *omnium*). After the o there are 8
     stems (u 2, i 1, u 2, m 3), where *omnium* needs 11. **Rule for later pages:** count
     the stems in every run of minims before reading the letters.
