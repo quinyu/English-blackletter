@@ -130,7 +130,7 @@
     "d"
    ],
    [
-    "seodo",
+    "seodo (seodo|profetis)",
     17,
     "o",
     "D"
@@ -148,7 +148,7 @@
     "D"
    ]
   ],
-  "reading": "Before a, e, o: uncial 5 of 15. After the Et sign de is upright 3 of 3 (10r 5 of 6, 10v 4 of 5). Elsewhere, ad left out: upright 4 of 6. ad uncial (8 of 8 over 8v-11r: on line 5 ad se, first read a se, the d's short back crossing the top of the a). Double d is upright then uncial, as in 10v reddere: Reddite (2 of 2 over two pages). Line 16's d is in do (Domino: De seo Domino Christo, the user's reading), uncial; line 17's seodo (seodo|profetas) has an upright d. Initial D (lines 2, 8, 12, 16, 17, 18, 19) not counted. Read from 2x crops.",
+  "reading": "Before a, e, o: uncial 5 of 15. After the Et sign de is upright 3 of 3 (10r 5 of 6, 10v 4 of 5). Elsewhere, ad left out: upright 4 of 6. ad uncial (8 of 8 over 8v-11r: on line 5 ad se, first read a se, the d's short back crossing the top of the a). Double d is upright then uncial, as in 10v reddere: Reddite (2 of 2 over two pages). Line 16's d is in do (Domino: De seo Domino Christo, the user's reading), uncial; line 17's seodo (seodo|profetis) has an upright d. Initial D (lines 2, 8, 12, 16, 17, 18, 19) not counted. Read from 2x crops.",
   "pooled_8v_to_11r": "before a, e, o: uncial 28 of 60, now under half."
  },
  "s": {
@@ -199,7 +199,7 @@
     [
      "11r",
      18,
-     "profetas",
+     "profetis",
      "%"
     ]
    ]
@@ -421,7 +421,7 @@
   "line 11-13": "De proselito de iuramento et de camillo | et culice et (turn-in) | calice et catino: camel, gnat, cup and dish (Mt 23:24-25)",
   "line 15": "Herusalem hyrusalem quae interficias | profetas (turn-in): interficias for interficis",
   "line 16": "De seo Domino Christo proximare diem nouissimum (the user's reading: seo, then do = Domino, xpo = Christo)",
-  "line 17-18": "De braeuitate uitae temporum et seodo|profetas: uitae confirmed by the user; braeuitate for breuitate",
+  "line 17-18": "De braeuitate uitae temporum et seodo|profetis: uitae confirmed by the user; profetis, not profetas, and not pseudoprofetas (the user's reading); braeuitate for breuitate",
   "line 18-19": "De decim uirginibus et de ta|lentis: decim for decem (the user's reading; I had decem)",
   "line 19": "De segregatione ouium (the user's reading: count the stems, 8 after the o; I had omnium, which needs 11)",
   "line 5": "misos ad se: misos as written (4 stems before the s: m, i), for missos; ad se, first read a se"

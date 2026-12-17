@@ -1618,8 +1618,8 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
   - *ad*: uncial (8 of 8 over 8v–11r; line 5 *ad se*, first read *a se*).
   - **Double d is upright then uncial:** *Reddite*, as in 10v *reddere* (2 of 2).
   - Line 16's d belongs to *dō* (Domino, in *De seo Domino Christo*: the user's reading) and is
-    uncial. Line 17's *seodo|profetas* has an upright d.
-- **e+t:** joined in *profetarum*, *profetas* ×2 and across the space in *de templo*;
+    uncial. Line 17's *seodo|profetis* has an upright d.
+- **e+t:** joined in *profetarum*, *profetas* (line 14), *profetis* (line 18) and across the space in *de templo*;
   plain in *meretricibus*. The word *et*: the Et sign 13 of 13, none coloured. No
   word-final -et on this page.
 - **st:** *est*, ligature.
@@ -1638,9 +1638,14 @@ Records: `data/kells/f011r_lines.json`, `f011r_nib.json`, `f011r_variants.json`.
     letter after the c is an i, not an e: I read the word I expected, not the strokes.
   - **Line 19 *ouium*** (the user's correction; I had *omnium*). After the o there are 8
     stems (u 2, i 1, u 2, m 3), where *omnium* needs 11. **Rule for later pages:** count
-    the stems in every run of minims before reading the letters.
+    the stems in every run of minims before reading the letters, and after every t, so that a
+    t + i is not read as an a.
   - **Open:**
-    - line 17 *et seodo|profetas*: *seodo* for *pseudo-* (pseudoprophetas)?
+  - **Line 17–18 *et seodo|profetis*** (the user's reading): *profetis*, not *profetas*, and not
+    *pseudoprofetas*. I read the t's curve and the i after it as an insular a: the a/ti
+    confusion of 10v (*dimita*, *ciculo*) again. Counting the strokes settles it: in the
+    same stretch after the joined e+t, line 18's word has one stroke fewer than line 14's
+    *profetas*.
   - **Line 16 *De seo Domino Christo*** (the user's reading): *seo*, then *dō* for *Domino*
     and *xp̄o* for *Christo*. I had run *seo* and *do* together as *seodo*.
   - Line 17 *De braeuitate uitae temporum*: *uitae* is right (the user); *braeuitate* for *breuitate*.
