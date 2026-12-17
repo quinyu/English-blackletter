@@ -15,16 +15,16 @@ if not insular.DATA.exists():
 
 
 def test_variant_choice():
-    assert insular.keys_for("dominis") == ["d", "o", "m", "i", "N", "i", "S"]
-    assert insular.keys_for("diebus") == ["D", "i", "e", "b", "u", "S"]      # 16/43 < half
-    assert insular.keys_for("potest") == ["p", "o", "t", "e", "$"]           # st ligature, 11/15
+    assert insular.keys_for("dominis") == ["D", "o", "m", "i", "N", "i", "S"]   # 28/60 < half
+    assert insular.keys_for("diebus") == ["D", "i", "e", "b", "u", "S"]      # 19/49 < half
+    assert insular.keys_for("potest") == ["p", "o", "t", "e", "$"]           # st ligature, 12/16
     assert insular.keys_for("seruire", mode="none") == ["S", "e", "R", "u", "i", "R", "e"]
-    assert insular.keys_for("ad") == ["a", "d"]                              # 6/6
+    assert insular.keys_for("ad") == ["a", "d"]                              # 8/8
     draws = [insular.keys_for("de", mode="sample", seed=s)[0] for s in range(400)]
-    assert 0.45 < draws.count("d") / 400 < 0.7                               # 23/45 = 0.51
-    assert insular.keys_for("et") == ["&"]                                   # 28/28
+    assert 0.38 < draws.count("d") / 400 < 0.56                              # 28/60 = 0.47
+    assert insular.keys_for("et") == ["&"]                                   # 41/41
     assert insular.keys_for("etandream")[0] == "&"                           # et run into the next word
-    assert insular.keys_for("petram") == ["p", "%", "R", "a", "m"]           # joined e-t, 14/17
+    assert insular.keys_for("petram") == ["p", "%", "R", "a", "m"]           # joined e-t, 18/22
     assert "&" not in insular.keys_for("petet")                              # the Et sign is the word only
     assert insular.keys_for("petet", final_et=True) == ["p", "%", "&"]       # opt-in final -et (10v)
     assert insular.keys_for("apparet", final_et=True)[-1] == "&"
@@ -32,9 +32,9 @@ def test_variant_choice():
     assert insular.keys_for("petram", final_et=True) == ["p", "%", "R", "a", "m"]
     assert insular.keys_for("petet", mode="none", final_et=True) == ["p", "e", "t", "e", "t"]
     assert insular.keys_for("petram", mode="none") == ["p", "e", "t", "R", "a", "m"]
-    assert insular.keys_for("non") == ["N", "o", "N"]                        # minuscule n 10/109
+    assert insular.keys_for("non") == ["N", "o", "N"]                        # minuscule n 26/137
     ns = [k for s in range(300) for k in insular.keys_for("non", mode="sample", seed=s) if k in "nN"]
-    assert 0.03 < ns.count("n") / len(ns) < 0.2
+    assert 0.12 < ns.count("n") / len(ns) < 0.27
     assert insular.keys_for("non", mode="none") == ["N", "o", "N"]
 
 

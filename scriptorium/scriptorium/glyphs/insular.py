@@ -26,29 +26,33 @@ DATA = pathlib.Path(__file__).resolve().parents[2] / "data" / "hands" / "kells_8
 ROUND = set("aeo")
 
 # Observed counts, 8v + 9r + 9v + 10r + 10v: (uses of the first form, instances).
-D_UNCIAL_BEFORE_ROUND = (23, 45)   # uncial d before a, e, o (8v 5/5, 9r 4/7, 9v 4/6, 10r 3/10,
-                                   # 10v 7/17): still just over half, falling page by page
-D_UNCIAL_IN_AD = (6, 6)            # the word "ad" (8v 1, 9r 1, 9v 3, 10r 1): always uncial
-D_UNCIAL_ELSEWHERE = (16, 43)      # other contexts, "ad" left out (8v-10r upright 20 of 33,
-                                   # 10v 7 of 10, word-final quod uncial)
-LONG_S_BEFORE_T = (11, 15)         # st ligature "$" (long s joined to t; 8v 4/5, 9r 0/2, 9v 5/5,
-                                   # 10r 0/1, 10v 2/2); round S elsewhere, standing apart from t
+D_UNCIAL_BEFORE_ROUND = (28, 60)   # uncial d before a, e, o (8v 5/5, 9r 4/7, 9v 4/6, 10r 3/10,
+                                   # 10v 7/17, 11r 5/15): below half from 11r, so "majority"
+                                   # now draws the upright d here too
+D_UNCIAL_IN_AD = (8, 8)            # the word "ad" (8v 1, 9r 1, 9v 3, 10r 1, 11r 2): always uncial
+D_UNCIAL_ELSEWHERE = (19, 49)      # other contexts, "ad" left out (8v-10r upright 19 of 33 after
+                                   # 8v adimplere was recounted as uncial, 10v 7 of 10, 11r 4 of 6;
+                                   # word-final quod uncial)
+LONG_S_BEFORE_T = (12, 16)         # st ligature "$" (long s joined to t; 8v 4/5, 9r 0/2, 9v 5/5,
+                                   # 10r 0/1, 10v 2/2, 11r 1/1); round S elsewhere, standing apart from t
 # Minuscule n ("n", two minims and an arch) beside the majuscule N: first seen on 10v (10 of
-# 24 there); N only on 8v-10r. Counted over the n's of the fit's word boxes, 8v-10v: 10 of
-# 109. Below half, so "majority" keeps N; "sample" draws the minuscule n at that rate.
-N_MINUSCULE = (10, 109)
+# 21 in the word boxes there), the commoner form on 11r (16 of 28); N only on 8v-10r. Counted
+# over the n's of the fit's word boxes, 8v-11r: 26 of 137. Below half, so "majority" keeps N;
+# "sample" draws the minuscule n at that rate. The form is gaining page by page.
+N_MINUSCULE = (26, 137)
 # The Et sign ("&") stands for the word et ("and"), never for the letters e+t inside a word
 # (the user's correction after 10r; "p&&" for petet would be wrong). The scribe writes et
 # run together with the next word, so "et" at the start of a written group is taken as the
 # word. Inside a word the e is joined to the t's crossbar instead ("%"). At the END of a
 # word 10v has it twice (appar&, seder&: the user's reading); that is an option
 # (final_et=True, e.g. for spacing), not the default (the user's decision).
-ET_WORD = (28, 28)                 # the word et as the Et sign (10r 13/13, 10v 15/15)
+ET_WORD = (41, 41)                 # the word et as the Et sign (10r 13/13, 10v 15/15, 11r 13/13)
 ET_WORD_FINAL = (2, 2)             # word-final -et as the Et sign: 10v appar&, seder& (opt-in)
-ET_JOINED_IN_WORD = (14, 17)       # e joined to t inside a word, 8v-10v: nazareth, petrum,
+ET_JOINED_IN_WORD = (18, 22)       # e joined to t inside a word, 8v-11r: nazareth, petrum,
                                    # caetera, superpetram, petri, de te(loneo), bethsaida,
-                                   # petunt, petram, petrum, petunt, petri, superpetram, petro;
-                                   # plain in cauete, profetae, rete
+                                   # petunt, petram, petrum, petunt, petri, superpetram, petro,
+                                   # de templo, profetarum, profetas, profetis;
+                                   # plain in cauete, profetae, rete, meretricibus
 
 
 def load() -> dict:

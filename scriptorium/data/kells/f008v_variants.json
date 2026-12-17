@@ -59,7 +59,7 @@
     "adimplere",
     9,
     "i",
-    "D"
+    "d"
    ],
    [
     "duobus",
@@ -128,7 +128,7 @@
    "next letter (# = word end)",
    "form"
   ],
-  "reading": "before a, e, o: uncial 5 of 5. Elsewhere: upright 9 of 14; the five uncial exceptions are dum (first word of line 10), ad and dis (last words of line 7), diei (last word of line 16), traditus (line 4). Not checked: mittendis (line 18)."
+  "reading": "before a, e, o: uncial 5 of 5. Elsewhere: upright 8 of 14; the six uncial exceptions are dum (first word of line 10), ad and dis (last words of line 7), adimplere (line 9: the back curls left at the headline, first counted upright; corrected after the fit21 overlay, placed IoU 0.563 uncial vs 0.520 upright), diei (last word of line 16), traditus (line 4). Not checked: mittendis (line 18)."
  },
  "s": {
   "forms": {
