@@ -23,7 +23,8 @@ Hours; Gallica's own record would settle it.
 - `../flatten.py` measures and removes the bend of a curled leaf, where one curve fits
   every line of the page.
 - `../rulings.py` traces the ruled lines, which the scribe drew straight on a flat leaf.
-  It shows how a leaf is bent, and whether one curve fits it.
+  It shows how a leaf is bent and whether one curve fits it, and can flatten the page
+  by the rulings' own curve (`--out`).
 
 ## f. 1r: calendar, January 1–14
 
@@ -502,3 +503,95 @@ python3 flatten.py ars290/f002v.webp flat.png --gutter right \
 
 - "Cathedra petri" (line 22): the r after the round d.
 - "Vigilia" (line 23) and "Romani mart̃is." (line 28): the V and the R.
+
+## f. 3r: calendar, March 1–14
+
+First words: "Marcius habet di-/es xxxj."
+
+| File | What it is |
+|---|---|
+| `f003r.webp` | The whole page, 512 × 769 px, with Gallica's credit line at the foot. The edge of f. 2v shows at the left. |
+| `f003r_forms.webp` | The forms worth taking, flattened by the rulings' curve, enlarged four times (the M ten times). |
+
+### Layout
+
+- A recto, so the gutter is on the left.
+- As on f. 1r and f. 2r:
+  - a "KL" monogram;
+  - two heading lines, then March 1–14 in the three columns;
+  - a full border, with two roundels: a ram (Aries, March's sign) on the right, and a
+    man at work below.
+- Only one feast in fourteen days.
+
+### Scale
+
+- The x-height is about 10 px, so a nib width is about 3 px.
+
+### The bend
+
+- `../rulings.py` traces 18 rulings. They fall to the right: about 4° across the middle
+  third of the block and about 2° across the outer third. Near the gutter the traces
+  disagree, as on f. 2r.
+- This time one curve fits them all:
+  - a parabola, falling 7.5° at the gutter side (x = 60) and 0.7° at the outer edge
+    (x = 322);
+  - 579 of 659 points kept, rms 0.61 px.
+  - Seeded from another column (x = 290), the curve is the same within a degree.
+- The written lines alone give a shallower curve (3.4° to 1.7°): the scribe's lines ran
+  about a degree shallower than the ruling.
+- So the page is flattened by the rulings' curve.
+  - Afterwards the rulings lie level (0.0–0.2°), seeded from either column.
+  - The written lines end within 1° of level.
+- To reproduce:
+  `python3 rulings.py ars290/f003r.webp 60 322 140 485 220 --gutter left --out flat.png`
+  (from `manuscripts/`).
+
+### Reading
+
+| Day | Golden number | Letter | Feast |
+|---|---|---|---|
+| 1 | iij | d | |
+| 2 | | e | |
+| 3 | xj | f | |
+| 4 | | g | |
+| 5 | xix | A | |
+| 6 | viij | b | |
+| 7 | | c | Perpetue ⁊ felicitatis (pale) |
+| 8 | xvj | d | |
+| 9 | v | e | |
+| 10 | | f | |
+| 11 | xiij | g | |
+| 12 | ij | A | |
+| 13 | | b | |
+| 14 | x | c | |
+
+- The golden numbers are January's, as the cycle has it, and all agree with it.
+- "Perpetue ⁊ felicitatis" is pale (stroke core 70, against 45 for the heading). Perpetua
+  and Felicity are not a great feast, so the pale lines do not mark a feast's rank.
+  Whether they are another ink or later additions, the photographs cannot tell.
+
+### Forms worth taking
+
+1. **A round M** (Marcius), the only capital M so far.
+   - It has a hairline left side with a lead-in, a heavy middle stem, and a heavy
+     right bowl that curls in at its foot.
+   - It answers "M broken or round" for this hand: round.
+   - Our capital M is improvised; this is the hand's own. Its strokes cannot be read at
+     3 px to a nib, so it heads the closer shots.
+2. **⁊** again, set close between "Perpetue" and "felicitatis".
+3. **Capital P** (Perpetue), too pale to read its strokes.
+4. **The heading repeats f. 1r's forms**: the h's tail (habet), round s at a word's end
+   (Marcius, dies), xxxj.
+5. **The j**: every final i of a numeral is a j (iij, xj, viij, xvj, xiij, ij, xxxj).
+
+### Left behind
+
+- The border, the roundels and the painted "KL".
+- The edge of f. 2v at the left.
+- Show-through from f. 3v.
+- The folio number "3".
+
+### Closer shots wanted
+
+- "Marcius" (heading): the M. This one first.
+- "Perpetue ⁊ felicitatis" (line 7): the P and the ⁊, if the pale ink allows.

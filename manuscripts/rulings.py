@@ -7,6 +7,7 @@ two curves to all the rulings at once, to see whether one curve fits the whole p
 
 Usage:
     python3 rulings.py PAGE X0 X1 Y0 Y1 SEED_X [--gutter left|right] [--stretches N]
+                       [--out FLAT [--shape parabola|knee]]
 
 - The rulings are found on a high-pass copy of the page (the page minus a 4-px blur),
   where a ruling is a faint dark line.
@@ -19,6 +20,8 @@ Usage:
 - For each track, the slope of each of N equal stretches is printed (positive: falling
   to the right).
 - Both curves are then fitted: the parabola, and the knee towards --gutter.
+- With --out, the page is flattened by the chosen curve (the parabola unless --shape
+  knee) and written to FLAT.
 
 Needs numpy and Pillow.
 """
@@ -63,6 +66,8 @@ def main():
         ap.add_argument(name, type=int)
     ap.add_argument("--gutter", choices=("left", "right"), default="left")
     ap.add_argument("--stretches", type=int, default=3)
+    ap.add_argument("--out", help="write the page flattened by the rulings' curve here")
+    ap.add_argument("--shape", choices=("parabola", "knee"), default="parabola")
     a = ap.parse_args()
 
     img = Image.open(a.page).convert("L")
@@ -99,6 +104,7 @@ def main():
     points = [(k, x, y) for k, t in enumerate(tracks) for x, y in t]
     xs = [x for _, x, _ in points]
     x0 = float(round(np.mean(xs)))
+    curves = {}
     for gutter in (None, a.gutter):
         knee = None
         if gutter:
@@ -115,6 +121,12 @@ def main():
         slopes = "  ".join(f"{x:.0f}: {flatten.slope(x, q):.1f}" for x in edges)
         print(f"{name}: {keep.sum()} of {len(points)} points kept, "
               f"rms {math.sqrt((res[keep] ** 2).mean()):.2f} px; slopes {slopes}")
+        curves["parabola" if gutter is None else "knee"] = q
+
+    if a.out:
+        rgb = np.asarray(Image.open(a.page).convert("RGB")).astype(float)
+        flat = flatten.flatten(rgb, curves[a.shape])
+        Image.fromarray(np.clip(np.rint(flat), 0, 255).astype("uint8")).save(a.out)
 
 
 if __name__ == "__main__":
