@@ -8,15 +8,16 @@ Three things, kept apart:
             counter + that apart. And the scribe's ways with the serifs: the pen's
             entry angle (the foot's cut down to the baseline), its exit angle (the flick
             out of the foot), and how far a flag dips into its stem.
-  bricks    the strokes, each defined once: Stem, Arch, FootArch, Bowl, WedgeSerif,
-            Flag, Bar, Tittle. A brick knows its place only through anchors: a stem
-            column (0 is the letter's first stem) and a named height ("baseline",
-            "xheight"), each with an optional offset in nib widths (the named heights
-            are the Hand's: the baseline, the x-height, the ascender and descender
-            lines, and the bowl: where a bowl's bottom hairline reaches the right-hand
-            column). A Stem brings its Flag and WedgeSerif with it, unless told
-            otherwise. A brick may also look at the letter that follows: the t's Bar
-            runs on into the next letter of its word, and hooks down at the word's end.
+  bricks    the strokes, each defined once: Stem, Arch, FootArch, Bowl, Floor,
+            WedgeSerif, Flag, Bar, Tittle. A brick knows its place only through
+            anchors: a stem column (0 is the letter's first stem) and a named height
+            ("baseline", "xheight"), each with an optional offset in nib widths (the
+            named heights are the Hand's: the baseline, the x-height, the ascender and
+            descender lines, and the bowl: where a bowl's bottom hairline reaches the
+            right-hand column). A Stem brings its Flag and WedgeSerif with it, unless
+            told otherwise. A brick may also look at the letter that follows: the t's
+            Bar runs on into the next letter of its word, and hooks down at the word's
+            end.
   ALPHABET  each letter as a list of bricks: an n is Stem + Arch + Stem, an m is
             Stem + Arch + Stem + Arch + Stem, a u is Stem + Stem, the first stem's
             foot flicking on up into the second, an h is an n whose first stem rises
@@ -24,9 +25,11 @@ Three things, kept apart:
             Stem and one Bowl: the stem rises to the ascender (b, d) or drops to the
             descender (q), and the bowl springs from it to the right (b) or to the
             left (d, q). The d's ascender leans back over its bowl. A p is an n whose
-            first stem drops to the descender, its second stem ending on the baseline
-            and closed back to the first by a Base, so that every upright of the p
-            stands a full minim and keeps the rhythm.
+            first stem drops to the descender, its bowl closed at the foot by a Floor:
+            a light stroke that leaves the first stem level, dives to a point on the
+            baseline and flicks up into the second stem, which ends there. So every
+            upright of the p stands a full minim, and its point keeps the bottom's
+            zig-zag.
 
 A letter's frame turns anchors into points. Its left bearing is the letter's left
 edge; its first stem stands one bearing to the right of it; its right bearing is one
@@ -214,7 +217,10 @@ class Stem:
 
     Led by an Arch (the shoulder into this stem), the stroke begins on the Arch's left
     stem: the pen pulls the hairline up along the nib's edge to where this stem's head
-    begins, makes the head, and goes on down, all without a lift."""
+    begins, makes the head, and goes on down, all without a lift.
+
+    Closed by a Floor (a bowl's floor that flicks up into this stem), the stem ends where
+    the flick meets it, and has no foot."""
     col: int
     top: str = "xheight"
     top_dy: float = 0.0
@@ -225,10 +231,14 @@ class Stem:
     lean: float = 0.0
     bend: str = "xheight"
 
-    def strokes(self, f, lead=None):
+    def strokes(self, f, lead=None, floor=None):
         x = f.x(self.col)
         top = f.y(self.top, self.top_dy)
-        bottom = f.y(self.bottom, self.bottom_dy) - (f.hand.foot[1] * f.hand.W if self.foot else 0.0)
+        foot = None if floor else self.foot
+        if floor:
+            bottom = floor.meet(f)[1]
+        else:
+            bottom = f.y(self.bottom, self.bottom_dy) - (f.hand.foot[1] * f.hand.W if foot else 0.0)
         spine = [(x, top), (x, bottom)]
         if self.lean:
             bend = f.y(self.bend)
@@ -248,8 +258,8 @@ class Stem:
         if lead:
             first = [lead_in(f, lead.left, first[0])] + first
         out.append([first[0]] + [pen.line(*p) for p in first[1:]] + down)
-        if self.foot:
-            out += replace(self.foot, col=self.col, at=self.bottom).strokes(f)
+        if foot:
+            out += replace(foot, col=self.col, at=self.bottom).strokes(f)
         return out
 
 
@@ -299,19 +309,36 @@ class FootArch:
 
 
 @dataclass
-class Base:
-    """A bowl closed at the foot, as the p's is: a heavy stroke from stem `left` down along
-    the foot's cut (the entry angle) to the end of stem `right` on the baseline, where
-    that stem, with no foot of its own, stops. Its top edge is the counter's floor; under
-    it the white between this letter and the next stays an even upright band, as between
-    any two minims."""
+class Floor:
+    """A bowl closed at the foot, as the manuscript's p's are, in one light stroke: the pen
+    enters `spur` nib widths left of stem `left`, `height` nib widths above the baseline,
+    runs level to `run` right of that stem, dives along the foot's cut (the entry angle)
+    to a point on the baseline, and flicks up along the nib's edge (the exit angle) into
+    stem `right`. That stem draws no foot: it ends where the flick meets it. The level run
+    is the counter's floor; the point stands on the baseline with every foot's, so the
+    zig-zag of points along the bottom runs on unbroken under the bowl. Fitted to the p's
+    of "templū" and "operū" (preview/p_fit.py)."""
     left: int
     right: int
+    spur: float = 0.3
+    height: float = 0.68
+    run: float = 0.15
+
+    def point(self, f):
+        """Where the dive reaches the baseline."""
+        dx = self.height * f.hand.W / math.tan(math.radians(f.hand.entry))
+        return f.x(self.left, self.run) + dx, f.y("baseline")
+
+    def meet(self, f):
+        """Where the flick meets the centre line of stem `right`: that stem's end."""
+        xp, yp = self.point(f)
+        x = f.x(self.right)
+        return x, yp - (x - xp) * math.tan(math.radians(f.hand.exit))
 
     def strokes(self, f):
-        x0, x1, y = f.x(self.left), f.x(self.right), f.y("baseline")
-        drop = (x1 - x0) * math.tan(math.radians(f.hand.entry))
-        return [[(x0, y - drop), pen.line(x1, y)]]
+        y = f.y("baseline", self.height)
+        return [[(f.x(self.left, -self.spur), y), pen.line(f.x(self.left, self.run), y),
+                 pen.line(*self.point(f)), pen.line(*self.meet(f))]]
 
 
 def angle(a, b):
@@ -542,17 +569,18 @@ class Letter:
 
     def strokes(self, frame, after=None):
         """The bricks' strokes. An Arch into a Stem of this letter is no stroke of its own:
-        the pen goes on from it into that stem, so the stem draws it. `after` is the
-        letter that follows in the word (None at its end), for the bricks whose ending
-        depends on it."""
+        the pen goes on from it into that stem, so the stem draws it. A Floor that flicks
+        up into a Stem of this letter ends that stem. `after` is the letter that follows
+        in the word (None at its end), for the bricks whose ending depends on it."""
         stems = {b.col for b in self.bricks if isinstance(b, Stem)}
         leads = {b.right: b for b in self.bricks if isinstance(b, Arch) and b.right in stems}
+        floors = {b.right: b for b in self.bricks if isinstance(b, Floor) and b.right in stems}
         out = []
         for b in self.bricks:
             if isinstance(b, Arch) and b.right in stems:
                 continue
             if isinstance(b, Stem):
-                out += b.strokes(frame, lead=leads.get(b.col))
+                out += b.strokes(frame, lead=leads.get(b.col), floor=floors.get(b.col))
             elif isinstance(b, Bar):
                 out += b.strokes(frame, after=after)
             else:
@@ -570,7 +598,7 @@ ALPHABET = {
     "l": Letter([Stem(0, top="ascender")]),
     "b": Letter([Stem(0, top="ascender"), Bowl(0, 1, foot=True, low_knee=0.0)]),
     "d": Letter([Stem(1, top="ascender", lean=10.0), Bowl(1, 0)]),
-    "p": Letter([Stem(0, bottom="descender"), Arch(0, 1), Stem(1, foot=None), Base(0, 1)]),
+    "p": Letter([Stem(0, bottom="descender"), Arch(0, 1), Stem(1, foot=None), Floor(0, 1)]),
     "q": Letter([Stem(1, bottom="descender"), Bowl(1, 0)]),
 }
 

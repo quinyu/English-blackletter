@@ -1,5 +1,6 @@
 """Preview: "Muſica / ſacra," -- the ſ, a, c and r forged after the manuscript's "ſacrum", the e
-fitted to its "et", an improvised capital M, and a comma. Scratch bricks on top of letters.py; nothing here is in
+fitted to its "et", the o fitted to its "operū" and "ſtolas" (and the p's bite into it), an
+improvised capital M, and a comma. Scratch bricks on top of letters.py; nothing here is in
 letters.py.
 
 Coordinates in the bricks are in nib widths, measured from a stem's centre line (right +) and
@@ -366,6 +367,120 @@ def e_letter(stop=False):
     return Narrow([CBack(top=ct), ct, ETongue(top=ct)])
 
 
+# ---- o: a hexagon two columns wide, and the p's bite into it ----------------------------------
+
+def o_point(f, col, fy, entry):
+    """The o's point: its foot's cut starts on column `col` (at the hand's foot, fy nib widths
+    up) and runs down at `entry` degrees to the baseline, where it lands."""
+    h = f.hand
+    return f.x(col, h.foot[0]) + fy * h.W / math.tan(math.radians(entry)), f.y("baseline")
+
+
+def o_meet(f, left, right, fy, entry):
+    """Where the flick from the o's point, below column `left`, meets the centre line of column
+    `right`, rising along the nib's edge."""
+    xp, yp = o_point(f, left, fy, entry)
+    return yp - (f.x(right) - xp) * math.tan(math.radians(f.hand.exit))
+
+
+@dataclass
+class OFoot:
+    """The o's bottom: from the foot of its left side (column `left`) the cut down to its
+    point, and the flick up into its right side (column `right`)."""
+    left: int = 0
+    right: int = 1
+    fy: float = 0.82                 # nib widths above the baseline: where the cut starts
+    entry: float = 27.4              # the cut's angle below the horizontal
+
+    def strokes(self, f):
+        start = (f.x(self.left, f.hand.foot[0]), f.y("baseline", self.fy))
+        return [[start, pen.line(*o_point(f, self.left, self.fy, self.entry)),
+                 pen.line(f.x(self.right), o_meet(f, self.left, self.right, self.fy, self.entry))]]
+
+
+@dataclass
+class ORoof:
+    """The o's roof and right side, one stroke: the nib, turned to the roof's edge, set down
+    over the left column (ll, its lower-left corner), slid up to the peak (ur), carried down
+    into the top of column `col` while it turns back to the pen angle, and on down the right
+    side until it meets the foot's flick. Points in nib widths from column `col` and the
+    x-height (down +)."""
+    col: int = 1
+    ll: tuple = (-2.35, 0.07)
+    ur: tuple = (-0.92, -0.41)       # the peak: its ink level with the minims' heads
+    dip: float = 0.23                # where the right side's top meets column `col`
+    n: int = 10
+    foot: OFoot = field(default_factory=OFoot)
+
+    def start(self, f):
+        P = Frame2(f)
+        a, _ = edge(self.ll, self.ur)
+        u = unit(a)
+        A = P(self.col, self.ll[0] + u[0] / 2, "xheight", self.ll[1] + u[1] / 2)
+        T = P(self.col, self.ur[0] - u[0] / 2, "xheight", self.ur[1] - u[1] / 2)
+        return a, A, T
+
+    def strokes(self, f):
+        h, P = f.hand, Frame2(f)
+        a, A, T = self.start(f)
+        S = P(self.col, 0.0, "xheight", self.dip)
+        mid = ((T[0] + S[0]) / 2, (T[1] + S[1]) / 2)
+        poses = [A + (a,), T + (a,)] + sweep(T, mid, S, a, h.nib_angle, self.n)
+        end = o_meet(f, self.col - 1, self.col, self.foot.fy, self.foot.entry)
+        return [chain(f, poses) + [pen.line(f.x(self.col), end)]]
+
+
+@dataclass
+class OLeft:
+    """The o's left side: from the roof's first pose the pen comes down, turning back to the
+    pen angle, down column `col` to where the foot begins; then the foot."""
+    col: int = 0
+    roof: ORoof = field(default_factory=ORoof)
+    turn_at: float = 0.3
+
+    def strokes(self, f):
+        a, A, _ = self.roof.start(f)
+        x0, foot = f.x(self.col), self.roof.foot
+        side = chain(f, [A + (a,), (x0, A[1] + self.turn_at * f.hand.W, f.hand.nib_angle)])
+        return [side + [pen.line(x0, f.y("baseline", foot.fy))]] + foot.strokes(f)
+
+
+def o_letter():
+    """o, fitted to the manuscript's o's in "operū" and "ſtolas" (o_fit.py), its peak held
+    level with the minims' heads."""
+    roof = ORoof()
+    return Letter([OLeft(roof=roof), roof])
+
+
+@dataclass
+class OBittenRoof:
+    """The roof of an o bitten by the p before it: from the top of the upright they share,
+    under its head, straight across and down to the o's right side (the nib at the pen
+    angle), and on down that side to the foot's flick."""
+    left: int = 0
+    right: int = 1
+    dip: float = ORoof.dip
+    foot: OFoot = field(default_factory=OFoot)
+
+    def strokes(self, f):
+        end = o_meet(f, self.left, self.right, self.foot.fy, self.foot.entry)
+        return [[(f.x(self.left), f.y("xheight")), pen.line(f.x(self.right), f.y("xheight", -self.dip)),
+                 pen.line(f.x(self.right), end)]]
+
+
+class Biting(Letter):
+    """A letter that bites into the next: its last column is the next letter's first, the
+    upright they share written on the same line by both."""
+    def advance(self, hand):
+        return (self.columns() - 1) * hand.pitch
+
+
+def bitten_o():
+    """The o after a biting p: its left side is the p's right upright, head and all; it keeps
+    its own roof, run down from that head, and its own bottom."""
+    return Letter([OBittenRoof(), OFoot()])
+
+
 def alphabet(**over):
     a = dict(letters.ALPHABET)
     ct = CTop()
@@ -377,6 +492,9 @@ def alphabet(**over):
         "e": e_letter(),
         "ė": e_letter(stop=True),
         "r": Narrow([Stem(0), RArm()]),
+        "o": o_letter(),
+        "ṗ": Biting(letters.ALPHABET["p"].bricks),     # p biting into a p or an o
+        "ǒ": bitten_o(),                                # the o it bites
         ",": Narrow([Comma()], advance=1.4),
     })
     a.update(over)
@@ -541,18 +659,27 @@ def capital_m2(kind="broken", ornament=False, roof=None, **kw):
 
 JOINS_C = set("rinmuptl")            # letters whose first stem's head takes the c's cap into itself
 JOINS_E = JOINS_C | set("bh")        # letters with a stem at the x-height to take the e's cap
+BITTEN_BY_P = set("po")              # letters the p bites into: its right upright is their left
 
 
 def contextual(text):
     """c before a letter that takes its cap: the joined c; elsewhere the free one (written ϲ).
     e before a letter that takes its cap, or at a word's end, where nothing follows: the full
-    head; before any other letter, the cap stopped at the edge of its room (written ė)."""
+    head; before any other letter, the cap stopped at the edge of its room (written ė).
+    p before a p or an o bites into it (written ṗ): its right upright, head and all, is the
+    next letter's left, so the heads and the points both run on one pitch apart; the o it
+    bites (written ǒ) keeps its own roof and bottom."""
     def form(i, ch):
         nxt = text[i + 1] if i + 1 < len(text) else " "
+        prv = text[i - 1] if i else " "
         if ch == "c" and nxt not in JOINS_C:
             return "ϲ"
         if ch == "e" and nxt != " " and nxt not in JOINS_E:
             return "ė"
+        if ch == "p" and nxt in BITTEN_BY_P:
+            return "ṗ"
+        if ch == "o" and prv == "p":
+            return "ǒ"
         return ch
     return "".join(form(i, ch) for i, ch in enumerate(text))
 

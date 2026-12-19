@@ -6,6 +6,9 @@
 - `b1d76cf`: the hand's proportions taken from the manuscript ("ſacrum").
 - `b5209e5`: the t's bar is a flat stroke of its own. It joins the next letter within a
   word and ends in a small hook at the word's end.
+- The p's bowl is closed by a light floor (`Floor`), fitted to "templū" and "operū". The
+  o, fitted to "operū" and "ſtolas", has its peak level with the heads. Before a p or an
+  o, the p bites into it (preview only).
 
 ## Readings from the Textura manuscript
 
@@ -33,8 +36,8 @@
 - The c's cap must stop short of the next letter's stem. Two fits were made, A (stop
   −0.433 W, IoU 0.817) and B (stop +0.433 W, IoU 0.818). The user found it "good enough
   for now"; neither is chosen.
-- The forged ſ, a, c, r, the capital M and the comma live only in the preview code, not
-  in `letters.py`.
+- The forged ſ, a, c, e, r, o, the p's bite, the capital M and the comma live only in
+  the preview code, not in `letters.py`.
 - M broken or round; comma or virgula.
 - The ʒ (-us) redesign.
 - The descenders: measure them on the p's of "templū" and "operū".

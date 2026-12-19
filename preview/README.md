@@ -30,6 +30,12 @@ Everything else the scripts write here (images, sheets, SVGs) is ignored by git.
   - the e, the c's back and head with a tongue (`ETongue`), fitted to "et";
     `contextual` picks its form: the cap runs on into a following stem, and stops
     at the edge of its own room (written ė) before a letter with none;
+  - the o, a hexagon two columns wide (`OLeft`, `ORoof`, `OFoot`), its peak level
+    with the minims' heads;
+  - the p's bite: before a p or an o, `contextual` writes the biting p (ṗ), whose right
+    upright, head and all, is the next letter's left (`Biting`). The o it bites (ǒ)
+    keeps its own roof, run down from that head (`OBittenRoof`), and its own bottom.
+    The heads along the top and the points along the bottom stay one pitch apart;
   - an improvised capital M and a comma.
 
   `alphabet()` returns `letters.ALPHABET` with these added, and `render_lines` draws
@@ -58,6 +64,15 @@ overlap.
 - `e_fit.py`: the e's head (the cap's end, its angle, where the tongue lands) fitted
   to "et" in segment 4. Overlap 0.777 for the first draft, 0.823 fitted (`e_fit.json`),
   0.822 for the rounded values committed (`python3 e_fit.py check`).
+- `p_fit.py`: the p's floor (`Floor` in `letters.py`) fitted to the p's of "templū"
+  and "operū" in segment 3: its height and level run, the spur held at 0.3 nib widths.
+  Overlap 0.819 fitted (`p_fit.json`) and for the rounded values committed
+  (`python3 p_fit.py check`).
+- `o_fit.py`: the o fitted to "operū" (segment 3) and "ſtolas" (segment 4), its peak
+  held level with the minims' heads. Fitted freely, the peak rose 0.4 nib widths above
+  them (overlap 0.840). Held level: overlap 0.811 (`o_fit.json`). `python3 o_fit.py
+  check`, which searches the placement further, scores the rounded values committed
+  0.818.
 - `tbar.py`, `tbar_fit.py`: the t's bar as first fitted to "et", "te" and "th"
   (`tbar_fit_*.json`). It is superseded by `Bar` in `letters.py`.
 - `hook_fit.py`, `hook_fit2.py`: the word-final hook fitted to three t's: "et" in

@@ -26,10 +26,11 @@ models the cause, so the shapes follow from it, as they did on the page.
     hand's proportions.
   - The proportions, in nib widths, are measured on a medieval manuscript to the pixel.
   - The engine writes i n m t u h l b d p q. Letters copied from the same manuscript (a,
-    c, r, ſ, a capital M and a comma) are being tried out in `preview/`.
+    c, e, o, r, ſ, a capital M and a comma) are being tried out in `preview/`.
 - **Letters that know their neighbours.** A stroke can look at the letter that follows.
   The t's bar runs on into the next letter of its word and ends in a small hook at the
-  word's end, as the scribe wrote it.
+  word's end, as the scribe wrote it. In `preview/`, a p bites into a p or an o after
+  it: the two share an upright, and the line's even rhythm runs on through them.
 - **Checked by brute force.** Outlines are compared, pixel by pixel, with the ink
   computed directly from the nib's path.
 
