@@ -1,0 +1,86 @@
+# Preview code
+
+The working code behind the previews: letters copied from the manuscript and tried on
+the page before anything goes into `letters.py`, the fits against the manuscript's
+photographs, and the brute-force checks. None of it is part of the engine. It builds on
+`pen.py` and `letters.py` in the folder above, and finds them by itself.
+
+## Running it
+
+Run each script from inside this folder: it reads and writes its files here.
+
+- **Python packages:** Pillow and numpy.
+- **Chrome:** the sheets are drawn by headless Chrome, called as `google-chrome`.
+- **The photographs:** the fits and the comparison sheets read the user's images of the
+  Textura manuscript, kept in this folder:
+
+| File | What it shows | Size (px) |
+|---|---|---|
+| `user_img_2.png` | the word "ſacrum": the exemplar for the forged letters and the proportions | 567 × 175 |
+| `user_img_3.png` | segment 3: "et dare in templū thesau- / rarium operū ſacrum" | 1761 × 395 |
+| `user_img_4.png` | segment 4: "[ar]genta mnas quīq(ue) mi- / lia. et ſtolas ſacerdota- / les centum. Et inhabi-" | 1770 × 592 |
+
+Everything else the scripts write here (images, sheets, SVGs) is ignored by git.
+
+## The letters
+
+- `musica.py`: the preview alphabet. It holds:
+  - the ſ, a, c and r forged after "ſacrum";
+  - the c's cap that stops short of the next letter's stem (`CTop`, `stop`);
+  - an improvised capital M and a comma.
+
+  `alphabet()` returns `letters.ALPHABET` with these added, and `render_lines` draws
+  lines of text.
+- `inimicus.py`: the i's tittle, the c with its hook, the -us sign (ʒ), and the drawing
+  helpers (`render`, `labelled`, `stack`) the sheets use.
+- `inimicus_sheets.py`: the sheets of the variants for "inimicus".
+
+## The fits
+
+Each fit draws our outline in the photograph's pixels and scores how well the two
+overlap.
+
+- `fit.py`: the machinery:
+  - `raster` draws our outline in the photograph's pixels;
+  - the score is the overlap of ink, in a window;
+  - `nelder_mead` searches for the best parameters.
+
+  It fits against "ſacrum".
+- `fit_run.py`: the fits of the forged letters. Their results are `fit_a.json`,
+  `fit_c.json`, `fit_r.json` and `fit_s.json`.
+- `fit_stop.py`: the c's head and cap refitted with its end tied to the next column:
+  - `python3 fit_stop.py A` or `B`;
+  - the results are `fitstop_A.json` (overlap 0.817) and `fitstop_B.json` (0.818).
+- `fit3.py`: scoring against segment 3.
+- `tbar.py`, `tbar_fit.py`: the t's bar as first fitted to "et", "te" and "th"
+  (`tbar_fit_*.json`). It is superseded by `Bar` in `letters.py`.
+- `hook_fit.py`, `hook_fit2.py`: the word-final hook fitted to three t's: "et" in
+  segment 3, "et" and "Et" in segment 4.
+  - Results: `hook_fit.json` and `hook_fit2.json`.
+  - The overlap score could not tell a short hook from none, so the committed hook was
+    measured on the photographs instead.
+  - Importing `hook_fit` runs its fit.
+- `measure.py`: stem widths, stem centres and heights, measured on an ink image the
+  same way as on the manuscript.
+- `proportions.py`, `overlay.py`: our "ſacrum" laid over the photograph at its scale.
+
+## The checks
+
+- `verify.py`, `word_check.py`, `piece_check.py`, `twist_check.py`: brute force. Each
+  renders the exact outline in Chrome and compares it, pixel by pixel, with the ink
+  computed directly from the nib's path. They report the pixels that differ, the ink found off the
+  edge, and the number of loops.
+- `pathof.py`: prints a hash of the outlines of some words, so two copies of the engine
+  can be compared:
+
+  ```
+  python3 pathof.py <folder of letters.py> "nihil plumb"
+  ```
+
+## The latest sheets
+
+- `t_vs_ms.py`: the manuscript's t's above ours, at the manuscript's scale.
+- `t_joins.py`: the t's bar joined into every kind of letter, and hooked at a word's
+  end.
+- `cap_context.py`, `cap_sheet.py`: the c's cap, fits A and B, side by side and in
+  context. Neither is chosen yet.

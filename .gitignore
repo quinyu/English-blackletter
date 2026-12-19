@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+preview/*.png
+preview/*.svg
+!preview/user_img_*.png

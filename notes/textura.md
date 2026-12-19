@@ -1,0 +1,41 @@
+# Textura: where we stopped
+
+## Done (committed)
+
+- `8c67126`: the u's first stem has the hand's foot, its flick running on into the second.
+- `b1d76cf`: the hand's proportions taken from the manuscript ("ſacrum").
+- `b5209e5`: the t's bar is a flat stroke of its own. It joins the next letter within a
+  word and ends in a small hook at the word's end.
+
+## Readings from the Textura manuscript
+
+- Segment 3: "et dare in templū thesau- / rarium operū ſacrum".
+- Segment 4: "[ar]genta mnas quīq(ue) mi- / lia. et ſtolas ſacerdota- / les centum.
+  Et inhabi-" (probably 3 Esdras 5:44–45).
+
+## Next steps
+
+1. **The d as the manuscript draws it.** A box: a left stem on a diamond foot, a right
+   stem, and a heavy diagonal ascender leaning back from the upper left into the top of
+   the right stem.
+2. **The "da" fusion, as in "dare".**
+   - The d's right stem doubles as the a's left side, so the a has no first column of
+     its own and the pair is one column narrower (the letters "bite").
+   - The a's roof springs from the top of the d's stem.
+   - The a's waist is a straight hairline into the d's stem.
+   - Both of the a's counters are closed by the d's stem. The upper one is a box, with
+     no hairline bowl.
+
+## Still open
+
+- The t's bar joined into a round d or q: its slanted end sits on the start of the
+  bowl's top hairline. Neither segment has a "td" or "tq" to check it against.
+- The c's cap must stop short of the next letter's stem. Two fits were made, A (stop
+  −0.433 W, IoU 0.817) and B (stop +0.433 W, IoU 0.818). The user found it "good enough
+  for now"; neither is chosen.
+- The forged ſ, a, c, r, the capital M and the comma live only in the preview code, not
+  in `letters.py`.
+- M broken or round; comma or virgula.
+- The ʒ (-us) redesign.
+- The descenders: measure them on the p's of "templū" and "operū".
+- Possibly the ſt ligature ("ſtolas"): the t's stem rising to meet the ſ's arm.
