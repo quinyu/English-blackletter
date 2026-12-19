@@ -77,6 +77,7 @@ Three layers, kept apart:
 | `sweep.py`, `arch.py`, `m.py` | The first steps: a nib along a line, along an n's shoulder, and the m built from strokes. |
 | `preview/` | Letters and fits not yet in `letters.py`, with the manuscript photographs they are measured on; see its README. |
 | `notes/` | Where the work stands: `textura.md` and `kells.md`. |
+| `manuscripts/` | Manuscript pages, each kept whole, one folder per manuscript, with an index of what each page offers. `flatten.py` straightens a curled page. |
 | `docs/` | The specimen at the top of this page. |
 | `MUFI v4.0.pdf` | The Medieval Unicode Font Initiative's character recommendation, version 4.0: a reference for medieval characters. |
 | `inodot.png`, `n.png`, `m.png`, `dotcirc.png` | Reference drawings: dotless i, n, m, and the dotted circle that carries combining accents. |

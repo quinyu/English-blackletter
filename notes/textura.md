@@ -17,6 +17,15 @@
   Et inhabi-": 3 Esdras 5:45–46 in the Vulgate's numbering (1 Esdras in the Greek).
 - Both segments are crops the user sent; the manuscript and its page are not yet
   identified.
+- They are probably not from Arsenal Ms-290 (`manuscripts/ars290/`):
+  - 3 Esdras belongs to a Bible, while Ms-290 opens with a calendar, as a Book of Hours
+    does;
+  - the segments begin "dare" with a box d, while every d on Ms-290's f. 1r is round.
+
+## Arsenal Ms-290, page by page
+
+We go through the book from its first page. Each page is kept whole in
+`manuscripts/ars290/`, with its reading and the forms worth taking (see its README).
 
 ## Next steps
 
