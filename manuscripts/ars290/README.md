@@ -20,7 +20,8 @@ Hours; Gallica's own record would settle it.
   - what was left behind.
 - Measurements (fits) are made only where a nib width spans 25 px or more. Each entry
   ends with the closer shots that would repay a zoomed screenshot.
-- `../flatten.py` measures and removes the bend of a curled leaf.
+- `../flatten.py` measures and removes the bend of a curled leaf, where one curve fits
+  every line of the page.
 
 ## f. 1r: calendar, January 1–14
 
@@ -175,7 +176,8 @@ First words: "mauri abbatis". There is no heading; the month runs on from f. 1r.
 - The 31st (c, golden number iij) has no line, and is not written below the block.
   - f. 1r and f. 1v have 16 ruled lines each. Two heading lines and 31 days need 33.
   - Under the 30th's b there is only a small hairline.
-  - f. 2r may show where the 31st went.
+  - f. 2r begins with February. So the calendar leaves January's 31st out, as far as
+    these photographs show.
 - The page has no border. The flowers around the block are f. 1r's border showing
   through.
 - The library's round stamp, "BIBLIOTHEQUE DE L'ARSENAL", is at the lower left.
@@ -281,3 +283,108 @@ python3 flatten.py ars290/f001v.webp flat.png --gutter right \
 - "fabiani ⁊ ſebaſtiāi" (line 20): ⁊ and ſt.
 - "Agnetis ſecundo." (line 29): the do.
 - The golden numbers of lines 27–28.
+
+## f. 2r: calendar, February 1–14
+
+First words: "Febꝛuarius habet / dies xxviij."
+
+| File | What it is |
+|---|---|
+| `f002r.webp` | The whole page, 512 × 727 px, with Gallica's credit line at the foot. The edge of f. 1v shows at the left. |
+| `f002r_forms.webp` | The forms worth taking, as photographed, enlarged four times. |
+
+### Layout
+
+- A recto, so the gutter is on the left.
+- As on f. 1r:
+  - a "KL" monogram;
+  - two heading lines, then February 1–14 in the same three columns;
+  - a full border, with two roundels: two fish (Pisces, February's sign) on the
+    right, and a man at work out of doors below.
+
+### Scale
+
+- The x-height is about 10 px, so a nib width is about 3 px, as on f. 1v.
+
+### The bend
+
+- Traced on 18 ruled lines across the block, the lines fall to the right. They fall
+  more steeply near the gutter, and more steeply low on the page:
+  - within 55 px of the gutter, the upper rulings fall about 3–5° and the lower ones
+    8–12°;
+  - across the outer half, all of them fall 2–4°.
+- `../flatten.py` bends every line by the same curve, so it cannot follow this. On the
+  written lines, its two curves disagreed by up to 7 px on the numerals.
+- The page is left as photographed; at this size it reads well enough. A closer shot
+  that is to be measured will need a correction that changes down the page.
+
+### Reading
+
+| Day | Golden number | Letter | Feast |
+|---|---|---|---|
+| 1 | | d | Bꝛigide uirginis |
+| 2 | xj | e | Purificatio marie |
+| 3 | xix | f | blaſij epi |
+| 4 | viij | g | |
+| 5 | | A | Agathe uirginis |
+| 6 | xvj | b | |
+| 7 | v | c | |
+| 8 | | d | |
+| 9 | xiij | e | Appolonie uirg̃is |
+| 10 | ij | f | |
+| 11 | | g | |
+| 12 | x | A | |
+| 13 | | b | |
+| 14 | xviij | c | Valentini epī. |
+
+- The golden numbers all agree with the cycle.
+- The Purification:
+  - the P of "Purificatio" and day 2's letter e are pale and warm in colour (stroke
+    core 93, against 55–65 for the rest of the line);
+  - the rest of the line is as dark as any on the page.
+- Expansions:
+  - uirg̃is: virginis, written in full for Brigid and Agatha;
+  - epi, epī: episcopi.
+- A small circle stands in the feast column on day 7.
+
+### Forms worth taking
+
+1. **The r rotunda (ꝛ).**
+   - It follows a b or B: Febꝛuarius, Bꝛigide.
+   - After vowels the r stays upright: uirginis, marie, Purificatio. So far every r
+     after a vowel, on all three pages, is upright.
+   - This is the rule the r rotunda on our open list needs.
+2. **p, p, o in "Appolonie"**: the sequence of "ſuppoſe".
+   - The two p's and the o seem to share strokes, but at 3 px to a nib their shapes
+     cannot be read.
+   - It bears directly on the bitten o still to be chosen (K2 or K2h). A closer shot
+     of this word comes first.
+3. **epī's long hairline.**
+   - "Valentini epī." carries the long rising hairline already seen in "hilarij epī."
+     on f. 1r. So it is the abbreviation mark, drawn long.
+   - "blaſij epi" shows none.
+4. **The j** again: blaſij; numerals xj, viij, xvj, xiij, ij, xviij, xxviij.
+5. **Capitals.**
+   - B (Bꝛigide), with a hairline lead-in.
+   - A (Agathe, Appolonie), as on f. 1v.
+   - V (Valentini): a bowl with its stem leaning back, like a round d with a lead-in.
+   - F (Febꝛuarius): a long s with a flourish, like the f of "fabiani" on f. 1v.
+   - "blaſij" has no capital.
+6. **Joins.**
+   - The t's bar runs into the h (Agathe).
+   - The d and e touch (Bꝛigide).
+7. **The s rule holds**: ſ inside a word (blaſij), round s at the end (Febꝛuarius,
+   dies, uirginis).
+
+### Left behind
+
+- The border, the roundels and the painted "KL".
+- The edge of f. 1v at the left.
+- Show-through from f. 2v in the empty lines.
+- The folio number "2".
+
+### Closer shots wanted
+
+- "Appolonie" (line 9): the ppo. This one first.
+- "Febꝛuarius" (heading) and "Bꝛigide" (line 1): the r rotunda, and the de.
+- "Valentini epī." (line 14): the V and the hairline.
