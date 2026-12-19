@@ -14,7 +14,9 @@
 
 - Segment 3: "et dare in templū thesau- / rarium operū ſacrum".
 - Segment 4: "[ar]genta mnas quīq(ue) mi- / lia. et ſtolas ſacerdota- / les centum.
-  Et inhabi-" (probably 3 Esdras 5:44–45).
+  Et inhabi-": 3 Esdras 5:45–46 in the Vulgate's numbering (1 Esdras in the Greek).
+- Both segments are crops the user sent; the manuscript and its page are not yet
+  identified.
 
 ## Next steps
 
