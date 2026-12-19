@@ -22,6 +22,8 @@ Hours; Gallica's own record would settle it.
   ends with the closer shots that would repay a zoomed screenshot.
 - `../flatten.py` measures and removes the bend of a curled leaf, where one curve fits
   every line of the page.
+- `../rulings.py` traces the ruled lines, which the scribe drew straight on a flat leaf.
+  It shows how a leaf is bent, and whether one curve fits it.
 
 ## f. 1r: calendar, January 1–14
 
@@ -224,8 +226,8 @@ python3 flatten.py ars290/f001v.webp flat.png --gutter right \
 | 24 | | c | |
 | 25 | ix | d | Conuerſio pauli |
 | 26 | | e | |
-| 27 | xvj? | f | |
-| 28 | v? | g | |
+| 27 | xvj | f | |
+| 28 | v | g | |
 | 29 | | A | Agnetis ſecundo. |
 | 30 | xiiij | b | |
 
@@ -236,7 +238,8 @@ python3 flatten.py ars290/f001v.webp flat.png --gutter right \
   - mar̄: martyris;
   - Agnetis ſecundo: Agnes's second feast.
 - Days 27 and 28 read xvj and v, but the cycle the other numbers follow wants xvij and
-  vj. At 3 px to a nib an i can vanish; a closer shot would settle it.
+  vj. On f. 2v, at the same scale, xvij shows all four of its strokes. So these really
+  are one i short: a slip by the scribe, as far as the photographs show.
 - "Agnetis ſecundo" stands on the 29th's line; calendars commonly give it the 28th.
 - Every line is in the same dark ink: stroke cores measure 54–72 (on a scale of 255),
   against 104 for f. 1r's pale "Epiphania". The A's are dark here too. So f. 1r's pale
@@ -282,7 +285,6 @@ python3 flatten.py ars290/f001v.webp flat.png --gutter right \
 - "mauri abbatis" and "Anthōi abbatis" (lines 15, 17): the bb.
 - "fabiani ⁊ ſebaſtiāi" (line 20): ⁊ and ſt.
 - "Agnetis ſecundo." (line 29): the do.
-- The golden numbers of lines 27–28.
 
 ## f. 2r: calendar, February 1–14
 
@@ -308,15 +310,17 @@ First words: "Febꝛuarius habet / dies xxviij."
 
 ### The bend
 
-- Traced on 18 ruled lines across the block, the lines fall to the right. They fall
-  more steeply near the gutter, and more steeply low on the page:
-  - within 55 px of the gutter, the upper rulings fall about 3–5° and the lower ones
-    8–12°;
-  - across the outer half, all of them fall 2–4°.
-- `../flatten.py` bends every line by the same curve, so it cannot follow this. On the
-  written lines, its two curves disagreed by up to 7 px on the numerals.
-- The page is left as photographed; at this size it reads well enough. A closer shot
-  that is to be measured will need a correction that changes down the page.
+- `../rulings.py` traces 18 rulings. They fall to the right: about 5° across the middle
+  third of the block, and 1–3.5° across the outer third.
+- Near the gutter the traced rulings disagree, from about 0° to 10°. The numerals, the
+  Sunday letters and the show-through confuse the tracer there, and the photograph
+  cannot settle it.
+- Neither of `../flatten.py`'s curves fits well: each drops a quarter of the points. On
+  the written lines, the two disagreed by up to 7 px on the numerals.
+- So the page is left as photographed; at this size it reads well enough. If a closer
+  shot of this page is to be measured, its bend will be measured on that shot.
+- To reproduce: `python3 rulings.py ars290/f002r.webp 66 322 140 485 300 --gutter left`
+  (from `manuscripts/`).
 
 ### Reading
 
@@ -388,3 +392,113 @@ First words: "Febꝛuarius habet / dies xxviij."
 - "Appolonie" (line 9): the ppo. This one first.
 - "Febꝛuarius" (heading) and "Bꝛigide" (line 1): the r rotunda, and the de.
 - "Valentini epī." (line 14): the V and the hairline.
+
+## f. 2v: calendar, February 15–28
+
+First words: no heading. The page opens with the numerals "vij d", and its first feast
+is "Cathedra petri".
+
+| File | What it is |
+|---|---|
+| `f002v.webp` | The whole page, 512 × 769 px, with Gallica's credit line at the foot. The edge of f. 3r's border shows at the right. |
+| `f002v_forms.webp` | The forms worth taking, with the bend removed, enlarged four times. It ends with f. 1v's doubtful numerals beside this page's. |
+
+### Layout
+
+- A verso, so the gutter is on the right. There is no border: f. 2r's border, roundels
+  and text show through.
+- The same three columns on 16 ruled lines. February 15–28 fill 14 of them; the last
+  two are empty.
+  - February takes 30 of its two pages' 32 lines. January needed 33 and had 32, which
+    is why its 31st was dropped.
+- "Vigilia" (day 23) stands at the right end of the feast column, with a point at the
+  column's left.
+
+### Scale
+
+- The x-height is about 10 px, so a nib width is about 3 px.
+
+### The bend
+
+- `../rulings.py` traces 21 rulings. They lie within about 1° of level across the first
+  two thirds of the block, then rise towards the gutter by about 7–8° across the last
+  third.
+- One curve fits them all: a knee at x = 358, 740 of 812 points kept, rms 0.65 px.
+- `../flatten.py` on the written lines agrees:
+  - a knee at x = 332, the lines level (0.4°) up to it, then curling to 9.6° at
+    x = 442;
+  - 47 of 57 slices kept, rms 0.76 px.
+- After flattening, the rulings, which were not part of that fit, lie level within
+  about 1–2 px.
+- To reproduce:
+
+```
+cd manuscripts
+python3 rulings.py ars290/f002v.webp 196 456 105 505 250 --gutter right
+python3 flatten.py ars290/f002v.webp flat.png --gutter right \
+    --line 280 452 282 305 50 --line 285 445 336 358 50 --line 196 452 432 458 50 \
+    --line 355 452 303 330 50 --line 196 290 113 136 50 --line 196 290 360 384 50
+```
+
+### Reading
+
+| Day | Golden number | Letter | Feast |
+|---|---|---|---|
+| 15 | vij | d | |
+| 16 | | e | |
+| 17 | xv | f | |
+| 18 | iiij | g | |
+| 19 | | A | |
+| 20 | xij | b | |
+| 21 | i | c | |
+| 22 | | d | Cathedra petri (pale) |
+| 23 | ix | e | Vigilia |
+| 24 | | f | mathie apli (pale) |
+| 25 | xvij | g | |
+| 26 | vj | A | |
+| 27 | | b | |
+| 28 | xiiij | c | Romani mart̃is. |
+
+- The golden numbers all agree with the cycle. This page's xvij, beside f. 1v's,
+  showed that f. 1v's 27th and 28th really are one i short.
+- Expansions:
+  - Cathedra petri: the Chair of Peter;
+  - Vigilia: the vigil of the next day's feast;
+  - mathie apli: Mathie apostoli (Matthias, apostle);
+  - mart̃is: martiris.
+- The pale lines.
+  - "Cathedra petri" and "mathie apli" have stroke cores of 76 and 84, against about 50
+    for "Vigilia" and "Romani".
+  - So far every pale line is a great feast:
+    - Circumcision and Epiphany (f. 1r);
+    - the P of the Purification (f. 2r);
+    - Peter's Chair and Matthias (here).
+  - But the rest of the Purification, and the Conversion of Paul (f. 1v), are dark. A
+    pattern to watch, not a rule.
+
+### Forms worth taking
+
+1. **The r after a round d** in "Cathedra". At this size it cannot be told whether it is
+   ꝛ or upright; the rule seen on f. 2r predicts ꝛ.
+2. **Two V's.**
+   - "Vigilia" has an angular V: a heavy diagonal with a hairline lead-in.
+   - "Valentini" (f. 2r) and "Vincentij" (f. 1v) have a round one.
+3. **Capital R** (Romani): its stem runs below the line and ends in a hairline to the
+   left, like the J of "Januarius".
+4. **Capital C** (Cathedra), as on f. 1r and f. 1v.
+5. **Abbreviation marks**:
+   - a hairline over "ti" in mart̃is;
+   - a hairline at the l of "apli".
+6. **The t's bar runs into the h** again: "Cathedra", "mathie".
+7. **The j** again: vij, iiij, xij, xvij, vj, xiiij. The lone i of the 21st, like the
+   23rd's on f. 1v, is too small to call.
+
+### Left behind
+
+- f. 2r showing through: its text, border and roundels.
+- The edge of f. 3r's border at the right.
+
+### Closer shots wanted
+
+- "Cathedra petri" (line 22): the r after the round d.
+- "Vigilia" (line 23) and "Romani mart̃is." (line 28): the V and the R.
