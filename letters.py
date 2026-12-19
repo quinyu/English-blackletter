@@ -177,13 +177,19 @@ class WedgeSerif:
     exit: float = None
     to: int = None
 
+    def point(self, f):
+        """Where the cut reaches the baseline: the foot's point, the turn into the flick."""
+        h = f.hand
+        entry = math.radians(h.entry if self.entry is None else self.entry)
+        fx, fy = h.foot
+        return f.x(self.col, fx) + fy * h.W / math.tan(entry), f.y(self.at)
+
     def strokes(self, f):
         h, W = f.hand, f.hand.W
-        entry = math.radians(h.entry if self.entry is None else self.entry)
         exit_ = math.radians(h.exit if self.exit is None else self.exit)
         fx, fy = h.foot
         x0, y0 = f.x(self.col, fx), f.y(self.at, fy)                     # the pen comes down
-        x1, y1 = x0 + fy * W / math.tan(entry), f.y(self.at)              # cut to the baseline
+        x1, y1 = self.point(f)                                            # cut to the baseline
         if self.to is None:
             x2, y2 = x1 + h.foot_tail * W * math.cos(exit_), y1 - h.foot_tail * W * math.sin(exit_)
         else:
@@ -372,13 +378,24 @@ class Bowl:
 
     The top hairline reaches the right-hand column at `top`, the bottom one at
     `bottom`, the bowl height, so that it leaves the left-hand column on the
-    baseline."""
+    baseline.
+
+    With `foot` (a bowl to the right of a stem that has the hand's foot: the b), the
+    bottom is the foot's flick carried on: it runs straight down along the flick's
+    line onto the foot's point, so that the stem's corner gives way to a spur to the
+    left and a point under the stem, and the far side comes down to meet it.
+
+    `low_knee` gives the lower knee a radius of its own (None: as the upper one; 0:
+    broken, and with `foot` the whole bottom is a hexagon: the spur, the point, the
+    hairline, the corner)."""
     col: int
     far: int
     top: str = "xheight"
     bottom: str = "bowl"
     knee: float = None
     bow: float = None
+    foot: bool = False
+    low_knee: float = None
 
     def strokes(self, f):
         h = f.hand
@@ -390,27 +407,34 @@ class Bowl:
         (s0, s1), (k0, k1) = side[self.col], side[self.far]   # the joins on the stem, the knees
         middle = ((xl + xr) / 2, (yt + yb + rise) / 2)
         bow = (h.bowl_bow if self.bow is None else self.bow) * h.W
-        top, bottom = Hairline(s0, k0, bow, middle), Hairline(k1, s1, bow, middle)
+        low_bow = bow
+        if self.foot:                                                 # onto the foot's point, along the flick
+            s1 = WedgeSerif(self.col).point(f)
+            k1 = (k1[0], s1[1] - (k1[0] - s1[0]) * math.tan(math.radians(h.exit)))
+            low_bow = 0.0
+        top, bottom = Hairline(s0, k0, bow, middle), Hairline(k1, s1, low_bow, middle)
         x, inward = k0[0], (1 if self.col > self.far else -1)
 
-        def knees(r):
-            a, b = top.knee(x, inward, r), bottom.knee(x, inward, r)
+        def knees(s):
+            a, b = top.knee(x, inward, s * r_top), bottom.knee(x, inward, s * r_low)
             fits = (a and b and -1e-9 <= top.param(a[1]) <= 1 + 1e-9 and -1e-9 <= bottom.param(b[1]) <= 1 + 1e-9
                     and a[2][1] <= b[2][1] + 1e-9)                   # on their hairlines, in order down the side
             return (a, b) if fits else None
 
-        r = (h.bowl_knee if self.knee is None else self.knee) * h.W
-        if not knees(r):                                              # the largest that fits
-            lo, hi = 0.0, r
+        r_top = (h.bowl_knee if self.knee is None else self.knee) * h.W
+        r_low = r_top if self.low_knee is None else self.low_knee * h.W
+        s = 1.0
+        if not knees(s):                                              # the largest that fits
+            lo, hi = 0.0, s
             for _ in range(60):
                 lo, hi = ((lo + hi) / 2, hi) if knees((lo + hi) / 2) else (lo, (lo + hi) / 2)
-            r = lo
-        (ca, ta, fa), (cb, tb, fb) = knees(r)
+            s = lo
+        (ca, ta, fa), (cb, tb, fb) = knees(s)
         stroke = [s0, top.move(s0, ta)]
-        if r > 0:
+        if s * r_top > 0:
             stroke.append(pen.turn(*ca, math.degrees(angle(pen.sub(ta, ca), pen.sub(fa, ca)))))
         stroke.append(pen.line(*fb))
-        if r > 0:
+        if s * r_low > 0:
             stroke.append(pen.turn(*cb, math.degrees(angle(pen.sub(fb, cb), pen.sub(tb, cb)))))
         stroke.append(bottom.move(tb, s1))
         return [stroke]
@@ -525,7 +549,7 @@ ALPHABET = {
     "u": Letter([Stem(0, foot=WedgeSerif(to=1)), Stem(1)]),
     "h": Letter([Stem(0, top="ascender"), Arch(0, 1), Stem(1)]),
     "l": Letter([Stem(0, top="ascender")]),
-    "b": Letter([Stem(0, top="ascender", foot=None), Bowl(0, 1)]),
+    "b": Letter([Stem(0, top="ascender"), Bowl(0, 1, foot=True, low_knee=0.0)]),
     "d": Letter([Stem(1, top="ascender", lean=10.0), Bowl(1, 0)]),
     "p": Letter([Stem(0, bottom="descender"), Bowl(0, 1)]),
     "q": Letter([Stem(1, bottom="descender"), Bowl(1, 0)]),
