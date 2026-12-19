@@ -1,5 +1,5 @@
-"""Preview: "Muſica / ſacra," -- the ſ, a, c and r forged after the manuscript's "ſacrum", an
-improvised capital M, and a comma. Scratch bricks on top of letters.py; nothing here is in
+"""Preview: "Muſica / ſacra," -- the ſ, a, c and r forged after the manuscript's "ſacrum", the e
+fitted to its "et", an improvised capital M, and a comma. Scratch bricks on top of letters.py; nothing here is in
 letters.py.
 
 Coordinates in the bricks are in nib widths, measured from a stem's centre line (right +) and
@@ -161,6 +161,25 @@ class CBack:
         bottom = f.y("baseline") - h.foot[1] * h.W
         return [chain(f, [A + (a,), (x0, A[1] + 0.3 * h.W, h.nib_angle)]) + [pen.line(x0, bottom)]] \
             + LongFoot(self.col, self.col + 1, into=False).strokes(f)
+
+
+# ---- e: the c's back and head, the eye closed by a tongue --------------------------------
+
+@dataclass
+class ETongue:
+    """The e's tongue: the quill tilted onto its corner, a hairline from the cap's end down to
+    the left into the back, closing the eye. It lands `end` (x nib widths from the column; y a
+    share of the x-height down from it)."""
+    col: int = 0
+    top: CTop = None
+    end: tuple = (0.34, 0.53)        # fitted to the manuscript's "et"
+    contact: float = 0.34
+
+    def strokes(self, f):
+        h = f.hand
+        p0 = self.top.end_point(f)
+        p1 = Frame2(f)(self.col, self.end[0], "xheight", self.end[1] * h.x_height)
+        return [[h.tilted(self.contact), p0, pen.line(*p1)]]
 
 
 # ---- ſ: the turned nib's arm over the stem ------------------------------------------------
@@ -335,6 +354,18 @@ def c_letter(free=False, **kw):
     return Narrow([CBack(top=ct), ct])
 
 
+E_CAP = dict(FREE_CAP, end=(1.36, 0.68), a1=19.5)   # fitted to the manuscript's "et"
+
+
+def e_letter(stop=False):
+    """e: the c's back and head, its cap run on across to the next column, where the next
+    letter's stem takes it in (in the manuscript's "et", the t's); the tongue drops from the
+    cap's end to the back, so that the eye is an open triangle. With `stop`, before a letter
+    with no stem to take it, the cap ends at the edge of its own room."""
+    ct = CTop(**dict(E_CAP, stop=-0.433 if stop else None))
+    return Narrow([CBack(top=ct), ct, ETongue(top=ct)])
+
+
 def alphabet(**over):
     a = dict(letters.ALPHABET)
     ct = CTop()
@@ -343,6 +374,8 @@ def alphabet(**over):
         "c": Narrow([CBack(top=ct), ct]),
         "ſ": Narrow([SStem(top=st), st]),
         "a": Letter([ARoof(), AHair(), AWaist()]),
+        "e": e_letter(),
+        "ė": e_letter(stop=True),
         "r": Narrow([Stem(0), RArm()]),
         ",": Narrow([Comma()], advance=1.4),
     })
@@ -507,12 +540,21 @@ def capital_m2(kind="broken", ornament=False, roof=None, **kw):
 
 
 JOINS_C = set("rinmuptl")            # letters whose first stem's head takes the c's cap into itself
+JOINS_E = JOINS_C | set("bh")        # letters with a stem at the x-height to take the e's cap
 
 
 def contextual(text):
-    """c before a letter that takes its cap: the joined c; elsewhere the free one (written ϲ)."""
-    return "".join("ϲ" if ch == "c" and (i + 1 >= len(text) or text[i + 1] not in JOINS_C) else ch
-                   for i, ch in enumerate(text))
+    """c before a letter that takes its cap: the joined c; elsewhere the free one (written ϲ).
+    e before a letter that takes its cap, or at a word's end, where nothing follows: the full
+    head; before any other letter, the cap stopped at the edge of its room (written ė)."""
+    def form(i, ch):
+        nxt = text[i + 1] if i + 1 < len(text) else " "
+        if ch == "c" and nxt not in JOINS_C:
+            return "ϲ"
+        if ch == "e" and nxt != " " and nxt not in JOINS_E:
+            return "ė"
+        return ch
+    return "".join(form(i, ch) for i, ch in enumerate(text))
 
 
 def piece_alphabet(m_kind="broken", **over):

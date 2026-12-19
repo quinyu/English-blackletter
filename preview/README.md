@@ -27,6 +27,9 @@ Everything else the scripts write here (images, sheets, SVGs) is ignored by git.
 - `musica.py`: the preview alphabet. It holds:
   - the ſ, a, c and r forged after "ſacrum";
   - the c's cap that stops short of the next letter's stem (`CTop`, `stop`);
+  - the e, the c's back and head with a tongue (`ETongue`), fitted to "et";
+    `contextual` picks its form: the cap runs on into a following stem, and stops
+    at the edge of its own room (written ė) before a letter with none;
   - an improvised capital M and a comma.
 
   `alphabet()` returns `letters.ALPHABET` with these added, and `render_lines` draws
@@ -52,6 +55,9 @@ overlap.
   - `python3 fit_stop.py A` or `B`;
   - the results are `fitstop_A.json` (overlap 0.817) and `fitstop_B.json` (0.818).
 - `fit3.py`: scoring against segment 3.
+- `e_fit.py`: the e's head (the cap's end, its angle, where the tongue lands) fitted
+  to "et" in segment 4. Overlap 0.777 for the first draft, 0.823 fitted (`e_fit.json`),
+  0.822 for the rounded values committed (`python3 e_fit.py check`).
 - `tbar.py`, `tbar_fit.py`: the t's bar as first fitted to "et", "te" and "th"
   (`tbar_fit_*.json`). It is superseded by `Bar` in `letters.py`.
 - `hook_fit.py`, `hook_fit2.py`: the word-final hook fitted to three t's: "et" in
