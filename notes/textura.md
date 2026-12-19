@@ -27,17 +27,18 @@
 We go through the book from its first page. Each page is kept whole in
 `manuscripts/ars290/`, with its reading and the forms worth taking (see its README).
 
-Findings so far that bear on open items (ff. 1r–3v, the calendar):
+Findings so far that bear on open items (ff. 1r–4r, the calendar):
 
 - **j.** In words only the second of two i's is a j (hilarij, Vincentij); a single
   final i stays an i (Pauli, dñi). In numerals every final i is a j (xj, iiij, xxxj).
   This settles "ebrij".
-- **r rotunda.** After b or B the r is ꝛ (Febꝛuarius, Bꝛigide); after a vowel it is
-  upright (uirginis, marie, Conuerſio).
-- **M.** The one capital M (Marcius, f. 3r) is round.
+- **r rotunda.** After b, B or p the r is ꝛ (Febꝛuarius, Bꝛigide, Ambꝛoſij, Apꝛilis);
+  after a vowel it is upright (uirginis, marie, Conuerſio). After o it has not appeared.
+- **M.** Both capital M's so far (Marcius, f. 3r; Marie, f. 4r) are round.
 - **The bitten o.** "Appolonie" (f. 2r) has p, p, o, as in "ſuppoſe". A closer shot
   could decide between K2 and K2h.
-- **ſt.** "ſebaſtiāi" (f. 1v) may have a joined ſt.
+- **ſt.** "ſebaſtiāi" (f. 1v) may have a joined ſt. So may f. 4r's "Calixti", if it is
+  "Caliſti"; the photograph cannot tell its x and t from ſt.
 - **d.** Every d in the calendar is round; the box d of "dare" has not appeared.
 - **The t's bar** runs into the next letter: h (Anthōi, Agathe, Cathedra, mathie), e
   (heremite), and seemingly i (Annūtiacio, f. 3v). This fits the join rule we use.
@@ -66,7 +67,8 @@ Findings so far that bear on open items (ff. 1r–3v, the calendar):
   for now"; neither is chosen.
 - The forged ſ, a, c, e, r, o, the p's bite, the capital M and the comma live only in
   the preview code, not in `letters.py`.
-- M broken or round (Ms-290 f. 3r's "Marcius" has a round M); comma or virgula.
+- M broken or round (Ms-290's two M's, ff. 3r and 4r, are both round); comma or
+  virgula.
 - The ʒ (-us) redesign.
 - The descenders: measure them on the p's of "templū" and "operū".
 - Possibly the ſt ligature ("ſtolas"): the t's stem rising to meet the ſ's arm.

@@ -367,7 +367,9 @@ First words: "Febꝛuarius habet / dies xxviij."
      of this word comes first.
 3. **epī's long hairline.**
    - "Valentini epī." carries the long rising hairline already seen in "hilarij epī."
-     on f. 1r. So it is the abbreviation mark, drawn long.
+     on f. 1r. It may be the abbreviation mark, drawn long. But f. 4r has the same
+     hairline after an f and after "egiptiace", where nothing is abbreviated, so it
+     may be a flourish of this scribe's.
    - "blaſij epi" shows none.
 4. **The j** again: blaſij; numerals xj, viij, xvj, xiij, ij, xviij, xxviij.
 5. **Capitals.**
@@ -660,7 +662,7 @@ is "Juliane uirg̃is".
 | 22 | xij | d | |
 | 23 | i | e | |
 | 24 | | f | |
-| 25 | ix | g | Annūtiacio mari[e] |
+| 25 | ix | g | Annūtiacio marie |
 | 26 | | A | |
 | 27 | xvij | b | |
 | 28 | vj | c | |
@@ -673,7 +675,8 @@ is "Juliane uirg̃is".
   - uirg̃is: virginis. The word lacks "in", so it must carry a mark; the hairline over
     the gi is it.
   - Annūtiacio marie: Annuntiatio Mariae, the Annunciation. The bar over the u stands
-    for an n. The end of "marie" is lost in the gutter.
+    for an n. The e of "marie" sits at the very edge of the gutter; f. 4r's
+    photograph shows the word's end, "…arie", from the other side.
 - Juliana of Nicomedia is usually kept on 16 February. Here she stands on 16 March,
   and 16 February on f. 2v is empty. That may be a slip of one month, or this
   calendar's own use.
@@ -720,6 +723,140 @@ is "Juliane uirg̃is".
 
 ### Closer shots wanted
 
-- "Annūtiacio marie" (line 25): the A, the ū, the ti. With the gutter opened, "marie".
+- "Annūtiacio marie" (line 25): the A, the ū, the ti.
 - The foot of the block: the 31st's iij and its letter.
 - "Juliane uirg̃is" (line 16): the J and the mark.
+
+## f. 4r: calendar, April 1–14
+
+First words: "Apꝛilis habet dies / xxx."
+
+| File | What it is |
+|---|---|
+| `f004r.webp` | The whole page, 512 × 769 px, with Gallica's credit line at the foot. The edge of f. 3v shows at the left, with the end of its "marie". |
+| `f004r_forms.webp` | The forms worth taking, flattened by the rulings' curve, enlarged four times (closer views ten times). |
+
+### Layout
+
+- A recto, so the gutter is on the left.
+- As on ff. 1r, 2r and 3r:
+  - a "KL" monogram;
+  - two heading lines, then April 1–14 in the three columns;
+  - a full border, with two roundels: a bull lying down (Taurus, April's sign) on the
+    right, and below a young man in a field holding a flowering branch.
+- The folio number "4" at the top right, in a later hand.
+
+### Scale
+
+- The x-height is about 11 px, so a nib width is about 3 px.
+
+### The bend
+
+- `../rulings.py` traces 19 rulings, seeded at x = 250. They fall about 6° across the
+  third of the block nearest the gutter (x = 70–158), 2° across the middle third and
+  0.8° across the outer third. A few traces near the gutter disagree, confused by the
+  numerals and letters, as on ff. 2r and 3r.
+- The curves:
+  - knee at x = 202: 9.4° at x = 70, 3.8° at 158, 1.0° beyond the knee; 664 of 735
+    points kept, rms 0.60 px;
+  - parabola: 662 of 735 kept, rms 0.73 px;
+  - seeded at x = 300 instead, the curves come out shallower near the gutter (5.0° at
+    x = 70) and drop a fifth of the points.
+- The page is flattened by the knee of the x = 250 seed.
+  - Traced again from either seed, the rulings then lie level within 0.2°, and 97% and
+    94% of the points fit. So the seeds' disagreement was the tracer's, not the leaf's.
+  - Flattening by the parabola instead leaves a 3° curl at the gutter.
+- The writing:
+  - before, on the 8th's line the numerals sat 7–9 px above the feast words; after,
+    within 1 px;
+  - the heading and the feast lines lie level within about 1 px.
+- To reproduce:
+  `python3 rulings.py ars290/f004r.webp 70 335 140 495 250 --gutter left --out flat.png --shape knee`
+  (from `manuscripts/`).
+
+### Reading
+
+Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
+
+| Day | Golden number | Letter | Feast |
+|---|---|---|---|
+| 1 | | g | |
+| 2 | xj | A (pale) | |
+| 3 | | b | |
+| 4 | xviij (?) | c | Ambꝛoſij epi. |
+| 5 | xvj | d | |
+| 6 | v | e | |
+| 7 | | f | |
+| 8 | xiij | g | Calixti pape (or Caliſti) |
+| 9 | ij | (none) | Marie egiptiace |
+| 10 | | b | |
+| 11 | xv (?) | c | |
+| 12 | x | d | |
+| 13 | | e | |
+| 14 | xviij | f | |
+
+- Expansions:
+  - Ambꝛoſij epi.: Ambrosii episcopi, Ambrose, bishop, on his usual day;
+  - Calixti (or Caliſti) pape: Pope Callistus. Callistus I is usually kept on 14
+    October; the page does not say why a Callistus stands here;
+  - Marie egiptiace: Mariae Aegyptiacae, Mary of Egypt, whose day varies between
+    calendars.
+- The golden numbers do not all agree with the cycle.
+  - The 2nd's xj, the 12th's x and the 14th's xviij do.
+  - The cycle, as March's numbers, the Easter tables and April's 29-day moon give it,
+    wants xix on the 4th, viij on the 5th, xvj on the 6th, v on the 7th, xiij on the
+    9th and ij on the 10th.
+  - The page has xvj on the 5th, v on the 6th, xiij on the 8th and ij on the 9th:
+    each one day early. Its xix is missing.
+  - Then the 4th's numeral, which reads xviij at this size, would be the 5th's viij,
+    written a day early. The 11th's, which reads xv, would be the 12th's x, written a
+    day early and then again in its place.
+  - This rests on reading strokes 3 px wide. A closer shot of the column would settle
+    it.
+- The Sunday letter of the 9th, an A, is missing: no trace of it shows. The 2nd's A is
+  pale but shows (stroke core 93, against 66–78 for the other letters).
+
+### Forms worth taking
+
+1. **ꝛ after p** (Apꝛilis), and after b again (Ambꝛoſij).
+   - So far the r rotunda follows b, B and p, letters whose bowl closes on the right.
+   - It has not yet followed an o.
+2. **The second capital M** (Marie).
+   - Round again: a point, two thin strokes, a heavy right bowl curling in at its foot.
+   - A long hairline crosses it from its lower left.
+   - Both of the hand's M's so far are round.
+3. **A third kind of A** (Apꝛilis).
+   - Angular: a heavy stroke falling from the apex to the baseline, and a hairline left
+     leg that starts in a flourish.
+   - The A of "Ambꝛoſij" is the point-and-stem A of f. 3v's "Annūtiacio".
+   - The A's of ff. 1v and 2r are enlarged two-storey a's.
+4. **x and t, or a joined ſt**, in "Calixti" / "Caliſti".
+   - The stroke before the t's bar rises 16 px above the baseline. This page's t (in
+     "egiptiace") reaches 15 px, its ſ (in "Ambꝛoſij") 17.
+   - At 3 px to a nib that cannot decide it. If it is ſt, it bears on our open ſt
+     ligature.
+   - The bar runs on into the final i, as in f. 3v's "Annūtiacio".
+5. **Long rising hairlines**:
+   - from "epi.", ending in a small hook;
+   - across the M of "Marie";
+   - from the final e of "egiptiace" to the frame;
+   - from the head of the 14th's f.
+   - Two of them follow no abbreviation, so the hairline is at least sometimes a
+     flourish. The f. 2r entry now says so.
+6. **C** (Calixti): round, with a flag at its head.
+7. **ſ and j**: ſ inside a word (Ambꝛoſij), ij at its end; xj and xiij in the numerals.
+
+### Left behind
+
+- The border, the roundels and the painted "KL".
+- Show-through from f. 4v.
+- The edge of f. 3v at the left. It shows the end of f. 3v's "marie", "…arie",
+  complete to its e.
+- The folio number "4".
+
+### Closer shots wanted
+
+- "Calixti pape" (line 8): x and t, or ſt. This one first, for the ſt ligature.
+- "Marie egiptiace" (line 9): the M, the second of the hand's M's.
+- The golden numbers, days 4–12.
+- "Apꝛilis" (heading): the A and the ꝛ.
