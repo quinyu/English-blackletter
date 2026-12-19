@@ -176,11 +176,12 @@ First words: "mauri abbatis". There is no heading; the month runs on from f. 1r.
 
 - A verso, so the gutter is on the right.
 - The same three columns as f. 1r, on 16 lines: January 15–30.
-- The 31st (c, golden number iij) has no line, and is not written below the block.
+- The 31st (c, golden number iij) has no line.
   - f. 1r and f. 1v have 16 ruled lines each. Two heading lines and 31 days need 33.
-  - Under the 30th's b there is only a small hairline.
-  - f. 2r begins with February. So the calendar leaves January's 31st out, as far as
-    these photographs show.
+  - Under the 30th's b there is only a small hairline, and nothing shows under the
+    numerals. f. 2r begins with February.
+  - f. 3v writes March's 31st small, below the block. This hairline may be January's
+    31st written the same way, but it is too small to read.
 - The page has no border. The flowers around the block are f. 1r's border showing
   through.
 - The library's round stamp, "BIBLIOTHEQUE DE L'ARSENAL", is at the lower left.
@@ -595,3 +596,130 @@ First words: "Marcius habet di-/es xxxj."
 
 - "Marcius" (heading): the M. This one first.
 - "Perpetue ⁊ felicitatis" (line 7): the P and the ⁊, if the pale ink allows.
+
+## f. 3v: calendar, March 15–31
+
+First words: no heading. The page opens with the letter "d" alone, and its first feast
+is "Juliane uirg̃is".
+
+| File | What it is |
+|---|---|
+| `f003v.webp` | The whole page, 512 × 769 px, with Gallica's credit line at the foot. The edge of f. 4r's border shows at the right. |
+| `f003v_forms.webp` | The forms worth taking, flattened by the rulings' curve, enlarged four times (the J ten times, the foot of the block six). |
+
+### Layout
+
+- A verso, so the gutter is on the right. There is no border: f. 3r's border shows
+  through.
+- The same three columns on 16 ruled lines: March 15–30.
+- The 31st has no line. Below the block, a small "·iij" stands under the golden
+  numbers and a small mark under the Sunday letters. These are the 31st's golden
+  number (iij) and, it seems, its letter (f), squeezed in under the ruling.
+  - March, like January, needs 33 lines (two for the heading, 31 for the days), and its
+    two pages have 32.
+  - For January's 31st, see f. 1v.
+
+### Scale
+
+- The x-height is about 10 px, so a nib width is about 3 px.
+
+### The bend
+
+- `../rulings.py` traces 21 rulings. They fall about 1.5° to the right across most of
+  the block and curl only in its last fifth, towards the gutter.
+- Both curves fit; the knee a little better:
+  - knee at x = 408: 1.4° up to it, then turning to −7.2° at x = 456; 765 of 829
+    points kept, rms 0.57 px;
+  - parabola: 2.1° at x = 196 to 0.2° at x = 456; 769 of 829 kept, rms 0.70 px;
+  - seeded from another column (x = 380), the knee comes at 412, with the same slopes
+    within 0.3°.
+- The page is flattened by the knee.
+  - Afterwards the rulings lie level within 0.1° across the block, seeded from either
+    column; at the gutter end, within 1°.
+  - Flattening by the parabola instead leaves the gutter curl in the rulings.
+- The writing:
+  - in the photograph, the feast lines already lie level within about 1 px from
+    x = 306 to 450;
+  - on the same line, the numerals sat 4–7 px above the feast words before flattening,
+    and 2–4 px after.
+- To reproduce:
+  `python3 rulings.py ars290/f003v.webp 196 456 100 500 250 --gutter right --out flat.png --shape knee`
+  (from `manuscripts/`).
+
+### Reading
+
+| Day | Golden number | Letter | Feast |
+|---|---|---|---|
+| 15 | | d | |
+| 16 | xviij | e | Juliane uirg̃is |
+| 17 | vij | f | |
+| 18 | | g | |
+| 19 | xv | A | |
+| 20 | iiij | b | |
+| 21 | | c | |
+| 22 | xij | d | |
+| 23 | i | e | |
+| 24 | | f | |
+| 25 | ix | g | Annūtiacio mari[e] |
+| 26 | | A | |
+| 27 | xvij | b | |
+| 28 | vj | c | |
+| 29 | | d | |
+| 30 | xiiij | e | |
+| 31 | iij (below the block) | f? (a small mark below the block) | |
+
+- The golden numbers all agree with the cycle, the 31st's iij included.
+- Expansions:
+  - uirg̃is: virginis. The word lacks "in", so it must carry a mark; the hairline over
+    the gi is it.
+  - Annūtiacio marie: Annuntiatio Mariae, the Annunciation. The bar over the u stands
+    for an n. The end of "marie" is lost in the gutter.
+- Juliana of Nicomedia is usually kept on 16 February. Here she stands on 16 March,
+  and 16 February on f. 2v is empty. That may be a slip of one month, or this
+  calendar's own use.
+- The ink:
+  - the Annunciation is a little paler than Juliana (stroke cores 75 and 60);
+  - the two Sunday-letter A's are pale (87 and 112, against 47–65 for the other
+    letters), as on f. 1r and unlike f. 1v.
+- The faint writing across the lines of the 28th and 29th is not a feast of March. It
+  is f. 2v's "Romani mart̃is." seen through the leaf (see Left behind).
+
+### Forms worth taking
+
+1. **The J, again** (Juliane).
+   - It has a flag at its head, coming from the left. The stem runs below the baseline
+     and ends there in a hairline to the left.
+   - It is f. 1r's J of "Januarius", so the hand has one J.
+2. **The A of "Annūtiacio".**
+   - Only its stem shows, rising above the x-height, with a hairline flag at its head.
+   - A point stands at its foot. The bowl may be too pale to show. The point may be
+     where the hairline lead-in of f. 1v's and f. 2r's A's begins.
+3. **ū**: a bar over the u for a following n. It joins the abbreviation marks seen so
+   far: ō, g̃, ñ, ī, p̄, r̄ and t̃.
+4. **The t's bar seems to run into the i** (Annūtiacio), so "ti" has one flat roof.
+   On earlier pages it ran into h (Anthōi, Agathe, Cathedra, mathie) and e (heremite).
+5. **The 31st's numerals**, written small below the ruling, with a point before iij.
+6. **The j** again: xviij, vij, iiij, xij, xvij, vj, xiiij. The lone i of the 23rd is,
+   as on ff. 1v and 2v, too small to call.
+7. **The Sunday letters f and g** again, as on f. 1r: the f with a hooked head and a
+   bar; the g with a closed upper bowl and a lower bowl swept out to the left.
+
+### Left behind
+
+- f. 3r showing through, mirrored:
+  - its heading on the first line;
+  - "Perpetue ⁊ felicitatis" on the 23rd's line;
+  - its numerals and letters at the right.
+- f. 2v seen through the leaf, the right way round: "Romani mart̃is." across the lines
+  of the 28th and 29th.
+  - When this page lies open, f. 2v lies face up under f. 3r.
+  - Matched against f. 2v, the faint ink lines up with f. 2v's "Romani" at a shift of
+    6 px right and 1 px down, about five standard deviations above chance.
+  - f. 2v's "Vigilia" lines up at nearly the same shift, (8, 4).
+- The edge of f. 4r's border at the right.
+
+### Closer shots wanted
+
+- "Annūtiacio marie" (line 25): the A, the ū, the ti. With the gutter opened, "marie".
+- The foot of the block: the 31st's iij and its letter.
+- "Juliane uirg̃is" (line 16): the J and the mark.

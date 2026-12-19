@@ -27,7 +27,7 @@
 We go through the book from its first page. Each page is kept whole in
 `manuscripts/ars290/`, with its reading and the forms worth taking (see its README).
 
-Findings so far that bear on open items (ff. 1r–3r, the calendar):
+Findings so far that bear on open items (ff. 1r–3v, the calendar):
 
 - **j.** In words only the second of two i's is a j (hilarij, Vincentij); a single
   final i stays an i (Pauli, dñi). In numerals every final i is a j (xj, iiij, xxxj).
@@ -39,6 +39,8 @@ Findings so far that bear on open items (ff. 1r–3r, the calendar):
   could decide between K2 and K2h.
 - **ſt.** "ſebaſtiāi" (f. 1v) may have a joined ſt.
 - **d.** Every d in the calendar is round; the box d of "dare" has not appeared.
+- **The t's bar** runs into the next letter: h (Anthōi, Agathe, Cathedra, mathie), e
+  (heremite), and seemingly i (Annūtiacio, f. 3v). This fits the join rule we use.
 - **Capitals** seen so far: A, B, C, E, F, J, M, P, R and two V's (round and angular),
   all too small to measure.
 
