@@ -20,10 +20,13 @@ Three things, kept apart:
   ALPHABET  each letter as a list of bricks: an n is Stem + Arch + Stem, an m is
             Stem + Arch + Stem + Arch + Stem, a u is Stem + Stem, the first stem's
             foot flicking on up into the second, an h is an n whose first stem rises
-            to the ascender, an l a lone stem that does. b, d, p and q are each one
+            to the ascender, an l a lone stem that does. b, d and q are each one
             Stem and one Bowl: the stem rises to the ascender (b, d) or drops to the
-            descender (p, q), and the bowl springs from it to the right (b, p) or to
-            the left (d, q). The d's ascender leans back over its bowl.
+            descender (q), and the bowl springs from it to the right (b) or to the
+            left (d, q). The d's ascender leans back over its bowl. A p is an n whose
+            first stem drops to the descender, its second stem ending on the baseline
+            and closed back to the first by a Base, so that every upright of the p
+            stands a full minim and keeps the rhythm.
 
 A letter's frame turns anchors into points. Its left bearing is the letter's left
 edge; its first stem stands one bearing to the right of it; its right bearing is one
@@ -295,6 +298,22 @@ class FootArch:
         return [[(x0, y), pen.line(x1, y - rise)]]
 
 
+@dataclass
+class Base:
+    """A bowl closed at the foot, as the p's is: a heavy stroke from stem `left` down along
+    the foot's cut (the entry angle) to the end of stem `right` on the baseline, where
+    that stem, with no foot of its own, stops. Its top edge is the counter's floor; under
+    it the white between this letter and the next stays an even upright band, as between
+    any two minims."""
+    left: int
+    right: int
+
+    def strokes(self, f):
+        x0, x1, y = f.x(self.left), f.x(self.right), f.y("baseline")
+        drop = (x1 - x0) * math.tan(math.radians(f.hand.entry))
+        return [[(x0, y - drop), pen.line(x1, y)]]
+
+
 def angle(a, b):
     """The angle from vector a round to vector b, radians, clockwise on the screen > 0."""
     return math.atan2(pen.cross(a, b), pen.dot(a, b))
@@ -356,7 +375,7 @@ class Hairline:
 
 @dataclass
 class Bowl:
-    """The bowl of b, d, p and q: one stroke out of stem `col` and back into it, round
+    """The bowl of b, d and q: one stroke out of stem `col` and back into it, round
     column `far` (to its right for b and p, to its left for d and q).
 
     A broad-nib bowl, not a compass circle: the pen angle leans it. Its top and bottom
@@ -551,7 +570,7 @@ ALPHABET = {
     "l": Letter([Stem(0, top="ascender")]),
     "b": Letter([Stem(0, top="ascender"), Bowl(0, 1, foot=True, low_knee=0.0)]),
     "d": Letter([Stem(1, top="ascender", lean=10.0), Bowl(1, 0)]),
-    "p": Letter([Stem(0, bottom="descender"), Bowl(0, 1)]),
+    "p": Letter([Stem(0, bottom="descender"), Arch(0, 1), Stem(1, foot=None), Base(0, 1)]),
     "q": Letter([Stem(1, bottom="descender"), Bowl(1, 0)]),
 }
 
