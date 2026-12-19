@@ -18,7 +18,8 @@ Hours; Gallica's own record would settle it.
   - a reading;
   - the forms worth taking, by line and word;
   - what was left behind.
-- Measurements (fits) are made only where a nib width spans 25 px or more.
+- Measurements (fits) are made only where a nib width spans 25 px or more. Each entry
+  ends with the closer shots that would repay a zoomed screenshot.
 - `../flatten.py` measures and removes the bend of a curled leaf.
 
 ## f. 1r: calendar, January 1–14
@@ -152,3 +153,131 @@ Heading: "Januarius habet di-/es xxxj." (January has 31 days.)
 - Show-through from f. 1v in every empty line, and a dark smudge over days 1–7 on the
   right.
 - The later folio number and shelfmark.
+
+### Closer shots wanted
+
+- "hilarij epī." (line 13): the h's tail, the j, the tittles.
+- The Sunday letters f and g (lines 6–7, 13–14).
+
+## f. 1v: calendar, January 15–30
+
+First words: "mauri abbatis". There is no heading; the month runs on from f. 1r.
+
+| File | What it is |
+|---|---|
+| `f001v.webp` | The whole page, 512 × 727 px, with Gallica's credit line at the foot. It is the only size we have of this page. |
+| `f001v_forms.webp` | The forms worth taking, with the bend removed, enlarged four times. |
+
+### Layout
+
+- A verso, so the gutter is on the right.
+- The same three columns as f. 1r, on 16 lines: January 15–30.
+- The 31st (c, golden number iij) has no line, and is not written below the block.
+  - f. 1r and f. 1v have 16 ruled lines each. Two heading lines and 31 days need 33.
+  - Under the 30th's b there is only a small hairline.
+  - f. 2r may show where the 31st went.
+- The page has no border. The flowers around the block are f. 1r's border showing
+  through.
+- The library's round stamp, "BIBLIOTHEQUE DE L'ARSENAL", is at the lower left.
+
+### Scale
+
+- The x-height is about 10 px, so a nib width is about 3 px.
+- The letters can be told apart, but their strokes cannot. This page gives rules, not
+  shapes.
+
+### The bend
+
+- The leaf lies nearly flat for most of the block and curls only near the gutter.
+- A parabola cannot follow that: it tilted the flat part by 6 px. So `../flatten.py
+  --gutter right` fits a knee instead:
+  - up to x = 310 the lines fall 2.1° to the right;
+  - from there they turn and rise towards the gutter, to 10.8° at the end of the
+    longest lines (x = 462);
+  - 59 of 65 slices kept, rms 0.92 px;
+  - after correction the four lines lie level within 1–2 px, numerals included.
+- Vertical lines lean 0.3°.
+- To reproduce:
+
+```
+cd manuscripts
+python3 flatten.py ars290/f001v.webp flat.png --gutter right \
+    --line 288 460 98 132 50 --line 236 460 140 178 50 --line 236 470 322 368 50 \
+    --line 288 470 426 470 50 --line 226 306 120 144 50 --line 250 306 456 486 50
+```
+
+### Reading
+
+| Day | Golden number | Letter | Feast |
+|---|---|---|---|
+| 15 | | A | mauri abbatis |
+| 16 | xviij | b | |
+| 17 | vij | c | Anthōi abbatis |
+| 18 | | d | |
+| 19 | xv | e | |
+| 20 | iiij | f | fabiani ⁊ ſebaſtiāi |
+| 21 | | g | Agnetis uirg̃is. |
+| 22 | xij | A | Vincentij mar̄ |
+| 23 | i | b | |
+| 24 | | c | |
+| 25 | ix | d | Conuerſio pauli |
+| 26 | | e | |
+| 27 | xvj? | f | |
+| 28 | v? | g | |
+| 29 | | A | Agnetis ſecundo. |
+| 30 | xiiij | b | |
+
+- Expansions:
+  - Anthōi: Antonii;
+  - ſebaſtiāi: Sebastiani (the mark over the a is too small to see here);
+  - uirg̃is: virginis;
+  - mar̄: martyris;
+  - Agnetis ſecundo: Agnes's second feast.
+- Days 27 and 28 read xvj and v, but the cycle the other numbers follow wants xvij and
+  vj. At 3 px to a nib an i can vanish; a closer shot would settle it.
+- "Agnetis ſecundo" stands on the 29th's line; calendars commonly give it the 28th.
+- Every line is in the same dark ink: stroke cores measure 54–72 (on a scale of 255),
+  against 104 for f. 1r's pale "Epiphania". The A's are dark here too. So f. 1r's pale
+  lines are not a rule for A's or for saints; whether they mark the great feasts, later
+  pages may show.
+
+### Forms worth taking
+
+1. **The j, again.**
+   - Numerals: xviij, vij, iiij, xij, xiiij. Four is written iiij, not iv.
+   - Words: "Vincentij" has the second i of its ii as a j, like "hilarij".
+   - The lone "i" of the 23rd is too small to tell whether it is an i or a j.
+2. **⁊ (et)** in "fabiani ⁊ ſebaſtiāi", with a point before it.
+3. **u for v.** "uirg̃is" and "Conuerſio" write u where we say v. V appears only as a
+   capital (Vincentij).
+4. **Long and round s.** ſ at the start of a word (ſecundo) and inside one (ſebaſtiāi,
+   Conuerſio); round s at the end (abbatis, Agnetis, uirg̃is). This is the same rule as
+   on f. 1r.
+5. **Capitals.**
+   - A (Anthōi, Agnetis twice): a two-storey a, enlarged, with a hairline lead-in at
+     its foot.
+   - V (Vincentij) and C (Conuerſio).
+   - The f of "fabiani" has a flourish down to the left.
+   - "mauri" and "pauli" have no capital.
+6. **Joins and bites, to be confirmed by closer shots:**
+   - "abbatis" in line 15: the first b seems to give its bowl up to the second b's
+     stem, a bite like our pp. In line 17 both b's look whole.
+   - "ſecundo": the round d and the o seem to share a stroke, like "do" in the Esdras
+     segment.
+   - "ſebaſtiāi": the ſt may be joined. This bears on the open ſt ligature.
+   - "Anthōi": the t's bar runs into the h, as our t's does.
+7. **Abbreviation marks.**
+   - A bar over o (Anthōi) and over g (uirg̃is).
+   - A hairline rising from the r (mar̄).
+
+### Left behind
+
+- f. 1r's border showing through, the library stamp, and f. 1r's shelfmark showing
+  through at the top.
+
+### Closer shots wanted
+
+- "mauri abbatis" and "Anthōi abbatis" (lines 15, 17): the bb.
+- "fabiani ⁊ ſebaſtiāi" (line 20): ⁊ and ſt.
+- "Agnetis ſecundo." (line 29): the do.
+- The golden numbers of lines 27–28.
