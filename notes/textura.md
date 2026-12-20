@@ -35,8 +35,9 @@ Findings so far that bear on open items (ff. 1r–4v, the calendar):
   This settles "ebrij".
 - **r rotunda.** After b, B, p or o the r is ꝛ (Febꝛuarius, Bꝛigide, Ambꝛoſij, Apꝛilis,
   geoꝛgij); after a, e or i it is upright (marie, martiris, Conuerſio, uirginis).
-- **M.** Two capital M's are round (Marcius, f. 3r; Marie, f. 4r). A third, f. 4v's pale
-  "Marci", may be built otherwise: an angular first part and a straight stem.
+- **M.** Two capital M's are round (Marcius, f. 3r; Marie, f. 4r). A third (Marci,
+  f. 4v) has another shape: an angular first part and a straight stem. The user: not
+  the usual execution, but a possible one.
 - **The bitten o.** "Appolonie" (f. 2r) has p, p, o, as in "ſuppoſe". A closer shot
   could decide between K2 and K2h.
 - **ſt.** f. 4r's "Caliſti" joins its ſt (the user's reading), and the t's bar runs on
@@ -70,7 +71,7 @@ Findings so far that bear on open items (ff. 1r–4v, the calendar):
   for now"; neither is chosen.
 - The forged ſ, a, c, e, r, o, the p's bite, the capital M and the comma live only in
   the preview code, not in `letters.py`.
-- M broken or round (Ms-290's M's on ff. 3r and 4r are round; f. 4v's may not be);
+- M broken or round (Ms-290: round twice, ff. 3r and 4r; another shape once, f. 4v);
   comma or virgula.
 - The ʒ (-us) redesign.
 - The descenders: measure them on the p's of "templū" and "operū".

@@ -903,7 +903,7 @@ is "Valerij epi.".
     follows.
 - The writing:
   - numerals and feast words share their baselines within about 2 px;
-  - the end of "Marci euuāgeli[ſte]" still rises 4–8 px from x = 400, while "georgij
+  - the end of the 25th's feast still rises 4–8 px from x = 400, while "georgij
     martiris" above it stays level to x = 424.
 - To reproduce:
   `python3 rulings.py ars290/f004v.webp 190 455 100 430 400 --gutter right --out flat.png --shape knee`
@@ -923,7 +923,7 @@ is "Valerij epi.".
 | 22 | | g | |
 | 23 | ix | A | georgij martiris (pale) |
 | 24 | | b | |
-| 25 | xvij | c | Marci euuāgeli[ſte] (pale) |
+| 25 | xvij | c | Marci euuag[…] (pale) |
 | 26 | vj | d | |
 | 27 | | e | marcellini pape |
 | 28 | xiiij | f | |
@@ -938,9 +938,11 @@ is "Valerij epi.".
 - Expansions:
   - Valerij epi.: Valerii episcopi, a bishop Valerius;
   - georgij martiris: Georgii martyris, George, martyr, on his usual day;
-  - Marci euuāgeli[ſte]: Marci evangelistae, Mark the Evangelist, on his usual day. The
-    a must carry the mark for the missing n; it is too small to see. The end of the
-    word runs pale into the gutter;
+  - Marci euuag[…]: Mark the Evangelist, on his usual day. After "Marci" the page
+    shows an e, four minims (read here as uu), an a and a g; no mark over the a can be
+    seen. The rest of the word runs pale into the gutter's shadow and cannot be read.
+    "Marci" and the date make it Mark; the second word is evidently "evangelist", but
+    its spelling cannot be read;
   - marcellini pape: Marcellini papae, Pope Marcellinus. He is usually kept on 26
     April; here he stands on the 27th.
 - The ink: Mark is pale (stroke core 91) and George paler than the rest (78), against
@@ -953,10 +955,13 @@ is "Valerij epi.".
      (martiris, marcellini, Marci, Conuerſio, uirginis).
 2. **A lone j** for one (the 21st). It settles the numeral rule: every final i is a j,
    even standing alone.
-3. **A third capital M** (Marci).
-   - It is pale. It seems to have an angular first part and a straight second stem,
-     unlike the round M's of ff. 3r and 4r.
-   - Too pale and small to be sure; it heads the closer shots.
+3. **An M of another shape** (Marci).
+   - An angular first part and a straight second stem, unlike the round M's of
+     ff. 3r and 4r.
+   - The user's verdict: not the usual execution, but a possible one. So the hand has
+     a second M, used once so far against two round ones.
+   - It is pale, and its strokes cannot be read exactly at this size; it heads the
+     closer shots.
 4. **An angular V** (Valerij): a heavy stroke from the upper left down to the baseline
    and a hairline right arm, like f. 2v's "Vigilia". The V's of ff. 1v and 2r are
    round.
@@ -977,6 +982,6 @@ is "Valerij epi.".
 
 ### Closer shots wanted
 
-- "Marci euuāgeliſte" (line 25): the M. This one first.
+- "Marci euuag…" (line 25): the M, and the rest of the word. This one first.
 - "georgij martiris" (line 23): the ꝛ after o.
 - The 21st's j.
