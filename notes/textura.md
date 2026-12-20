@@ -52,6 +52,22 @@ Findings so far that bear on open items (ff. 1r–5r, the calendar):
   and angular), all too small to measure.
 - **Abbreviations** seen so far (ff. 1r–5r): ō, g̃, ñ, ī, p̄, r̄, t̃, ū, a mark over c
   in ſc̄e, a long hooked hairline for -is (cruc-), and epi. after Blaise and Valerius.
+- **The nasal mark** (the user): a mark over a letter, often like a tilde, stands for a
+  following m or n, as in summũ for summum. ū in "Annūtiacio" (f. 3v) is one. The
+  hairline over "Johanis" (f. 5r) may be one too, but its form is uncertain at this size,
+  so it stays dotted.
+- **Abbreviation fits the line** (the user): the scribe can write a word in full or
+  shortened. Textura keeps its letters and spaces to a strict rhythm, so it cannot
+  stretch or squeeze a line; abbreviation is its way of making one fit.
+  - One pair in the calendar agrees. Both lines start at x = 293 on their flattened
+    pages:
+    - "Romani mart̃is." (f. 2v) ends at x = 447, abbreviated;
+    - "georgij martiris" (f. 4v) ends at x = 452, in full.
+  - "Romani" is about 15 px wider than "georgij". With martiris in full it would have
+    run to about 466 px, beyond where either line ends.
+  - Abbreviation is also habit: "Thanaſij c̣pi." (f. 5r) abbreviates with half its line
+    to spare.
+  - One pair shows agreement, not proof. Other lines will test it as the pages come.
 - **Uncertain forms are not built on** (the user's rule). After Ambrose (f. 4r) and
   Athanasius (f. 5r) the word reads c̣pi: its first letter shows as a c, but at 3 px to a
   nib this hand's e loses its closing hairline too (inuentio, egiptiace, Valerij). The
@@ -85,6 +101,9 @@ Findings so far that bear on open items (ff. 1r–5r, the calendar):
   f. 4v);
   comma or virgula.
 - The ʒ (-us) redesign.
+- Line fitting by abbreviation: a line-setter for the engine that fits a line by
+  choosing full or shortened forms, word by word, and never by stretching letters or
+  spaces. An idea from the user's note; not started.
 - The descenders: measure them on the p's of "templū" and "operū".
 - The ſt ligature ("ſtolas"; Ms-290's "Caliſti" joins it too): the t's stem rising to
   meet the ſ's arm. Candidates A, A′ and B′ await a choice.
