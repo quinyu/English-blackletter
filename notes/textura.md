@@ -27,14 +27,16 @@
 We go through the book from its first page. Each page is kept whole in
 `manuscripts/ars290/`, with its reading and the forms worth taking (see its README).
 
-Findings so far that bear on open items (ff. 1r–4r, the calendar):
+Findings so far that bear on open items (ff. 1r–4v, the calendar):
 
 - **j.** In words only the second of two i's is a j (hilarij, Vincentij); a single
-  final i stays an i (Pauli, dñi). In numerals every final i is a j (xj, iiij, xxxj).
+  final i stays an i (Pauli, dñi). In numerals every final i is a j (xj, iiij, xxxj),
+  even a lone one (f. 4v).
   This settles "ebrij".
-- **r rotunda.** After b, B or p the r is ꝛ (Febꝛuarius, Bꝛigide, Ambꝛoſij, Apꝛilis);
-  after a vowel it is upright (uirginis, marie, Conuerſio). After o it has not appeared.
-- **M.** Both capital M's so far (Marcius, f. 3r; Marie, f. 4r) are round.
+- **r rotunda.** After b, B, p or o the r is ꝛ (Febꝛuarius, Bꝛigide, Ambꝛoſij, Apꝛilis,
+  geoꝛgij); after a, e or i it is upright (marie, martiris, Conuerſio, uirginis).
+- **M.** Two capital M's are round (Marcius, f. 3r; Marie, f. 4r). A third, f. 4v's pale
+  "Marci", may be built otherwise: an angular first part and a straight stem.
 - **The bitten o.** "Appolonie" (f. 2r) has p, p, o, as in "ſuppoſe". A closer shot
   could decide between K2 and K2h.
 - **ſt.** f. 4r's "Caliſti" joins its ſt (the user's reading), and the t's bar runs on
@@ -68,8 +70,8 @@ Findings so far that bear on open items (ff. 1r–4r, the calendar):
   for now"; neither is chosen.
 - The forged ſ, a, c, e, r, o, the p's bite, the capital M and the comma live only in
   the preview code, not in `letters.py`.
-- M broken or round (Ms-290's two M's, ff. 3r and 4r, are both round); comma or
-  virgula.
+- M broken or round (Ms-290's M's on ff. 3r and 4r are round; f. 4v's may not be);
+  comma or virgula.
 - The ʒ (-us) redesign.
 - The descenders: measure them on the p's of "templū" and "operū".
 - The ſt ligature ("ſtolas"; Ms-290's "Caliſti" joins it too): the t's stem rising to

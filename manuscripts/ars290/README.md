@@ -813,6 +813,7 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
     day early and then again in its place.
   - This rests on reading strokes 3 px wide. A closer shot of the column would settle
     it.
+  - f. 4v's numbers, all in step with this cycle, confirm the cycle itself.
 - The Sunday letter of the 9th, an A, is missing: no trace of it shows. The 2nd's A is
   pale but shows (stroke core 93, against 66–78 for the other letters).
 
@@ -862,3 +863,120 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
 - "Marie egiptiace" (line 9): the M, the second of the hand's M's.
 - The golden numbers, days 4–12.
 - "Apꝛilis" (heading): the A and the ꝛ.
+
+## f. 4v: calendar, April 15–30
+
+First words: no heading. The page opens with the numerals "vij g", and its first feast
+is "Valerij epi.".
+
+| File | What it is |
+|---|---|
+| `f004v.webp` | The whole page, 512 × 769 px, with Gallica's credit line at the foot. The library's large stamp covers the foot of the block. The edge of f. 5r's border shows at the right. |
+| `f004v_forms.webp` | The forms worth taking, flattened by the rulings' curve, enlarged four times (closer views ten times). |
+
+### Layout
+
+- A verso, so the gutter is on the right. There is no border: f. 4r's border and "KL"
+  show through.
+- The same three columns on 16 ruled lines: April 15–30. April needs 32 lines (two
+  for the heading, 30 for the days) and its two pages have 32, so nothing is squeezed.
+- The library's large stamp, an eagle under a crown inside "BIBLIOTHEQUE DE
+  L'ARSENAL", covers the foot of the block and the 30th's line.
+
+### Scale
+
+- The x-height is about 11 px, so a nib width is about 3 px.
+
+### The bend
+
+- `../rulings.py` traces 19 rulings above the stamp (to y = 430). They fall about 1.3°
+  across two thirds of the block, then rise steeply into the gutter.
+- A knee fits far better than a parabola:
+  - knee at x = 368: 1.3° up to it, then turning to −12.8° at x = 455; 680 of 727
+    points kept, rms 0.71 px;
+  - parabola: 635 of 727 kept, rms 0.88 px;
+  - seeded at x = 250 instead, the knee comes at 374, with the same slopes within 1°.
+- The page is flattened by the knee.
+  - Traced again from either seed, the rulings lie level within 0.2° up to about
+    x = 434.
+  - In the last 20 px before the gutter the leaf turns more sharply than one knee
+    follows.
+- The writing:
+  - numerals and feast words share their baselines within about 2 px;
+  - the end of "Marci euuāgeli[ſte]" still rises 4–8 px from x = 400, while "georgij
+    martiris" above it stays level to x = 424.
+- To reproduce:
+  `python3 rulings.py ars290/f004v.webp 190 455 100 430 400 --gutter right --out flat.png --shape knee`
+  (from `manuscripts/`).
+
+### Reading
+
+| Day | Golden number | Letter | Feast |
+|---|---|---|---|
+| 15 | vij | g | |
+| 16 | | A | |
+| 17 | xv | b | Valerij epi. |
+| 18 | iiij | c | |
+| 19 | | d | |
+| 20 | xij | e | |
+| 21 | j | f | |
+| 22 | | g | |
+| 23 | ix | A | georgij martiris (pale) |
+| 24 | | b | |
+| 25 | xvij | c | Marci euuāgeli[ſte] (pale) |
+| 26 | vj | d | |
+| 27 | | e | marcellini pape |
+| 28 | xiiij | f | |
+| 29 | iij | g | |
+| 30 | | (under the stamp) | |
+
+- The golden numbers all agree with April's 29-day moon, from vij on the 15th to iij on
+  the 29th. This confirms the cycle used for f. 4r, so its numbers really do stand a
+  day early from the 5th to the 9th.
+- The 21st's lone numeral is a j: it runs below the line and turns left at its foot.
+  The lone i's of ff. 1v, 2v and 3v were too small to call.
+- Expansions:
+  - Valerij epi.: Valerii episcopi, a bishop Valerius;
+  - georgij martiris: Georgii martyris, George, martyr, on his usual day;
+  - Marci euuāgeli[ſte]: Marci evangelistae, Mark the Evangelist, on his usual day. The
+    a must carry the mark for the missing n; it is too small to see. The end of the
+    word runs pale into the gutter;
+  - marcellini pape: Marcellini papae, Pope Marcellinus. He is usually kept on 26
+    April; here he stands on the 27th.
+- The ink: Mark is pale (stroke core 91) and George paler than the rest (78), against
+  51–55 for Valerius and Marcellinus.
+
+### Forms worth taking
+
+1. **ꝛ after o** (geoꝛgij), the first r after an o so far.
+   - The rule now reads: ꝛ after b, B, p and o; an upright r after a, e and i
+     (martiris, marcellini, Marci, Conuerſio, uirginis).
+2. **A lone j** for one (the 21st). It settles the numeral rule: every final i is a j,
+   even standing alone.
+3. **A third capital M** (Marci).
+   - It is pale. It seems to have an angular first part and a straight second stem,
+     unlike the round M's of ff. 3r and 4r.
+   - Too pale and small to be sure; it heads the closer shots.
+4. **An angular V** (Valerij): a heavy stroke from the upper left down to the baseline
+   and a hairline right arm, like f. 2v's "Vigilia". The V's of ff. 1v and 2r are
+   round.
+5. **Two hairlines over ij** (Valerij), as over "hilarij" on f. 1r.
+6. **Names without capitals**: georgij and marcellini, like mauri, pauli, hilarij and
+   blaſij before them.
+7. **epi. ends in a point**, with no long hairline, as "blaſij epi" on f. 2r.
+8. **martiris** is written in full, where f. 2v abbreviates it (mart̃is).
+
+### Left behind
+
+- The library's stamp.
+- f. 4r showing through, mirrored:
+  - its heading and its "KL" at the top;
+  - "Ambꝛoſij epi." on the 20th's line;
+  - "Caliſti pape" on the 24th's.
+- The edge of f. 5r's border at the right.
+
+### Closer shots wanted
+
+- "Marci euuāgeliſte" (line 25): the M. This one first.
+- "georgij martiris" (line 23): the ꝛ after o.
+- The 21st's j.
