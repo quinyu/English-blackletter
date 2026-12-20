@@ -985,3 +985,159 @@ is "Valerij epi.".
 - "Marci euuag…" (line 25): the M, and the rest of the word. This one first.
 - "georgij martiris" (line 23): the ꝛ after o.
 - The 21st's j.
+
+## f. 5r: calendar, May 1–14
+
+First words: "Maius habet dies / xxxj."
+
+| File | What it is |
+|---|---|
+| `f005r.webp` | The whole page, 512 × 769 px, with Gallica's credit line at the foot. The library's stamp lies over the lower left of the block and the border below it. The edge of f. 4v shows at the left. |
+| `f005r_forms.webp` | The forms worth taking, flattened by the rulings' curve, enlarged four times (closer views eight and ten times). It ends with a panel that sets the letter after the bishops' names beside e's of the same hand. |
+
+### Layout
+
+- A recto, so the gutter is on the left.
+- As on ff. 1r–4r:
+  - a "KL" monogram;
+  - two heading lines, then May 1–14 in the three columns;
+  - a full border, with two roundels: the Twins embracing (Gemini, May's sign) on the
+    right, and below a man in a red tunic and blue hose with a pale horse under a blue
+    sky.
+- The feast of the 6th runs onto a second line: "latinam" stands flush right on the
+  7th's line.
+- The library's stamp, a crown inside a ring of lettering, lies over the 13th's and
+  14th's numerals and letters and the start of the 13th's feast.
+- The folio number "5" at the top right, in a later hand.
+
+### Scale
+
+- The x-height is about 11 px, so a nib width is about 3 px.
+
+### The bend
+
+- `../rulings.py` traces 20 rulings above the stamp (to y = 430), seeded at x = 250.
+  They fall 4–8° across the third of the block nearest the gutter (x = 70–158), about
+  3.5° across the middle third and 1° across the outer third. A few traces near the
+  gutter disagree, confused by the numerals and letters, as on ff. 2r–4r.
+- Here the two curves fit about equally:
+  - knee at x = 268: 8.1° at x = 70, 4.9° at 158, 0.9° at 335; 629 of 759 points kept,
+    rms 0.78 px;
+  - parabola: 626 of 759 kept, rms 0.79 px. It turns to −0.9° at x = 335, where the
+    rulings still fall about 1°;
+  - seeded at x = 300 instead: knee at x = 284, 582 of 748 kept; parabola 581 of 748.
+- The page is flattened by the knee of the x = 250 seed.
+  - Traced again from either seed, the rulings then lie level within 0.7° (0.7° at
+    x = 70, 0.1° at 247). Flattened by the parabola instead, they keep 1.0° at x = 70
+    and turn to −0.4° at 335.
+  - Re-fitted from the x = 300 seed, a knee still finds 3.6° at x = 70, in the
+    numeral column: the leaf may turn there more sharply than one knee follows.
+- The writing:
+  - the 3rd's feast fell 6 px across the line before (216 to 222) and lies within
+    1 px after (220–221); the 6th's ranged over 293–299 before and lies at 292–294
+    after, its descenders aside;
+  - the numerals sit 2–3 px above the feast words after.
+- To reproduce:
+  `python3 rulings.py ars290/f005r.webp 70 335 140 430 250 --gutter left --out flat.png --shape knee`
+  (from `manuscripts/`).
+
+### Reading
+
+Heading: "Maius habet dies / xxxj." (May has 31 days.)
+
+| Day | Golden number | Letter | Feast |
+|---|---|---|---|
+| 1 | xj | b (pale) | Philippi ⁊ iacobi (pale) |
+| 2 | | c (pale) | Thanaſij cpi. |
+| 3 | xix | d | inuentio ſc̄e cruc-, with the -is sign (pale) |
+| 4 | viij | e | |
+| 5 | | f | |
+| 6 | xvj | g | Johãnis ante poꝛtā |
+| 7 | v | A (pale) | latinam (the 6th's feast, continued) |
+| 8 | | b | |
+| 9 | xiij | c | |
+| 10 | ij | d | |
+| 11 | | e | |
+| 12 | x | f | |
+| 13 | | g (under the stamp) | [.]eruaſij [e]pi. |
+| 14 | xviij | A (pale, under the stamp's edge) | |
+
+- Expansions:
+  - Philippi ⁊ iacobi: Philip and James, apostles, on their usual day;
+  - Thanaſij cpi.: see the next point;
+  - inuentio ſc̄e crucis: Inventio sanctae crucis, the Finding of the Holy Cross, on
+    its usual day. The c of ſc̄e carries a mark; the last c of cruc carries a long hooked
+    hairline, read as the -is sign;
+  - Johãnis ante poꝛtā latinam: Johannis ante portam Latinam, John before the Latin
+    Gate, on his usual day. The mark over the n stands for nn; the a of portam rises
+    into its m-stroke;
+  - [.]eruaſij [e]pi.: the first letter lies under the stamp's ring, and its "eru" is
+    crossed by the ring's line. May 13 is Servatius (Servais) in northern French
+    calendars, which would make the first letter an S. The ring also crosses the first
+    letter of "[e]pi.", so it is bracketed.
+- "Thanaſij cpi." (the 2nd):
+  - Thanaſij: Athanasius, bishop of Alexandria, on his usual day. The round T opens the
+    word; the A of Athanasius is not written.
+  - cpi.: the user's note: the shorthand "cpi" is a bastardisation of χρι.
+  - The strokes: its first letter shows a c's head and no closing stroke. The same word
+    after Ambrose (f. 4r) looks the same. After Valerius (f. 4v) it shows an e's closed
+    eye. Both were read "epi." on those pages.
+  - At 3 px to a nib, an e's closing stroke is a hairline under a pixel wide. The e's of
+    "inuentio" (here), "egiptiace" (f. 4r) and "Valerij" (f. 4v) also show as c's; the
+    e of "dies" shows its eye. So this scan cannot tell the letter from an e.
+  - The sense: χρι comes into Latin as xp̄i, Christi; after a bishop's name calendars
+    write ep(iscop)i. Which is meant here waits on the user.
+- The golden numbers:
+  - Each stands 29 or 30 days after its April place, so each is a whole moon from it:
+    - the moons begun on April 2, 4 and 5 run 29 days (xj on the 1st, xix on the 3rd,
+      viij on the 4th);
+    - those begun from April 6 run 30 (xvj on the 6th, v on the 7th, xiij on the 9th,
+      ij on the 10th, x on the 12th, xviij on the 14th).
+  - The 6th's xvj stands 31 days after f. 4r's xvj on the 5th, too long for a moon. So
+    May sides again with the cycle against f. 4r's placings from the 5th to the 9th.
+  - The 1st's numeral is pale; its first stroke has the page's x shape (as the 12th's
+    x), not its v.
+- The ink:
+  - Philip and James and the Finding of the Cross are pale (stroke core 83 and 87)
+    against 53–62 for the heading, Athanasius, John and the 13th.
+  - Their hue is the same brown as the rest, so this scan does not show them as faded
+    red.
+  - The letters: the 7th's A is pale again (113); the 1st's b and 2nd's c are paler
+    (79 and 76) than the rest (46–68).
+
+### Forms worth taking
+
+1. **The round M a third time** (Maius), built as f. 4r's "Marie": two thin strokes,
+   a point, and a right bowl that curls in at its foot, here ending in a lozenge. Round
+   three times so far against one angular (f. 4v).
+2. **cpi / epi.** The letter after the bishops' names, set beside e's of the same hand
+   on the sheet. The c-or-e question goes with it (see the reading).
+3. **The -is sign** (cruc-): a long hairline hooked down from the last c, past the
+   baseline.
+4. **A mark for nn** (Johãnis), and **ā** for -am (poꝛtā), the mark rising from the
+   a's head.
+5. **ꝛ after o** again (poꝛtā), as in f. 4v's geoꝛgij.
+6. **The t joined to e** (ante), as in "heremite".
+7. **⁊** again, and **capitals**: an angular P (Philippi), a round T (Thanaſij), a J
+   with points (Johãnis). "iacobi" and "inuentio" begin without capitals.
+8. **A feast carried to a second line, set flush right** (latinam).
+
+### Left behind
+
+- The border, the roundels and the painted "KL".
+- The library's stamp.
+- f. 5v showing through, mirrored:
+  - numerals and letters at the right of the block;
+  - a word on the 4th's line, too faint to read;
+  - "Johannis" on the 11th's line. That is f. 5v's 13th line, May 27, Pope John I's
+    usual day. f. 5v will tell.
+- The edge of f. 4v at the left.
+- The folio number "5".
+
+### Closer shots wanted
+
+- "Thanaſij cpi." (line 2): the first letter of cpi, c or e. This one first.
+- "Maius" (heading): the M, for the round M's strokes.
+- The 13th's feast: the first letter, under the stamp.
+- "inuentio ſc̄e cruc-" (line 3): the mark over the c and the -is sign.
+- "Johãnis ante poꝛtā" (line 6): the nn mark and the a of portam.

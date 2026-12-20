@@ -27,17 +27,18 @@
 We go through the book from its first page. Each page is kept whole in
 `manuscripts/ars290/`, with its reading and the forms worth taking (see its README).
 
-Findings so far that bear on open items (ff. 1r–4v, the calendar):
+Findings so far that bear on open items (ff. 1r–5r, the calendar):
 
 - **j.** In words only the second of two i's is a j (hilarij, Vincentij); a single
   final i stays an i (Pauli, dñi). In numerals every final i is a j (xj, iiij, xxxj),
   even a lone one (f. 4v).
   This settles "ebrij".
 - **r rotunda.** After b, B, p or o the r is ꝛ (Febꝛuarius, Bꝛigide, Ambꝛoſij, Apꝛilis,
-  geoꝛgij); after a, e or i it is upright (marie, martiris, Conuerſio, uirginis).
-- **M.** Two capital M's are round (Marcius, f. 3r; Marie, f. 4r). A third (Marci,
-  f. 4v) has another shape: an angular first part and a straight stem. The user: not
-  the usual execution, but a possible one.
+  geoꝛgij, poꝛtā); after a, e or i it is upright (marie, martiris, Conuerſio, uirginis).
+- **M.** Three capital M's are round (Marcius, f. 3r; Marie, f. 4r; Maius, f. 5r):
+  thin strokes on the left, a point, and a right bowl curling in at its foot. One
+  (Marci, f. 4v) has another shape: an angular first part and a straight stem. The
+  user: not the usual execution, but a possible one.
 - **The bitten o.** "Appolonie" (f. 2r) has p, p, o, as in "ſuppoſe". A closer shot
   could decide between K2 and K2h.
 - **ſt.** f. 4r's "Caliſti" joins its ſt (the user's reading), and the t's bar runs on
@@ -46,8 +47,13 @@ Findings so far that bear on open items (ff. 1r–4v, the calendar):
 - **d.** Every d in the calendar is round; the box d of "dare" has not appeared.
 - **The t's bar** runs into the next letter: h (Anthōi, Agathe, Cathedra, mathie), e
   (heremite), and seemingly i (Annūtiacio, f. 3v). This fits the join rule we use.
-- **Capitals** seen so far: A, B, C, E, F, J, M, P, R and two V's (round and angular),
-  all too small to measure.
+- **Capitals** seen so far: A, B, C, E, F, J, M, P, R, T (round) and two V's (round
+  and angular), all too small to measure.
+- **Abbreviations** seen so far: a mark over n for nn (Johãnis), ā for -am (poꝛtā),
+  a mark over c in ſc̄e, a long hooked hairline for -is (cruc-), and "epi." or "cpi."
+  after bishops' names. The user: the shorthand "cpi" is a bastardisation of χρι. At
+  3 px to a nib this hand's e loses its closing hairline and shows as a c (inuentio,
+  egiptiace, Valerij), so the scans cannot tell "cpi" from "epi".
 
 ## Next steps
 
@@ -71,7 +77,8 @@ Findings so far that bear on open items (ff. 1r–4v, the calendar):
   for now"; neither is chosen.
 - The forged ſ, a, c, e, r, o, the p's bite, the capital M and the comma live only in
   the preview code, not in `letters.py`.
-- M broken or round (Ms-290: round twice, ff. 3r and 4r; another shape once, f. 4v);
+- M broken or round (Ms-290: round three times, ff. 3r, 4r and 5r; another shape once,
+  f. 4v);
   comma or virgula.
 - The ʒ (-us) redesign.
 - The descenders: measure them on the p's of "templū" and "operū".
