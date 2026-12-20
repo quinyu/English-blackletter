@@ -20,6 +20,10 @@ Hours; Gallica's own record would settle it.
   - what was left behind.
 - Measurements (fits) are made only where a nib width spans 25 px or more. Each entry
   ends with the closer shots that would repay a zoomed screenshot.
+- When a letter's form is uncertain, nothing is built on it (the user's rule): no
+  expansion, no form worth taking, no finding, no argument. It is transcribed with a dot
+  under it (c̣), its possible readings are named, and it goes to the closer shots.
+  Words completed from context, not from strokes, stand in square brackets.
 - `../flatten.py` measures and removes the bend of a curled leaf, where one curve fits
   every line of the page.
 - `../rulings.py` traces the ruled lines, which the scribe drew straight on a flat leaf.
@@ -699,13 +703,14 @@ is "Juliane uirg̃is".
      where the hairline lead-in of f. 1v's and f. 2r's A's begins.
 3. **ū**: a bar over the u for a following n. It joins the abbreviation marks seen so
    far: ō, g̃, ñ, ī, p̄, r̄ and t̃.
-4. **The t's bar seems to run into the i** (Annūtiacio), so "ti" has one flat roof.
-   On earlier pages it ran into h (Anthōi, Agathe, Cathedra, mathie) and e (heremite).
-5. **The 31st's numerals**, written small below the ruling, with a point before iij.
-6. **The j** again: xviij, vij, iiij, xij, xvij, vj, xiiij. The lone i of the 23rd is,
+4. **The 31st's numerals**, written small below the ruling, with a point before iij.
+5. **The j** again: xviij, vij, iiij, xij, xvij, vj, xiiij. The lone i of the 23rd is,
    as on ff. 1v and 2v, too small to call.
-7. **The Sunday letters f and g** again, as on f. 1r: the f with a hooked head and a
+6. **The Sunday letters f and g** again, as on f. 1r: the f with a hooked head and a
    bar; the g with a closed upper bowl and a lower bowl swept out to the left.
+
+Not taken, because its form is uncertain: the t's bar may run into the i of
+"Annūtiacio", but the join cannot be read at this size.
 
 ### Left behind
 
@@ -783,7 +788,7 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
 | 1 | | g | |
 | 2 | xj | A (pale) | |
 | 3 | | b | |
-| 4 | xviij (?) | c | Ambꝛoſij epi. |
+| 4 | xviij (?) | c | Ambꝛoſij c̣pi. |
 | 5 | xvj | d | |
 | 6 | v | e | |
 | 7 | | f | |
@@ -796,7 +801,9 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
 | 14 | xviij | f | |
 
 - Expansions:
-  - Ambꝛoſij epi.: Ambrosii episcopi, Ambrose, bishop, on his usual day;
+  - Ambꝛoſij c̣pi.: Ambrose, on his usual day. The word after his name is not
+    expanded: its first letter shows as a c and may be an e, which the scan cannot
+    decide (see f. 5r);
   - Caliſti pape: Pope Callistus. Callistus I is usually kept on 14
     October; the page does not say why a Callistus stands here;
   - Marie egiptiace: Mariae Aegyptiacae, Mary of Egypt, whose day varies between
@@ -808,11 +815,9 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
     9th and ij on the 10th.
   - The page has xvj on the 5th, v on the 6th, xiij on the 8th and ij on the 9th:
     each one day early. Its xix is missing.
-  - Then the 4th's numeral, which reads xviij at this size, would be the 5th's viij,
-    written a day early. The 11th's, which reads xv, would be the 12th's x, written a
-    day early and then again in its place.
-  - This rests on reading strokes 3 px wide. A closer shot of the column would settle
-    it.
+  - The 4th's numeral (xviij?) and the 11th's (xv?) cannot be read with certainty at
+    this size, so nothing is built on them. A closer shot of the column would settle
+    them.
   - f. 4v's numbers, all in step with this cycle, confirm the cycle itself.
 - The Sunday letter of the 9th, an A, is missing: no trace of it shows. The 2nd's A is
   pale but shows (stroke core 93, against 66–78 for the other letters).
@@ -832,15 +837,14 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
    - The A of "Ambꝛoſij" is the point-and-stem A of f. 3v's "Annūtiacio".
    - The A's of ff. 1v and 2r are enlarged two-storey a's.
 4. **A joined ſt** (Caliſti, as the user reads it).
-   - The ſ and the t are joined, and the t's bar runs on into the final i, as in f. 3v's
-     "Annūtiacio".
+   - The ſ and the t are joined, and the t's bar runs on into the final i.
    - The pair rises 16 px above the baseline. That is about as high as this page's lone
      ſ (17 px, in "Ambꝛoſij") and lower than the l beside it (20 px).
    - This is the joined ſt our list has open. How the join is made cannot be read at
      3 px to a nib. Our candidates A, A′ and B′ all run the ſ's arm over to the t's stem,
      and this photograph neither confirms nor rules that out.
 5. **Long rising hairlines**:
-   - from "epi.", ending in a small hook;
+   - from the word after "Ambꝛoſij", ending in a small hook;
    - across the M of "Marie";
    - from the final e of "egiptiace" to the frame;
    - from the head of the 14th's f.
@@ -861,6 +865,7 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
 
 - "Caliſti pape" (line 8): how the ſ joins the t. This one first, for the ſt ligature.
 - "Marie egiptiace" (line 9): the M, the second of the hand's M's.
+- "Ambꝛoſij c̣pi." (line 4): the first letter of c̣pi, c or e.
 - The golden numbers, days 4–12.
 - "Apꝛilis" (heading): the A and the ꝛ.
 
@@ -923,7 +928,7 @@ is "Valerij epi.".
 | 22 | | g | |
 | 23 | ix | A | georgij martiris (pale) |
 | 24 | | b | |
-| 25 | xvij | c | Marci euuag[…] (pale) |
+| 25 | xvij | c | Marci ẹụụạg[…] (pale) |
 | 26 | vj | d | |
 | 27 | | e | marcellini pape |
 | 28 | xiiij | f | |
@@ -938,11 +943,10 @@ is "Valerij epi.".
 - Expansions:
   - Valerij epi.: Valerii episcopi, a bishop Valerius;
   - georgij martiris: Georgii martyris, George, martyr, on his usual day;
-  - Marci euuag[…]: Mark the Evangelist, on his usual day. After "Marci" the page
-    shows an e, four minims (read here as uu), an a and a g; no mark over the a can be
-    seen. The rest of the word runs pale into the gutter's shadow and cannot be read.
-    "Marci" and the date make it Mark; the second word is evidently "evangelist", but
-    its spelling cannot be read;
+  - Marci ẹụụạg[…]: Mark, on his usual day. After "Marci" the page shows what may be
+    an e, four minims, an a and a g; the minims could be uu, un, nu or nn, and no mark
+    over the a can be seen. The rest of the word runs pale into the gutter's shadow.
+    "Marci" and the date make it Mark; the second word is not read;
   - marcellini pape: Marcellini papae, Pope Marcellinus. He is usually kept on 26
     April; here he stands on the 27th.
 - The ink: Mark is pale (stroke core 91) and George paler than the rest (78), against
@@ -976,13 +980,13 @@ is "Valerij epi.".
 - The library's stamp.
 - f. 4r showing through, mirrored:
   - its heading and its "KL" at the top;
-  - "Ambꝛoſij epi." on the 20th's line;
+  - "Ambꝛoſij c̣pi." on the 20th's line;
   - "Caliſti pape" on the 24th's.
 - The edge of f. 5r's border at the right.
 
 ### Closer shots wanted
 
-- "Marci euuag…" (line 25): the M, and the rest of the word. This one first.
+- "Marci ẹụụạg…" (line 25): the M, and the rest of the word. This one first.
 - "georgij martiris" (line 23): the ꝛ after o.
 - The 21st's j.
 
@@ -1047,59 +1051,66 @@ Heading: "Maius habet dies / xxxj." (May has 31 days.)
 
 | Day | Golden number | Letter | Feast |
 |---|---|---|---|
-| 1 | xj | b (pale) | Philippi ⁊ iacobi (pale) |
-| 2 | | c (pale) | Thanaſij cpi. |
+| 1 | x̣j | b (pale) | Philippi ⁊ iacobi (pale) |
+| 2 | | c (pale) | Thanaſij c̣pi. |
 | 3 | xix | d | inuentio ſc̄e cruc-, with the -is sign (pale) |
 | 4 | viij | e | |
 | 5 | | f | |
-| 6 | xvj | g | Johãnis ante poꝛtā |
+| 6 | xvj | g | Johanis ante poꝛtʒ̣ |
 | 7 | v | A (pale) | latinam (the 6th's feast, continued) |
 | 8 | | b | |
 | 9 | xiij | c | |
 | 10 | ij | d | |
 | 11 | | e | |
 | 12 | x | f | |
-| 13 | | g (under the stamp) | [.]eruaſij [e]pi. |
+| 13 | | g (under the stamp) | [.]ẹṛụạṣij c̣pi. |
 | 14 | xviij | A (pale, under the stamp's edge) | |
+
+A dot under a letter marks its form as uncertain; nothing is built on it (see "How the
+pages are kept").
 
 - Expansions:
   - Philippi ⁊ iacobi: Philip and James, apostles, on their usual day;
-  - Thanaſij cpi.: see the next point;
+  - Thanaſij: Athanasius, bishop of Alexandria, on his usual day. The round T opens the
+    word; the A of Athanasius is not written. The word after it is not expanded (see
+    below);
   - inuentio ſc̄e crucis: Inventio sanctae crucis, the Finding of the Holy Cross, on
     its usual day. The c of ſc̄e carries a mark; the last c of cruc carries a long hooked
     hairline, read as the -is sign;
-  - Johãnis ante poꝛtā latinam: Johannis ante portam Latinam, John before the Latin
-    Gate, on his usual day. The mark over the n stands for nn; the a of portam rises
-    into its m-stroke;
-  - [.]eruaſij [e]pi.: the first letter lies under the stamp's ring, and its "eru" is
-    crossed by the ring's line. May 13 is Servatius (Servais) in northern French
-    calendars, which would make the first letter an S. The ring also crosses the first
-    letter of "[e]pi.", so it is bracketed.
-- "Thanaſij cpi." (the 2nd):
-  - Thanaſij: Athanasius, bishop of Alexandria, on his usual day. The round T opens the
-    word; the A of Athanasius is not written.
-  - cpi.: the user's note: the shorthand "cpi" is a bastardisation of χρι.
-  - The strokes: its first letter shows a c's head and no closing stroke. The same word
-    after Ambrose (f. 4r) looks the same. After Valerius (f. 4v) it shows an e's closed
-    eye. Both were read "epi." on those pages.
+  - Johanis ante poꝛtʒ̣ latinam: John before the Latin Gate, on his usual day. The
+    words are clear but for two things, both uncertain:
+    - a hairline stands over the n and the i. It may be a mark for nn, or the i's
+      tittle;
+    - portam ends in one glyph, shaped like ʒ, after the t. Whether it is an a with a
+      mark, or a sign for -am, cannot be read at this size;
+  - the 13th: the stamp's ring crosses every letter of the name but ij, and the first
+    letter lies under it. The date alone suggests Servatius (Servais); the strokes do
+    not confirm it. Nothing is read from it.
+- "c̣pi." (the 2nd, and the 13th under the ring):
+  - The user's note: the shorthand "cpi" is a bastardisation of χρι. The user is
+    uncertain of the reading, and so am I.
+  - What the scan shows: its first letter has a c's head and no closing stroke. The
+    same word after Ambrose (f. 4r) looks the same. After Blaise (f. 2r) and Valerius
+    (f. 4v) it shows an e's closed eye.
   - At 3 px to a nib, an e's closing stroke is a hairline under a pixel wide. The e's of
-    "inuentio" (here), "egiptiace" (f. 4r) and "Valerij" (f. 4v) also show as c's; the
-    e of "dies" shows its eye. So this scan cannot tell the letter from an e.
-  - The sense: χρι comes into Latin as xp̄i, Christi; after a bishop's name calendars
-    write ep(iscop)i. Which is meant here waits on the user.
+    "inuentio" (here), "egiptiace" (f. 4r) and "Valerij" (f. 4v) also show as c's. So
+    this scan cannot tell the letter from an e.
+  - So the letter stays uncertain, on f. 4r as here. No expansion, form or finding rests
+    on it until a closer shot decides it.
 - The golden numbers:
-  - Each stands 29 or 30 days after its April place, so each is a whole moon from it:
-    - the moons begun on April 2, 4 and 5 run 29 days (xj on the 1st, xix on the 3rd,
-      viij on the 4th);
+  - Each one read stands 29 or 30 days after its April place, so each is a whole moon
+    from it:
+    - the moons begun on April 4 and 5 run 29 days (xix on the 3rd, viij on the 4th);
     - those begun from April 6 run 30 (xvj on the 6th, v on the 7th, xiij on the 9th,
       ij on the 10th, x on the 12th, xviij on the 14th).
   - The 6th's xvj stands 31 days after f. 4r's xvj on the 5th, too long for a moon. So
     May sides again with the cycle against f. 4r's placings from the 5th to the 9th.
-  - The 1st's numeral is pale; its first stroke has the page's x shape (as the 12th's
-    x), not its v.
+  - The 1st's numeral is pale. Its first stroke looks more like the page's x than its
+    v, but at this size it could be either, so it is dotted and left out of the count.
 - The ink:
   - Philip and James and the Finding of the Cross are pale (stroke core 83 and 87)
-    against 53–62 for the heading, Athanasius, John and the 13th.
+    against 53–62 for the heading, Athanasius and John. (The 13th is not measured: the
+    stamp's ink lies across it.)
   - Their hue is the same brown as the rest, so this scan does not show them as faded
     red.
   - The letters: the 7th's A is pale again (113); the 1st's b and 2nd's c are paler
@@ -1110,17 +1121,16 @@ Heading: "Maius habet dies / xxxj." (May has 31 days.)
 1. **The round M a third time** (Maius), built as f. 4r's "Marie": two thin strokes,
    a point, and a right bowl that curls in at its foot, here ending in a lozenge. Round
    three times so far against one angular (f. 4v).
-2. **cpi / epi.** The letter after the bishops' names, set beside e's of the same hand
-   on the sheet. The c-or-e question goes with it (see the reading).
-3. **The -is sign** (cruc-): a long hairline hooked down from the last c, past the
+2. **The -is sign** (cruc-): a long hairline hooked down from the last c, past the
    baseline.
-4. **A mark for nn** (Johãnis), and **ā** for -am (poꝛtā), the mark rising from the
-   a's head.
-5. **ꝛ after o** again (poꝛtā), as in f. 4v's geoꝛgij.
-6. **The t joined to e** (ante), as in "heremite".
-7. **⁊** again, and **capitals**: an angular P (Philippi), a round T (Thanaſij), a J
-   with points (Johãnis). "iacobi" and "inuentio" begin without capitals.
-8. **A feast carried to a second line, set flush right** (latinam).
+3. **ꝛ after o** again (poꝛt-), as in f. 4v's geoꝛgij.
+4. **The t joined to e** (ante), as in "heremite".
+5. **⁊** again, and **capitals**: an angular P (Philippi), a round T (Thanaſij), a J
+   with points (Johanis). "iacobi" and "inuentio" begin without capitals.
+6. **A feast carried to a second line, set flush right** (latinam).
+
+Not taken, because their forms are uncertain: the first letter of c̣pi, the hairline
+over Johanis, the end of portam, the 1st's numeral and the 13th's name.
 
 ### Left behind
 
@@ -1129,15 +1139,15 @@ Heading: "Maius habet dies / xxxj." (May has 31 days.)
 - f. 5v showing through, mirrored:
   - numerals and letters at the right of the block;
   - a word on the 4th's line, too faint to read;
-  - "Johannis" on the 11th's line. That is f. 5v's 13th line, May 27, Pope John I's
-    usual day. f. 5v will tell.
+  - a word on the 11th's line that looks like "Johannis". f. 5v will show what it is.
 - The edge of f. 4v at the left.
 - The folio number "5".
 
 ### Closer shots wanted
 
-- "Thanaſij cpi." (line 2): the first letter of cpi, c or e. This one first.
+- "Thanaſij c̣pi." (line 2): the first letter of c̣pi, c or e. This one first.
+- "Johanis ante poꝛtʒ̣" (line 6): the hairline over n and i, and the end of portam.
+- The 1st's numeral: x̣j or vj.
 - "Maius" (heading): the M, for the round M's strokes.
-- The 13th's feast: the first letter, under the stamp.
+- The 13th's feast, under the stamp.
 - "inuentio ſc̄e cruc-" (line 3): the mark over the c and the -is sign.
-- "Johãnis ante poꝛtā" (line 6): the nn mark and the a of portam.

@@ -46,14 +46,18 @@ Findings so far that bear on open items (ff. 1r–5r, the calendar):
   join it too.
 - **d.** Every d in the calendar is round; the box d of "dare" has not appeared.
 - **The t's bar** runs into the next letter: h (Anthōi, Agathe, Cathedra, mathie), e
-  (heremite), and seemingly i (Annūtiacio, f. 3v). This fits the join rule we use.
+  (heremite, ante) and i (Caliſti). This fits the join rule we use. (f. 3v's
+  "Annūtiacio" may show it too, but its form is uncertain and is not counted.)
 - **Capitals** seen so far: A, B, C, E, F, J, M, P, R, T (round) and two V's (round
   and angular), all too small to measure.
-- **Abbreviations** seen so far: a mark over n for nn (Johãnis), ā for -am (poꝛtā),
-  a mark over c in ſc̄e, a long hooked hairline for -is (cruc-), and "epi." or "cpi."
-  after bishops' names. The user: the shorthand "cpi" is a bastardisation of χρι. At
-  3 px to a nib this hand's e loses its closing hairline and shows as a c (inuentio,
-  egiptiace, Valerij), so the scans cannot tell "cpi" from "epi".
+- **Abbreviations** seen so far (ff. 1r–5r): ō, g̃, ñ, ī, p̄, r̄, t̃, ū, a mark over c
+  in ſc̄e, a long hooked hairline for -is (cruc-), and epi. after Blaise and Valerius.
+- **Uncertain forms are not built on** (the user's rule). After Ambrose (f. 4r) and
+  Athanasius (f. 5r) the word reads c̣pi: its first letter shows as a c, but at 3 px to a
+  nib this hand's e loses its closing hairline too (inuentio, egiptiace, Valerij). The
+  user notes that the shorthand "cpi" is a bastardisation of χρι and is uncertain of the
+  reading. Also left open on f. 5r: the hairline over "Johanis" (nn mark or tittle) and
+  the ʒ-shaped end of portam.
 
 ## Next steps
 
