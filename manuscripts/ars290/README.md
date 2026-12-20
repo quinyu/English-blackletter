@@ -787,7 +787,7 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
 | 5 | xvj | d | |
 | 6 | v | e | |
 | 7 | | f | |
-| 8 | xiij | g | Calixti pape (or Caliſti) |
+| 8 | xiij | g | Caliſti pape |
 | 9 | ij | (none) | Marie egiptiace |
 | 10 | | b | |
 | 11 | xv (?) | c | |
@@ -797,7 +797,7 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
 
 - Expansions:
   - Ambꝛoſij epi.: Ambrosii episcopi, Ambrose, bishop, on his usual day;
-  - Calixti (or Caliſti) pape: Pope Callistus. Callistus I is usually kept on 14
+  - Caliſti pape: Pope Callistus. Callistus I is usually kept on 14
     October; the page does not say why a Callistus stands here;
   - Marie egiptiace: Mariae Aegyptiacae, Mary of Egypt, whose day varies between
     calendars.
@@ -830,12 +830,14 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
      leg that starts in a flourish.
    - The A of "Ambꝛoſij" is the point-and-stem A of f. 3v's "Annūtiacio".
    - The A's of ff. 1v and 2r are enlarged two-storey a's.
-4. **x and t, or a joined ſt**, in "Calixti" / "Caliſti".
-   - The stroke before the t's bar rises 16 px above the baseline. This page's t (in
-     "egiptiace") reaches 15 px, its ſ (in "Ambꝛoſij") 17.
-   - At 3 px to a nib that cannot decide it. If it is ſt, it bears on our open ſt
-     ligature.
-   - The bar runs on into the final i, as in f. 3v's "Annūtiacio".
+4. **A joined ſt** (Caliſti, as the user reads it).
+   - The ſ and the t are joined, and the t's bar runs on into the final i, as in f. 3v's
+     "Annūtiacio".
+   - The pair rises 16 px above the baseline. That is about as high as this page's lone
+     ſ (17 px, in "Ambꝛoſij") and lower than the l beside it (20 px).
+   - This is the joined ſt our list has open. How the join is made cannot be read at
+     3 px to a nib. Our candidates A, A′ and B′ all run the ſ's arm over to the t's stem,
+     and this photograph neither confirms nor rules that out.
 5. **Long rising hairlines**:
    - from "epi.", ending in a small hook;
    - across the M of "Marie";
@@ -843,7 +845,7 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
    - from the head of the 14th's f.
    - Two of them follow no abbreviation, so the hairline is at least sometimes a
      flourish. The f. 2r entry now says so.
-6. **C** (Calixti): round, with a flag at its head.
+6. **C** (Caliſti): round, with a flag at its head.
 7. **ſ and j**: ſ inside a word (Ambꝛoſij), ij at its end; xj and xiij in the numerals.
 
 ### Left behind
@@ -856,7 +858,7 @@ Heading: "Apꝛilis habet dies / xxx." (April has 30 days.)
 
 ### Closer shots wanted
 
-- "Calixti pape" (line 8): x and t, or ſt. This one first, for the ſt ligature.
+- "Caliſti pape" (line 8): how the ſ joins the t. This one first, for the ſt ligature.
 - "Marie egiptiace" (line 9): the M, the second of the hand's M's.
 - The golden numbers, days 4–12.
 - "Apꝛilis" (heading): the A and the ꝛ.

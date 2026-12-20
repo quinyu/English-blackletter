@@ -37,8 +37,9 @@ Findings so far that bear on open items (ff. 1r–4r, the calendar):
 - **M.** Both capital M's so far (Marcius, f. 3r; Marie, f. 4r) are round.
 - **The bitten o.** "Appolonie" (f. 2r) has p, p, o, as in "ſuppoſe". A closer shot
   could decide between K2 and K2h.
-- **ſt.** "ſebaſtiāi" (f. 1v) may have a joined ſt. So may f. 4r's "Calixti", if it is
-  "Caliſti"; the photograph cannot tell its x and t from ſt.
+- **ſt.** f. 4r's "Caliſti" joins its ſt (the user's reading), and the t's bar runs on
+  into the i. How the join is made cannot be read at this size. "ſebaſtiāi" (f. 1v) may
+  join it too.
 - **d.** Every d in the calendar is round; the box d of "dare" has not appeared.
 - **The t's bar** runs into the next letter: h (Anthōi, Agathe, Cathedra, mathie), e
   (heremite), and seemingly i (Annūtiacio, f. 3v). This fits the join rule we use.
@@ -71,4 +72,5 @@ Findings so far that bear on open items (ff. 1r–4r, the calendar):
   virgula.
 - The ʒ (-us) redesign.
 - The descenders: measure them on the p's of "templū" and "operū".
-- Possibly the ſt ligature ("ſtolas"): the t's stem rising to meet the ſ's arm.
+- The ſt ligature ("ſtolas"; Ms-290's "Caliſti" joins it too): the t's stem rising to
+  meet the ſ's arm. Candidates A, A′ and B′ await a choice.
