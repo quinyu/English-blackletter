@@ -68,6 +68,16 @@ Findings so far that bear on open items (ff. 1r–5r, the calendar):
   - Abbreviation is also habit: "Thanaſij c̣pi." (f. 5r) abbreviates with half its line
     to spare.
   - One pair shows agreement, not proof. Other lines will test it as the pages come.
+- **The raised 2** (the user): a sign like a raised 2 marks an -er or -ur ending. In the
+  tables I know, the 2-shape is the usual -ur sign (dicit² for dicitur), and -er more
+  often has a wavy stroke of its own, but late hands bring the two close. The pages
+  will show which this hand uses.
+  - None has turned up in the calendar so far.
+  - The Psalm 44 page shown earlier ends a line with "gladio tuo ſup" and opens the
+    next with "femur": super, shortened at the end of a line, as line fitting would
+    have it. The sign after the p sits at the page's edge and cannot be read at 539 px
+    wide, so nothing is built on it. A closer shot would show whether it is the
+    raised 2.
 - **Uncertain forms are not built on** (the user's rule). After Ambrose (f. 4r) and
   Athanasius (f. 5r) the word reads c̣pi: its first letter shows as a c, but at 3 px to a
   nib this hand's e loses its closing hairline too (inuentio, egiptiace, Valerij). The
@@ -104,6 +114,8 @@ Findings so far that bear on open items (ff. 1r–5r, the calendar):
 - Line fitting by abbreviation: a line-setter for the engine that fits a line by
   choosing full or shortened forms, word by word, and never by stretching letters or
   spaces. An idea from the user's note; not started.
+  - It needs the signs as pen-drawn glyphs: the nasal mark, the -is hook, the raised 2,
+    ⁊, ꝑ (per), and the marks over p, r and t.
 - The descenders: measure them on the p's of "templū" and "operū".
 - The ſt ligature ("ſtolas"; Ms-290's "Caliſti" joins it too): the t's stem rising to
   meet the ſ's arm. Candidates A, A′ and B′ await a choice.
