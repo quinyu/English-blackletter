@@ -78,6 +78,12 @@ Findings so far that bear on open items (ff. 1r–5r, the calendar):
     have it. The sign after the p sits at the page's edge and cannot be read at 539 px
     wide, so nothing is built on it. A closer shot would show whether it is the
     raised 2.
+- **ꝑ and ꝓ** (the user): ꝑ, a p with a stroke through its descender, for per; ꝓ, a p
+  whose descender curls back through itself, for pro.
+  - The Psalm 44 page writes pro out in all four places it occurs: propterea,
+    prospere, procede and Propter each show the r and the o after the p.
+  - It also breaks "proce-/de" across two lines rather than shortening it, with no
+    hyphen to be seen at this size.
 - **Uncertain forms are not built on** (the user's rule). After Ambrose (f. 4r) and
   Athanasius (f. 5r) the word reads c̣pi: its first letter shows as a c, but at 3 px to a
   nib this hand's e loses its closing hairline too (inuentio, egiptiace, Valerij). The
@@ -115,7 +121,7 @@ Findings so far that bear on open items (ff. 1r–5r, the calendar):
   choosing full or shortened forms, word by word, and never by stretching letters or
   spaces. An idea from the user's note; not started.
   - It needs the signs as pen-drawn glyphs: the nasal mark, the -is hook, the raised 2,
-    ⁊, ꝑ (per), and the marks over p, r and t.
+    ⁊, ꝑ (per), ꝓ (pro), and the marks over p, r and t.
 - The descenders: measure them on the p's of "templū" and "operū".
 - The ſt ligature ("ſtolas"; Ms-290's "Caliſti" joins it too): the t's stem rising to
   meet the ſ's arm. Candidates A, A′ and B′ await a choice.
